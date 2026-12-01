@@ -17,7 +17,14 @@ MANIFESTS = {
     "requirements.txt": "Python", "pyproject.toml": "Python", "pipfile": "Python",
     "package.json": "Node.js", "tsconfig.json": "TypeScript", "dockerfile": "Docker",
 }
-DEPENDENCIES = {"requirements.txt", "pipfile", "pipfile.lock", "build.gradle.kts"}
+DEPENDENCIES = {"requirements.txt", "pipfile", "build.gradle.kts"}
+# Archivos generados por gestores de paquetes: listan miles de dependencias de terceros
+# cuyos nombres (jwt, debug, token…) producen señales sin relación con el código propio.
+# Las dependencias se auditan con herramientas SCA (npm audit, pip-audit).
+LOCKFILES = {
+    "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "bun.lock",
+    "pipfile.lock", "poetry.lock", "uv.lock", "composer.lock", "gradle.lockfile",
+}
 COMPOSE = {"compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml"}
 IGNORED = {
     "node_modules", "__pycache__", ".git", ".venv", "venv", "site-packages",
@@ -51,6 +58,8 @@ def read_source(path):
 def identify(path):
     name = path.name.lower()
     suffix = path.suffix.lower()
+    if name in LOCKFILES:
+        return None
     if suffix in SOURCE and not name.endswith(".min.js"):
         return SOURCE[suffix]
     if name == "dockerfile" or name.startswith("dockerfile."):

@@ -3,33 +3,467 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>VulnMiner · demo-microservices</title>
 <style>
-:root{color-scheme:light;font:15px/1.6 system-ui,sans-serif;background:#f4f6fb;color:#15213a}
-body{margin:0 auto;max-width:1060px;padding:32px 22px 64px}
-header{background:#14274d;color:#fff;border-radius:16px;padding:22px 28px;margin-bottom:22px}
-h1,h2,h3{line-height:1.2;margin-top:0}h1{font-size:clamp(25px,4vw,40px);margin-bottom:8px}
-h2{font-size:23px}h3{font-size:17px}.panel{background:#fff;border:1px solid #dce4f1;border-radius:12px;padding:20px;margin:18px 0}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.metric{background:#edf3ff;border-radius:8px;padding:12px}.metric strong{display:block;font-size:25px;color:#234c94}
-.meta{margin:8px 0;color:#3d4d68}header .meta{color:#d4e3ff}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;vertical-align:top;border-bottom:1px solid #e0e6f0}
-code{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}
-details{padding:12px 0;border-top:1px solid #e0e6f0}dl{display:grid;grid-template-columns:minmax(120px,.3fr) 1fr;gap:8px}
-dt{font-weight:650}dd{margin:0}ul{margin:4px 0;padding-left:22px}.table-wrap{overflow:auto}
-@media(max-width:520px){.panel{padding:12px}dl{display:block}dd{margin-bottom:12px}}
+:root{
+  --bg:#f3f5fa;--surface:#ffffff;--surface-2:#f7f9fd;--border:#e1e6f0;--text:#141c2f;--muted:#5b6782;
+  --accent:#4f46e5;--accent-soft:#eef0ff;--hero-1:#0f172a;--hero-2:#1e1b4b;--hero-text:#f8fafc;--hero-muted:#c7d2fe;
+  --crit:#9f1239;--crit-soft:#ffe4ec;--high:#dc2626;--high-soft:#fee2e2;--med:#d97706;--med-soft:#fef3c7;
+  --low:#0891b2;--low-soft:#cffafe;--tbd:#64748b;--tbd-soft:#e2e8f0;--ok:#059669;--ok-soft:#d1fae5;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1020;--surface:#121a2e;--surface-2:#0f1628;--border:#24304a;--text:#e6ebf5;--muted:#93a0bb;
+  --accent:#818cf8;--accent-soft:#1f2347;--hero-1:#0b1020;--hero-2:#231b5c;
+  --crit:#fb7185;--crit-soft:#3b1020;--high:#f87171;--high-soft:#3a1515;--med:#fbbf24;--med-soft:#3a2a0b;
+  --low:#22d3ee;--low-soft:#0b3038;--tbd:#94a3b8;--tbd-soft:#1e293b;--ok:#34d399;--ok-soft:#0b3326;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0b1020;--surface:#121a2e;--surface-2:#0f1628;--border:#24304a;--text:#e6ebf5;--muted:#93a0bb;
+  --accent:#818cf8;--accent-soft:#1f2347;--hero-1:#0b1020;--hero-2:#231b5c;
+  --crit:#fb7185;--crit-soft:#3b1020;--high:#f87171;--high-soft:#3a1515;--med:#fbbf24;--med-soft:#3a2a0b;
+  --low:#22d3ee;--low-soft:#0b3038;--tbd:#94a3b8;--tbd-soft:#1e293b;--ok:#34d399;--ok-soft:#0b3326;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+code,.mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.9em}
+code{overflow-wrap:anywhere}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:22px;letter-spacing:-.01em}
+h3{font-size:16px}
+p{margin:0}
+.muted{color:var(--muted)}
+
+/* Navegación */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em}
+.brand svg{width:22px;height:22px;color:var(--accent)}
+.nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.nav-links a:hover{background:var(--surface);color:var(--text)}
+.theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;flex:none;display:grid;place-items:center}
+.theme-btn svg{width:16px;height:16px}
+
+/* Portada */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,rgba(129,140,248,.35),transparent 60%),linear-gradient(135deg,var(--hero-1),var(--hero-2));color:var(--hero-text);padding:56px 0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--hero-muted)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#a5b4fc;box-shadow:0 0 0 4px rgba(165,180,252,.2)}
+.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.02em;margin:14px 0 12px;overflow-wrap:anywhere}
+.hero .lead{max-width:720px;color:#dbe2ff;font-size:16.5px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;color:#e0e7ff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:34px}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.step b{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:4px}
+.step .n{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(165,180,252,.2);color:#c7d2fe;font-size:13px}
+.step p{color:#c7d2fe;font-size:14px}
+
+/* Paneles */
+main{padding:0 0 64px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:-34px;position:relative}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.kpi strong{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.kpi span{color:var(--muted);font-size:13.5px}
+.kpi.high strong{color:var(--high)}.kpi.med strong{color:var(--med)}.kpi.accent strong{color:var(--accent)}
+section.block{margin-top:44px;scroll-margin-top:72px}
+.block-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
+.block-head p{color:var(--muted);font-size:14px;max-width:640px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.panel h3{margin-bottom:14px}
+
+/* Barras */
+.stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border)}
+.stack span{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13.5px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;align-items:center;gap:10px;font-size:13.5px}
+.bar-row .label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.sev-crit{background:var(--crit)}.sev-high{background:var(--high)}.sev-med{background:var(--med)}.sev-low{background:var(--low)}.sev-tbd{background:var(--tbd)}
+
+/* Filtros */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0 12px;height:40px}
+.search svg{width:16px;height:16px;color:var(--muted);flex:none}
+.search input{border:0;background:transparent;color:var(--text);font:inherit;width:100%;outline:none}
+select{height:40px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:0 10px;font:inherit;max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.count-line{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+
+/* Hallazgos */
+.findings{display:grid;gap:12px}
+.finding{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--tbd);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.finding.crit{border-left-color:var(--crit)}.finding.high{border-left-color:var(--high)}.finding.med{border-left-color:var(--med)}.finding.low{border-left-color:var(--low)}
+.finding>summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:start}
+.finding>summary::-webkit-details-marker{display:none}
+.finding>summary:hover{background:var(--surface-2)}
+.f-title{font-weight:650;font-size:15.5px}
+.f-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:4px}
+.f-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.cwe{background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.f-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge.crit{background:var(--crit-soft);color:var(--crit)}.badge.high{background:var(--high-soft);color:var(--high)}
+.badge.med{background:var(--med-soft);color:var(--med)}.badge.low{background:var(--low-soft);color:var(--low)}.badge.tbd{background:var(--tbd-soft);color:var(--tbd)}
+.conf{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.conf .bar-track{width:70px}
+.chev{width:16px;height:16px;color:var(--muted);transition:transform .2s}
+.finding[open] .chev{transform:rotate(180deg)}
+.f-body{border-top:1px solid var(--border);padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;background:var(--surface-2)}
+.f-body h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.f-body ul{margin:0;padding-left:18px}
+.f-body li{margin:4px 0}
+.ev-lines{font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty svg{width:40px;height:40px;color:var(--ok);margin-bottom:8px}
+.svc-group{margin-top:22px}
+.svc-group:first-child{margin-top:0}
+.svc-group>h3{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:15px}
+.svc-group>h3 .n{font-size:12px;color:var(--muted);font-weight:500}
+
+/* Pendientes */
+.pending{margin-top:28px;background:var(--surface);border:1px dashed var(--border);border-radius:14px}
+.pending>summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.pending>summary::-webkit-details-marker{display:none}
+.pending>summary h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.pending>summary p{font-size:14px;max-width:760px}
+.pending-count{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tbd-soft);color:var(--tbd)}
+.pending[open] .chev{transform:rotate(180deg)}
+.pending-body{padding:0 20px 20px}
+.pending .finding{box-shadow:none}
+
+/* Servicios */
+.svc{display:flex;flex-direction:column;gap:10px}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.svc h3{margin:0;font-size:16px;overflow-wrap:anywhere}
+.svc .path{font-size:13px;color:var(--muted)}
+.svc .tech{display:flex;flex-wrap:wrap;gap:6px}
+.svc .tech span{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border)}
+.svc-count{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.svc-count.has{background:var(--high-soft);color:var(--high)}
+
+/* Cobertura */
+.cov{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.cov-item{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.cov-item.hit{border-color:color-mix(in srgb,var(--high) 45%,var(--border));background:color-mix(in srgb,var(--high-soft) 45%,var(--surface))}
+.cov-item.off{opacity:.62}
+.cov-item .id{font-size:12px;font-weight:700;color:var(--accent)}
+.cov-item .name{font-size:14px;font-weight:600;line-height:1.3}
+.cov-item .foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:auto}
+.cov-item .foot b{font-size:15px;color:var(--text)}
+.cov-item.hit .foot b{color:var(--high)}
+.cov-title{display:flex;justify-content:space-between;gap:10px;margin:22px 0 10px;font-size:15px}
+.cov-title:first-child{margin-top:0}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.table-wrap{overflow:auto}
+.note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--accent-soft);color:var(--text);font-size:14px}
+.note svg{width:18px;height:18px;flex:none;color:var(--accent);margin-top:2px}
+footer{border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+[hidden]{display:none!important}
+
+@media (max-width:640px){
+  .nav-links{display:none}
+  .hero{padding:40px 0 56px}
+  .finding>summary{grid-template-columns:1fr}
+  .f-side{flex-direction:row;align-items:center;justify-content:space-between}
+  .bar-row{grid-template-columns:minmax(80px,40%) 1fr 30px}
+}
+@media print{
+  .nav,.toolbar,.theme-btn{display:none!important}
+  .hero{background:#1e1b4b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .finding{break-inside:avoid}
+  .kpis{margin-top:16px}
+}
 </style>
 </head>
 <body>
-<header><p class="meta">VulnMiner</p><h1>demo-microservices</h1>
-<p class="meta">Análisis estático · 2026-11-23T16:50:53.488222+00:00 · logistic</p></header>
-<main>
-<section class="metrics" aria-label="Resumen"><div class='metric'><strong>4</strong>Microservicios</div><div class='metric'><strong>12</strong>Archivos analizados</div><div class='metric'><strong>7</strong>Hallazgos potenciales</div><div class='metric'><strong>7</strong>Clasificados</div><div class='metric'><strong>0</strong>Pendientes de revisión</div></section>
-<section class="panel"><h2>Microservicios</h2><div class='table-wrap'><table><thead><tr><th scope='col'>Microservicio</th><th scope='col'>Ruta</th><th scope='col'>Tecnologías</th><th scope='col'>Descubrimiento</th></tr></thead><tbody><tr><td>api-gateway</td><td>api-gateway</td><td>Node.js, TypeScript</td><td>compose</td></tr><tr><td>order-service</td><td>order-service</td><td>Python</td><td>compose</td></tr><tr><td>product-service</td><td>product-service</td><td>Docker, Java</td><td>compose</td></tr><tr><td>user-service</td><td>user-service</td><td>JavaScript, Node.js</td><td>compose</td></tr></tbody></table></div></section>
-<section class="panel"><h2>Hallazgos por microservicio</h2>
-<p class="meta">Todos los hallazgos requieren verificación. Puntaje del clasificador sin calibración en entornos de producción.</p><section><h3>api-gateway · 2</h3><details><summary>A02:2025, API8:2023 · Posible Security Misconfiguration</summary><dl><dt>Identificador</dt><dd>VM-ff9ac3fae5c1</dd><dt>Ubicación</dt><dd><code>api-gateway/src/application.ts:4</code></dd><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE sugeridas</dt><dd>CWE-489</dd><dt>Confianza</dt><dd>77.11%</dd><dt>Severidad</dt><dd>Media. El modo de depuración podría exponer detalles internos.</dd><dt>Evidencias</dt><dd><ul><li>Configuración de depuración o de detalle de errores (líneas 4)</li><li>Activación explícita de depuración o detalle (líneas 4)</li></ul></dd><dt>Remediación</dt><dd><ul><li>Deshabilitar la depuración en despliegues y comprobar la configuración efectiva.</li></ul></dd></dl></details><details><summary>A10:2025 · Posible Mishandling of Exceptional Conditions</summary><dl><dt>Identificador</dt><dd>VM-3a9df846163b</dd><dt>Ubicación</dt><dd><code>api-gateway/src/application.ts:15</code></dd><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE sugeridas</dt><dd>CWE-390</dd><dt>Confianza</dt><dd>68.15%</dd><dt>Severidad</dt><dd>Media. Ignorar errores puede ocultar fallos y devolver un resultado incoherente.</dd><dt>Evidencias</dt><dd><ul><li>Captura de una excepción (líneas 15)</li><li>Captura vacía o devolución neutra ante una excepción (líneas 15)</li></ul></dd><dt>Remediación</dt><dd><ul><li>Manejar el error explícitamente y devolver un estado seguro o propagarlo de forma controlada.</li></ul></dd></dl></details></section><section><h3>order-service · 1</h3><details><summary>API4:2023 · Posible Unrestricted Resource Consumption</summary><dl><dt>Identificador</dt><dd>VM-8ea5d67b368e</dd><dt>Ubicación</dt><dd><code>order-service/app/orders.py:2–3</code></dd><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE sugeridas</dt><dd>CWE-770</dd><dt>Confianza</dt><dd>70.60%</dd><dt>Severidad</dt><dd>Media. Una operación podría consumir más recursos de los previstos.</dd><dt>Evidencias</dt><dd><ul><li>Referencia a entrada o a parámetros de una solicitud (líneas 1, 2)</li><li>Operación de listado o tamaño de lote (líneas 2, 3)</li><li>Listado sin límite visible o tamaño tomado de la solicitud (líneas 2)</li></ul></dd><dt>Remediación</dt><dd><ul><li>Aplicar límites máximos en el servidor y presupuestos de tiempo y consumo.</li></ul></dd></dl></details></section><section><h3>product-service · 2</h3><details><summary>A05:2025 · Posible Injection</summary><dl><dt>Identificador</dt><dd>VM-c7bb6207a522</dd><dt>Ubicación</dt><dd><code>product-service/src/main/java/lab/ProductExample.java:6</code></dd><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE sugeridas</dt><dd>CWE-89</dd><dt>Confianza</dt><dd>69.80%</dd><dt>Severidad</dt><dd>Alta. Una entrada que llega a la consulta podría alterar su interpretación.</dd><dt>Evidencias</dt><dd><ul><li>Referencia a entrada o a parámetros de una solicitud (líneas 5, 6)</li><li>Construcción o ejecución de una consulta SQL (líneas 6)</li><li>Composición dinámica de texto SQL (líneas 6)</li></ul></dd><dt>Remediación</dt><dd><ul><li>Usar consultas parametrizadas y verificar el flujo de las entradas hasta la base de datos.</li></ul></dd></dl></details><details><summary>A04:2025, API10:2023 · Posible Cryptographic Failures / Unsafe Consumption of APIs</summary><dl><dt>Identificador</dt><dd>VM-c9e24e35bf67</dd><dt>Ubicación</dt><dd><code>product-service/src/main/resources/application.properties:1</code></dd><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE sugeridas</dt><dd>CWE-295</dd><dt>Confianza</dt><dd>76.82%</dd><dt>Severidad</dt><dd>Alta. Un cliente saliente podría aceptar un certificado no confiable.</dd><dt>Evidencias</dt><dd><ul><li>Opción de verificación del transporte (líneas 1)</li><li>Verificación de transporte desactivada explícitamente (líneas 1)</li></ul></dd><dt>Remediación</dt><dd><ul><li>Habilitar la validación del certificado y del nombre del servidor. Configurar una CA confiable.</li></ul></dd></dl></details></section><section><h3>user-service · 2</h3><details><summary>A01:2025, API1:2023 · Posible Broken Access Control / Broken Object Level Authorization</summary><dl><dt>Identificador</dt><dd>VM-84acd878fa3d</dd><dt>Ubicación</dt><dd><code>user-service/src/users.js:4</code></dd><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE sugeridas</dt><dd>CWE-639</dd><dt>Confianza</dt><dd>67.67%</dd><dt>Severidad</dt><dd>Alta. Podrían leerse datos de otra cuenta si la operación es accesible.</dd><dt>Evidencias</dt><dd><ul><li>Lectura de un objeto por identificador (líneas 4)</li><li>Referencia a entrada o a parámetros de una solicitud (líneas 2, 3, 4)</li></ul></dd><dt>Remediación</dt><dd><ul><li>Verificar propiedad y permisos del objeto en el servidor en cada acceso.</li></ul></dd></dl></details><details><summary>A07:2025, API2:2023 · Posible Authentication Failures / Broken Authentication</summary><dl><dt>Identificador</dt><dd>VM-d0a6187766fb</dd><dt>Ubicación</dt><dd><code>user-service/src/users.js:11–13</code></dd><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE sugeridas</dt><dd>CWE-347</dd><dt>Confianza</dt><dd>70.00%</dd><dt>Severidad</dt><dd>Alta. La identidad podría depender de un token sin firma validada.</dd><dt>Evidencias</dt><dd><ul><li>Referencia a entrada o a parámetros de una solicitud (líneas 11, 12)</li><li>Lectura o verificación de un token (líneas 11, 13)</li><li>Decodificación de los datos del token (líneas 13)</li></ul></dd><dt>Remediación</dt><dd><ul><li>Validar la firma, el algoritmo permitido, el emisor, la audiencia y el vencimiento.</li></ul></dd></dl></details></section></section>
-<section class="panel"><h2>Cobertura y hallazgos por categoría</h2><div class='table-wrap'><table><thead><tr><th scope='col'>Código</th><th scope='col'>Categoría</th><th scope='col'>Cobertura</th><th scope='col'>Hallazgos</th></tr></thead><tbody><tr><td>A01:2025</td><td>Broken Access Control</td><td>Evaluada</td><td>1</td></tr><tr><td>A02:2025</td><td>Security Misconfiguration</td><td>Evaluada</td><td>1</td></tr><tr><td>A03:2025</td><td>Software Supply Chain Failures</td><td>No evaluada</td><td>0</td></tr><tr><td>A04:2025</td><td>Cryptographic Failures</td><td>Evaluada</td><td>1</td></tr><tr><td>A05:2025</td><td>Injection</td><td>Evaluada</td><td>1</td></tr><tr><td>A06:2025</td><td>Insecure Design</td><td>No evaluada</td><td>0</td></tr><tr><td>A07:2025</td><td>Authentication Failures</td><td>Evaluada</td><td>1</td></tr><tr><td>A08:2025</td><td>Software or Data Integrity Failures</td><td>No evaluada</td><td>0</td></tr><tr><td>A09:2025</td><td>Security Logging and Alerting Failures</td><td>No evaluada</td><td>0</td></tr><tr><td>A10:2025</td><td>Mishandling of Exceptional Conditions</td><td>Evaluada</td><td>1</td></tr><tr><td>API1:2023</td><td>Broken Object Level Authorization</td><td>Evaluada</td><td>1</td></tr><tr><td>API2:2023</td><td>Broken Authentication</td><td>Evaluada</td><td>1</td></tr><tr><td>API3:2023</td><td>Broken Object Property Level Authorization</td><td>No evaluada</td><td>0</td></tr><tr><td>API4:2023</td><td>Unrestricted Resource Consumption</td><td>Evaluada</td><td>1</td></tr><tr><td>API5:2023</td><td>Broken Function Level Authorization</td><td>No evaluada</td><td>0</td></tr><tr><td>API6:2023</td><td>Unrestricted Access to Sensitive Business Flows</td><td>No evaluada</td><td>0</td></tr><tr><td>API7:2023</td><td>Server Side Request Forgery</td><td>No evaluada</td><td>0</td></tr><tr><td>API8:2023</td><td>Security Misconfiguration</td><td>Evaluada</td><td>1</td></tr><tr><td>API9:2023</td><td>Improper Inventory Management</td><td>No evaluada</td><td>0</td></tr><tr><td>API10:2023</td><td>Unsafe Consumption of APIs</td><td>Evaluada</td><td>1</td></tr></tbody></table></div></section>
+<nav class="nav"><div class="wrap">
+  <span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>VulnMiner</span>
+  <div class="nav-links"><a href="#resumen">Resumen</a><a href="#hallazgos">Hallazgos</a><a href="#servicios">Microservicios</a><a href="#cobertura">Cobertura OWASP</a></div>
+  <button class="theme-btn" id="theme" type="button" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></nav>
 
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><span class="dot"></span>Reporte de análisis estático</span>
+  <h1>demo-microservices</h1>
+  <p class="lead">VulnMiner recorrió el código y la configuración de este repositorio de microservicios
+  (Java, Python, JavaScript y TypeScript) en busca de patrones asociados a vulnerabilidades, y un clasificador
+  supervisado los asignó a categorías OWASP. Aquí tienes lo que encontró: dónde está cada hallazgo,
+  por qué se marcó, qué tan grave podría ser y cómo corregirlo.</p>
+  <div class="hero-meta"><span class='pill'>OWASP Top 10:2025</span><span class='pill'>OWASP API Security Top 10:2023</span><span class="pill">Generado 01/12/2026 23:39 UTC</span><span class="pill">Modelo: logistic</span></div>
+  <div class="steps">
+    <div class="step"><b><span class="n">1</span>Inventario</b><p>Detecta los microservicios por Compose y manifiestos (package.json, pom.xml, pyproject…).</p></div>
+    <div class="step"><b><span class="n">2</span>Señales estáticas</b><p>Busca patrones de riesgo en código y configuración: secretos, depuración, consultas, errores…</p></div>
+    <div class="step"><b><span class="n">3</span>Clasificación</b><p>El modelo asigna categorías OWASP, una confianza y una severidad estimada a cada hallazgo.</p></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="kpis" id="resumen" aria-label="Indicadores"><div class='kpi accent'><strong>7</strong><span>Hallazgos clasificados</span></div><div class='kpi high'><strong>4</strong><span>Severidad alta</span></div><div class='kpi med'><strong>3</strong><span>Severidad media</span></div><div class='kpi '><strong>4</strong><span>Microservicios</span></div><div class='kpi '><strong>12</strong><span>Archivos analizados</span></div><div class='kpi '><strong>0</strong><span>Pendientes de revisión</span></div></section>
+
+  <section class="block">
+    <div class="grid-3">
+      <div class="panel"><h3>Distribución por severidad</h3><div class='stack' role='img' aria-label='Distribución por severidad'><span class='sev-high' style='width:57.14%' title='Alta: 4'></span><span class='sev-med' style='width:42.86%' title='Media: 3'></span></div><div class='legend'><span><i class='sev-high'></i>Alta <b>4</b> <span class='muted'>(57%)</span></span><span><i class='sev-med'></i>Media <b>3</b> <span class='muted'>(43%)</span></span></div></div>
+      <div class="panel"><h3>Clasificados por microservicio</h3><div class='bars'><div class='bar-row'><span class='label' title='api-gateway'>api-gateway</span><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><span class='v'>2</span></div><div class='bar-row'><span class='label' title='product-service'>product-service</span><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><span class='v'>2</span></div><div class='bar-row'><span class='label' title='user-service'>user-service</span><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><span class='v'>2</span></div><div class='bar-row'><span class='label' title='order-service'>order-service</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div></div></div>
+      <div class="panel"><h3>Archivos por tipo</h3><div class='bars'><div class='bar-row'><span class='label' title='JSON'>JSON</span><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><span class='v'>2</span></div><div class='bar-row'><span class='label' title='YAML'>YAML</span><div class='bar-track'><div class='bar-fill' style='width:100.0%'></div></div><span class='v'>2</span></div><div class='bar-row'><span class='label' title='Dependencies'>Dependencies</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div><div class='bar-row'><span class='label' title='Dockerfile'>Dockerfile</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div><div class='bar-row'><span class='label' title='Java'>Java</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div><div class='bar-row'><span class='label' title='JavaScript'>JavaScript</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div><div class='bar-row'><span class='label' title='Properties'>Properties</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div><div class='bar-row'><span class='label' title='Python'>Python</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div><div class='bar-row'><span class='label' title='TypeScript'>TypeScript</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div><div class='bar-row'><span class='label' title='XML'>XML</span><div class='bar-track'><div class='bar-fill' style='width:50.0%'></div></div><span class='v'>1</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="hallazgos">
+    <div class="block-head"><h2>Hallazgos</h2>
+      <p>Hallazgos a los que el modelo asignó una categoría OWASP. Abre cada tarjeta para ver la evidencia, la remediación sugerida y los puntajes del modelo. Los dudosos están al final, en «Pendientes de revisión».</p></div>
+    <div class="note" style="margin-bottom:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>Todos los hallazgos son <b>potenciales</b> y requieren verificación manual. Puntaje del clasificador sin calibración en entornos de producción.</p></div>
+    <div class="toolbar">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar por archivo, ID, CWE, categoría…" aria-label="Buscar hallazgos"></label>
+  <select id="svc" aria-label="Filtrar por microservicio"><option value="">Todos los servicios</option><option value='api-gateway'>api-gateway</option><option value='order-service'>order-service</option><option value='product-service'>product-service</option><option value='user-service'>user-service</option></select>
+  <select id="std" aria-label="Filtrar por estándar"><option value="">Todos los estándares</option><option value=':2025'>OWASP Top 10:2025</option><option value=':2023'>OWASP API 2023</option></select>
+  <button class="chip" id="expand" type="button">Expandir todo</button>
+</div>
+<div class="toolbar"><div class="chips" role="group" aria-label="Filtrar por severidad"><button class='chip' type='button' data-sev='' aria-pressed='true'>Todas</button><button class='chip' type='button' data-sev='Alta' aria-pressed='false'>Alta · 4</button><button class='chip' type='button' data-sev='Media' aria-pressed='false'>Media · 3</button></div></div>
+<p class="count-line">Mostrando <b id="shown">7</b> de 7 hallazgos clasificados · haz clic en una tarjeta para ver el detalle.</p>
+<div class='svc-group'><h3>api-gateway <span class='n'>2 hallazgos</span></h3><div class='findings'><details class="finding med" data-severity="Media" data-service="api-gateway" data-labels="A02:2025 API8:2023" data-text="vm-ff9ac3fae5c1 api-gateway api-gateway/src/application.ts posible security misconfiguration typescript a02:2025 api8:2023 cwe-489 security misconfiguration security misconfiguration">
+<summary>
+  <div>
+    <div class="f-title">Posible Security Misconfiguration</div>
+    <div class="f-meta"><span class="mono">VM-ff9ac3fae5c1</span><span>api-gateway</span><code>api-gateway/src/application.ts:4</code><span>TypeScript</span></div>
+    <div class="f-tags"><span class='tag' title='Security Misconfiguration'>A02:2025</span><span class='tag' title='Security Misconfiguration'>API8:2023</span><span class='tag cwe'>CWE-489</span></div>
+  </div>
+  <div class="f-side">
+    <span class="badge med">Media</span>
+    <span class="conf" title="Puntaje del clasificador">Confianza <span class="bar-track"><span class="bar-fill" style="display:block;width:77.1%"></span></span>77%</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</summary>
+<div class="f-body">
+  <div><h4>Evidencias</h4><ul><li>Configuración de depuración o de detalle de errores <span class='ev-lines'>· línea 4</span></li><li>Activación explícita de depuración o detalle <span class='ev-lines'>· línea 4</span></li></ul></div>
+  <div><h4>Remediación sugerida</h4><ul><li>Deshabilitar la depuración en despliegues y comprobar la configuración efectiva.</li></ul></div>
+  <div><h4>Por qué esta severidad</h4><p>El modo de depuración podría exponer detalles internos.</p>
+    <dl class="kv" style="margin-top:12px"><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE</dt><dd>CWE-489</dd></dl></div>
+  <div><h4>Categorías OWASP</h4><ul><li><b>A02:2025</b> · Security Misconfiguration</li><li><b>API8:2023</b> · Security Misconfiguration</li></ul></div>
+  <div><h4>Puntajes del modelo</h4><div class="bars"><div class='bar-row'><span class='label' title='Security Misconfiguration'>A02:2025</span><div class='bar-track'><div class='bar-fill' style='width:91.6%'></div></div><span class='v'>92%</span></div><div class='bar-row'><span class='label' title='Security Misconfiguration'>API8:2023</span><div class='bar-track'><div class='bar-fill' style='width:91.6%'></div></div><span class='v'>92%</span></div><div class='bar-row'><span class='label' title='Mishandling of Exceptional Conditions'>A10:2025</span><div class='bar-track'><div class='bar-fill' style='width:8.1%'></div></div><span class='v'>8%</span></div><div class='bar-row'><span class='label' title='Cryptographic Failures'>A04:2025</span><div class='bar-track'><div class='bar-fill' style='width:7.9%'></div></div><span class='v'>8%</span></div><div class='bar-row'><span class='label' title='Unsafe Consumption of APIs'>API10:2023</span><div class='bar-track'><div class='bar-fill' style='width:7.9%'></div></div><span class='v'>8%</span></div></div></div>
+</div>
+</details><details class="finding med" data-severity="Media" data-service="api-gateway" data-labels="A10:2025" data-text="vm-3a9df846163b api-gateway api-gateway/src/application.ts posible mishandling of exceptional conditions typescript a10:2025 cwe-390 mishandling of exceptional conditions">
+<summary>
+  <div>
+    <div class="f-title">Posible Mishandling of Exceptional Conditions</div>
+    <div class="f-meta"><span class="mono">VM-3a9df846163b</span><span>api-gateway</span><code>api-gateway/src/application.ts:15</code><span>TypeScript</span></div>
+    <div class="f-tags"><span class='tag' title='Mishandling of Exceptional Conditions'>A10:2025</span><span class='tag cwe'>CWE-390</span></div>
+  </div>
+  <div class="f-side">
+    <span class="badge med">Media</span>
+    <span class="conf" title="Puntaje del clasificador">Confianza <span class="bar-track"><span class="bar-fill" style="display:block;width:68.2%"></span></span>68%</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</summary>
+<div class="f-body">
+  <div><h4>Evidencias</h4><ul><li>Captura de una excepción <span class='ev-lines'>· línea 15</span></li><li>Captura vacía o devolución neutra ante una excepción <span class='ev-lines'>· línea 15</span></li></ul></div>
+  <div><h4>Remediación sugerida</h4><ul><li>Manejar el error explícitamente y devolver un estado seguro o propagarlo de forma controlada.</li></ul></div>
+  <div><h4>Por qué esta severidad</h4><p>Ignorar errores puede ocultar fallos y devolver un resultado incoherente.</p>
+    <dl class="kv" style="margin-top:12px"><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE</dt><dd>CWE-390</dd></dl></div>
+  <div><h4>Categorías OWASP</h4><ul><li><b>A10:2025</b> · Mishandling of Exceptional Conditions</li></ul></div>
+  <div><h4>Puntajes del modelo</h4><div class="bars"><div class='bar-row'><span class='label' title='Mishandling of Exceptional Conditions'>A10:2025</span><div class='bar-track'><div class='bar-fill' style='width:92.5%'></div></div><span class='v'>92%</span></div><div class='bar-row'><span class='label' title='Cryptographic Failures'>A04:2025</span><div class='bar-track'><div class='bar-fill' style='width:10.0%'></div></div><span class='v'>10%</span></div><div class='bar-row'><span class='label' title='Unsafe Consumption of APIs'>API10:2023</span><div class='bar-track'><div class='bar-fill' style='width:10.0%'></div></div><span class='v'>10%</span></div><div class='bar-row'><span class='label' title='Security Misconfiguration'>A02:2025</span><div class='bar-track'><div class='bar-fill' style='width:10.0%'></div></div><span class='v'>10%</span></div><div class='bar-row'><span class='label' title='Security Misconfiguration'>API8:2023</span><div class='bar-track'><div class='bar-fill' style='width:10.0%'></div></div><span class='v'>10%</span></div></div></div>
+</div>
+</details></div></div><div class='svc-group'><h3>order-service <span class='n'>1 hallazgo</span></h3><div class='findings'><details class="finding med" data-severity="Media" data-service="order-service" data-labels="API4:2023" data-text="vm-8ea5d67b368e order-service order-service/app/orders.py posible unrestricted resource consumption python api4:2023 cwe-770 unrestricted resource consumption">
+<summary>
+  <div>
+    <div class="f-title">Posible Unrestricted Resource Consumption</div>
+    <div class="f-meta"><span class="mono">VM-8ea5d67b368e</span><span>order-service</span><code>order-service/app/orders.py:2–3</code><span>Python</span></div>
+    <div class="f-tags"><span class='tag' title='Unrestricted Resource Consumption'>API4:2023</span><span class='tag cwe'>CWE-770</span></div>
+  </div>
+  <div class="f-side">
+    <span class="badge med">Media</span>
+    <span class="conf" title="Puntaje del clasificador">Confianza <span class="bar-track"><span class="bar-fill" style="display:block;width:70.6%"></span></span>71%</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</summary>
+<div class="f-body">
+  <div><h4>Evidencias</h4><ul><li>Referencia a entrada o a parámetros de una solicitud <span class='ev-lines'>· líneas 1, 2</span></li><li>Operación de listado o tamaño de lote <span class='ev-lines'>· líneas 2, 3</span></li><li>Listado sin límite visible o tamaño tomado de la solicitud <span class='ev-lines'>· línea 2</span></li></ul></div>
+  <div><h4>Remediación sugerida</h4><ul><li>Aplicar límites máximos en el servidor y presupuestos de tiempo y consumo.</li></ul></div>
+  <div><h4>Por qué esta severidad</h4><p>Una operación podría consumir más recursos de los previstos.</p>
+    <dl class="kv" style="margin-top:12px"><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE</dt><dd>CWE-770</dd></dl></div>
+  <div><h4>Categorías OWASP</h4><ul><li><b>API4:2023</b> · Unrestricted Resource Consumption</li></ul></div>
+  <div><h4>Puntajes del modelo</h4><div class="bars"><div class='bar-row'><span class='label' title='Unrestricted Resource Consumption'>API4:2023</span><div class='bar-track'><div class='bar-fill' style='width:90.5%'></div></div><span class='v'>91%</span></div><div class='bar-row'><span class='label' title='Broken Access Control'>A01:2025</span><div class='bar-track'><div class='bar-fill' style='width:12.2%'></div></div><span class='v'>12%</span></div><div class='bar-row'><span class='label' title='Broken Object Level Authorization'>API1:2023</span><div class='bar-track'><div class='bar-fill' style='width:12.2%'></div></div><span class='v'>12%</span></div><div class='bar-row'><span class='label' title='Authentication Failures'>A07:2025</span><div class='bar-track'><div class='bar-fill' style='width:10.7%'></div></div><span class='v'>11%</span></div><div class='bar-row'><span class='label' title='Broken Authentication'>API2:2023</span><div class='bar-track'><div class='bar-fill' style='width:10.7%'></div></div><span class='v'>11%</span></div></div></div>
+</div>
+</details></div></div><div class='svc-group'><h3>product-service <span class='n'>2 hallazgos</span></h3><div class='findings'><details class="finding high" data-severity="Alta" data-service="product-service" data-labels="A04:2025 API10:2023" data-text="vm-c9e24e35bf67 product-service product-service/src/main/resources/application.properties posible cryptographic failures / unsafe consumption of apis properties a04:2025 api10:2023 cwe-295 cryptographic failures unsafe consumption of apis">
+<summary>
+  <div>
+    <div class="f-title">Posible Cryptographic Failures / Unsafe Consumption of APIs</div>
+    <div class="f-meta"><span class="mono">VM-c9e24e35bf67</span><span>product-service</span><code>product-service/src/main/resources/application.properties:1</code><span>Properties</span></div>
+    <div class="f-tags"><span class='tag' title='Cryptographic Failures'>A04:2025</span><span class='tag' title='Unsafe Consumption of APIs'>API10:2023</span><span class='tag cwe'>CWE-295</span></div>
+  </div>
+  <div class="f-side">
+    <span class="badge high">Alta</span>
+    <span class="conf" title="Puntaje del clasificador">Confianza <span class="bar-track"><span class="bar-fill" style="display:block;width:76.8%"></span></span>77%</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</summary>
+<div class="f-body">
+  <div><h4>Evidencias</h4><ul><li>Opción de verificación del transporte <span class='ev-lines'>· línea 1</span></li><li>Verificación de transporte desactivada explícitamente <span class='ev-lines'>· línea 1</span></li></ul></div>
+  <div><h4>Remediación sugerida</h4><ul><li>Habilitar la validación del certificado y del nombre del servidor. Configurar una CA confiable.</li></ul></div>
+  <div><h4>Por qué esta severidad</h4><p>Un cliente saliente podría aceptar un certificado no confiable.</p>
+    <dl class="kv" style="margin-top:12px"><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE</dt><dd>CWE-295</dd></dl></div>
+  <div><h4>Categorías OWASP</h4><ul><li><b>A04:2025</b> · Cryptographic Failures</li><li><b>API10:2023</b> · Unsafe Consumption of APIs</li></ul></div>
+  <div><h4>Puntajes del modelo</h4><div class="bars"><div class='bar-row'><span class='label' title='Cryptographic Failures'>A04:2025</span><div class='bar-track'><div class='bar-fill' style='width:92.3%'></div></div><span class='v'>92%</span></div><div class='bar-row'><span class='label' title='Unsafe Consumption of APIs'>API10:2023</span><div class='bar-track'><div class='bar-fill' style='width:92.3%'></div></div><span class='v'>92%</span></div><div class='bar-row'><span class='label' title='Mishandling of Exceptional Conditions'>A10:2025</span><div class='bar-track'><div class='bar-fill' style='width:8.0%'></div></div><span class='v'>8%</span></div><div class='bar-row'><span class='label' title='Injection'>A05:2025</span><div class='bar-track'><div class='bar-fill' style='width:7.7%'></div></div><span class='v'>8%</span></div><div class='bar-row'><span class='label' title='Security Misconfiguration'>A02:2025</span><div class='bar-track'><div class='bar-fill' style='width:7.6%'></div></div><span class='v'>8%</span></div></div></div>
+</div>
+</details><details class="finding high" data-severity="Alta" data-service="product-service" data-labels="A05:2025" data-text="vm-c7bb6207a522 product-service product-service/src/main/java/lab/productexample.java posible injection java a05:2025 cwe-89 injection">
+<summary>
+  <div>
+    <div class="f-title">Posible Injection</div>
+    <div class="f-meta"><span class="mono">VM-c7bb6207a522</span><span>product-service</span><code>product-service/src/main/java/lab/ProductExample.java:6</code><span>Java</span></div>
+    <div class="f-tags"><span class='tag' title='Injection'>A05:2025</span><span class='tag cwe'>CWE-89</span></div>
+  </div>
+  <div class="f-side">
+    <span class="badge high">Alta</span>
+    <span class="conf" title="Puntaje del clasificador">Confianza <span class="bar-track"><span class="bar-fill" style="display:block;width:69.8%"></span></span>70%</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</summary>
+<div class="f-body">
+  <div><h4>Evidencias</h4><ul><li>Referencia a entrada o a parámetros de una solicitud <span class='ev-lines'>· líneas 5, 6</span></li><li>Construcción o ejecución de una consulta SQL <span class='ev-lines'>· línea 6</span></li><li>Composición dinámica de texto SQL <span class='ev-lines'>· línea 6</span></li></ul></div>
+  <div><h4>Remediación sugerida</h4><ul><li>Usar consultas parametrizadas y verificar el flujo de las entradas hasta la base de datos.</li></ul></div>
+  <div><h4>Por qué esta severidad</h4><p>Una entrada que llega a la consulta podría alterar su interpretación.</p>
+    <dl class="kv" style="margin-top:12px"><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE</dt><dd>CWE-89</dd></dl></div>
+  <div><h4>Categorías OWASP</h4><ul><li><b>A05:2025</b> · Injection</li></ul></div>
+  <div><h4>Puntajes del modelo</h4><div class="bars"><div class='bar-row'><span class='label' title='Injection'>A05:2025</span><div class='bar-track'><div class='bar-fill' style='width:91.6%'></div></div><span class='v'>92%</span></div><div class='bar-row'><span class='label' title='Broken Access Control'>A01:2025</span><div class='bar-track'><div class='bar-fill' style='width:11.5%'></div></div><span class='v'>11%</span></div><div class='bar-row'><span class='label' title='Broken Object Level Authorization'>API1:2023</span><div class='bar-track'><div class='bar-fill' style='width:11.5%'></div></div><span class='v'>11%</span></div><div class='bar-row'><span class='label' title='Authentication Failures'>A07:2025</span><div class='bar-track'><div class='bar-fill' style='width:10.2%'></div></div><span class='v'>10%</span></div><div class='bar-row'><span class='label' title='Broken Authentication'>API2:2023</span><div class='bar-track'><div class='bar-fill' style='width:10.2%'></div></div><span class='v'>10%</span></div></div></div>
+</div>
+</details></div></div><div class='svc-group'><h3>user-service <span class='n'>2 hallazgos</span></h3><div class='findings'><details class="finding high" data-severity="Alta" data-service="user-service" data-labels="A07:2025 API2:2023" data-text="vm-d0a6187766fb user-service user-service/src/users.js posible authentication failures / broken authentication javascript a07:2025 api2:2023 cwe-347 authentication failures broken authentication">
+<summary>
+  <div>
+    <div class="f-title">Posible Authentication Failures / Broken Authentication</div>
+    <div class="f-meta"><span class="mono">VM-d0a6187766fb</span><span>user-service</span><code>user-service/src/users.js:11–13</code><span>JavaScript</span></div>
+    <div class="f-tags"><span class='tag' title='Authentication Failures'>A07:2025</span><span class='tag' title='Broken Authentication'>API2:2023</span><span class='tag cwe'>CWE-347</span></div>
+  </div>
+  <div class="f-side">
+    <span class="badge high">Alta</span>
+    <span class="conf" title="Puntaje del clasificador">Confianza <span class="bar-track"><span class="bar-fill" style="display:block;width:70.0%"></span></span>70%</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</summary>
+<div class="f-body">
+  <div><h4>Evidencias</h4><ul><li>Referencia a entrada o a parámetros de una solicitud <span class='ev-lines'>· líneas 11, 12</span></li><li>Lectura o verificación de un token <span class='ev-lines'>· líneas 11, 13</span></li><li>Decodificación de los datos del token <span class='ev-lines'>· línea 13</span></li></ul></div>
+  <div><h4>Remediación sugerida</h4><ul><li>Validar la firma, el algoritmo permitido, el emisor, la audiencia y el vencimiento.</li></ul></div>
+  <div><h4>Por qué esta severidad</h4><p>La identidad podría depender de un token sin firma validada.</p>
+    <dl class="kv" style="margin-top:12px"><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE</dt><dd>CWE-347</dd></dl></div>
+  <div><h4>Categorías OWASP</h4><ul><li><b>A07:2025</b> · Authentication Failures</li><li><b>API2:2023</b> · Broken Authentication</li></ul></div>
+  <div><h4>Puntajes del modelo</h4><div class="bars"><div class='bar-row'><span class='label' title='Authentication Failures'>A07:2025</span><div class='bar-track'><div class='bar-fill' style='width:90.2%'></div></div><span class='v'>90%</span></div><div class='bar-row'><span class='label' title='Broken Authentication'>API2:2023</span><div class='bar-track'><div class='bar-fill' style='width:90.2%'></div></div><span class='v'>90%</span></div><div class='bar-row'><span class='label' title='Broken Access Control'>A01:2025</span><div class='bar-track'><div class='bar-fill' style='width:12.2%'></div></div><span class='v'>12%</span></div><div class='bar-row'><span class='label' title='Broken Object Level Authorization'>API1:2023</span><div class='bar-track'><div class='bar-fill' style='width:12.2%'></div></div><span class='v'>12%</span></div><div class='bar-row'><span class='label' title='Injection'>A05:2025</span><div class='bar-track'><div class='bar-fill' style='width:10.6%'></div></div><span class='v'>11%</span></div></div></div>
+</div>
+</details><details class="finding high" data-severity="Alta" data-service="user-service" data-labels="A01:2025 API1:2023" data-text="vm-84acd878fa3d user-service user-service/src/users.js posible broken access control / broken object level authorization javascript a01:2025 api1:2023 cwe-639 broken access control broken object level authorization">
+<summary>
+  <div>
+    <div class="f-title">Posible Broken Access Control / Broken Object Level Authorization</div>
+    <div class="f-meta"><span class="mono">VM-84acd878fa3d</span><span>user-service</span><code>user-service/src/users.js:4</code><span>JavaScript</span></div>
+    <div class="f-tags"><span class='tag' title='Broken Access Control'>A01:2025</span><span class='tag' title='Broken Object Level Authorization'>API1:2023</span><span class='tag cwe'>CWE-639</span></div>
+  </div>
+  <div class="f-side">
+    <span class="badge high">Alta</span>
+    <span class="conf" title="Puntaje del clasificador">Confianza <span class="bar-track"><span class="bar-fill" style="display:block;width:67.7%"></span></span>68%</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</summary>
+<div class="f-body">
+  <div><h4>Evidencias</h4><ul><li>Lectura de un objeto por identificador <span class='ev-lines'>· línea 4</span></li><li>Referencia a entrada o a parámetros de una solicitud <span class='ev-lines'>· líneas 2, 3, 4</span></li></ul></div>
+  <div><h4>Remediación sugerida</h4><ul><li>Verificar propiedad y permisos del objeto en el servidor en cada acceso.</li></ul></div>
+  <div><h4>Por qué esta severidad</h4><p>Podrían leerse datos de otra cuenta si la operación es accesible.</p>
+    <dl class="kv" style="margin-top:12px"><dt>Estado</dt><dd>Requiere verificación</dd><dt>CWE</dt><dd>CWE-639</dd></dl></div>
+  <div><h4>Categorías OWASP</h4><ul><li><b>A01:2025</b> · Broken Access Control</li><li><b>API1:2023</b> · Broken Object Level Authorization</li></ul></div>
+  <div><h4>Puntajes del modelo</h4><div class="bars"><div class='bar-row'><span class='label' title='Broken Access Control'>A01:2025</span><div class='bar-track'><div class='bar-fill' style='width:89.9%'></div></div><span class='v'>90%</span></div><div class='bar-row'><span class='label' title='Broken Object Level Authorization'>API1:2023</span><div class='bar-track'><div class='bar-fill' style='width:89.9%'></div></div><span class='v'>90%</span></div><div class='bar-row'><span class='label' title='Authentication Failures'>A07:2025</span><div class='bar-track'><div class='bar-fill' style='width:11.9%'></div></div><span class='v'>12%</span></div><div class='bar-row'><span class='label' title='Broken Authentication'>API2:2023</span><div class='bar-track'><div class='bar-fill' style='width:11.9%'></div></div><span class='v'>12%</span></div><div class='bar-row'><span class='label' title='Injection'>A05:2025</span><div class='bar-track'><div class='bar-fill' style='width:11.6%'></div></div><span class='v'>12%</span></div></div></div>
+</div>
+</details></div></div>
+<div class="panel empty" id="no-match" hidden><p>Ningún hallazgo clasificado coincide con los filtros.</p></div>
+
+  </section>
+
+  <section class="block" id="servicios">
+    <div class="block-head"><h2>Microservicios</h2><p>Servicios identificados en el repositorio y sus tecnologías.</p></div>
+    <div class="grid-3"><div class="panel svc"><div class="svc-top"><div><h3>api-gateway</h3><span class="path mono">api-gateway</span></div>
+<span class="svc-count has">2 clasificados</span></div>
+<div class="tech"><span>Node.js</span><span>TypeScript</span></div>
+<span class="muted" style="font-size:13px">Descubierto por: compose</span></div><div class="panel svc"><div class="svc-top"><div><h3>order-service</h3><span class="path mono">order-service</span></div>
+<span class="svc-count has">1 clasificado</span></div>
+<div class="tech"><span>Python</span></div>
+<span class="muted" style="font-size:13px">Descubierto por: compose</span></div><div class="panel svc"><div class="svc-top"><div><h3>product-service</h3><span class="path mono">product-service</span></div>
+<span class="svc-count has">2 clasificados</span></div>
+<div class="tech"><span>Docker</span><span>Java</span></div>
+<span class="muted" style="font-size:13px">Descubierto por: compose</span></div><div class="panel svc"><div class="svc-top"><div><h3>user-service</h3><span class="path mono">user-service</span></div>
+<span class="svc-count has">2 clasificados</span></div>
+<div class="tech"><span>JavaScript</span><span>Node.js</span></div>
+<span class="muted" style="font-size:13px">Descubierto por: compose</span></div></div>
+  </section>
+
+  <section class="block" id="cobertura">
+    <div class="block-head"><h2>Cobertura OWASP</h2>
+      <p>Categorías que el modelo sabe evaluar y cuántos hallazgos cayeron en cada una. Las atenuadas no están cubiertas por el modelo actual.</p></div>
+    <div class="panel"><div class='cov-title'><h3>OWASP Top 10:2025 · Web</h3><span class='muted'>6 de 10 evaluadas</span></div><div class='cov'><div class='cov-item hit'><span class='id'>A01:2025</span><span class='name'>Broken Access Control</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item hit'><span class='id'>A02:2025</span><span class='name'>Security Misconfiguration</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item off'><span class='id'>A03:2025</span><span class='name'>Software Supply Chain Failures</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item hit'><span class='id'>A04:2025</span><span class='name'>Cryptographic Failures</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item hit'><span class='id'>A05:2025</span><span class='name'>Injection</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item off'><span class='id'>A06:2025</span><span class='name'>Insecure Design</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item hit'><span class='id'>A07:2025</span><span class='name'>Authentication Failures</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item off'><span class='id'>A08:2025</span><span class='name'>Software or Data Integrity Failures</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item off'><span class='id'>A09:2025</span><span class='name'>Security Logging and Alerting Failures</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item hit'><span class='id'>A10:2025</span><span class='name'>Mishandling of Exceptional Conditions</span><span class='foot'><span>Evaluada</span><b>1</b></span></div></div><div class='cov-title'><h3>OWASP API Security Top 10:2023</h3><span class='muted'>5 de 10 evaluadas</span></div><div class='cov'><div class='cov-item hit'><span class='id'>API1:2023</span><span class='name'>Broken Object Level Authorization</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item hit'><span class='id'>API2:2023</span><span class='name'>Broken Authentication</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item off'><span class='id'>API3:2023</span><span class='name'>Broken Object Property Level Authorization</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item hit'><span class='id'>API4:2023</span><span class='name'>Unrestricted Resource Consumption</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item off'><span class='id'>API5:2023</span><span class='name'>Broken Function Level Authorization</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item off'><span class='id'>API6:2023</span><span class='name'>Unrestricted Access to Sensitive Business Flows</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item off'><span class='id'>API7:2023</span><span class='name'>Server Side Request Forgery</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item hit'><span class='id'>API8:2023</span><span class='name'>Security Misconfiguration</span><span class='foot'><span>Evaluada</span><b>1</b></span></div><div class='cov-item off'><span class='id'>API9:2023</span><span class='name'>Improper Inventory Management</span><span class='foot'><span>No evaluada</span><b>0</b></span></div><div class='cov-item hit'><span class='id'>API10:2023</span><span class='name'>Unsafe Consumption of APIs</span><span class='foot'><span>Evaluada</span><b>1</b></span></div></div></div>
+  </section>
+  
 </main>
+
+<footer><div class="wrap"><span>VulnMiner · Laboratorio de Desarrollo de Software Seguro</span>
+<span class="mono" title="SHA-256 del modelo">modelo d931286e6d60…</span></div></footer>
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var saved=localStorage.getItem('vm-theme');if(saved)root.setAttribute('data-theme',saved);}catch(e){}
+  var btn=document.getElementById('theme');
+  if(btn)btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var next=dark?'light':'dark';root.setAttribute('data-theme',next);
+    try{localStorage.setItem('vm-theme',next);}catch(e){}
+  });
+  var cards=[].slice.call(document.querySelectorAll('.finding'));
+  var groups=[].slice.call(document.querySelectorAll('.svc-group'));
+  var q=document.getElementById('q'),svc=document.getElementById('svc'),std=document.getElementById('std');
+  var chips=[].slice.call(document.querySelectorAll('.chip[data-sev]'));
+  var counter=document.getElementById('shown'),pcounter=document.getElementById('pshown'),none=document.getElementById('no-match');
+  var pendingBox=document.getElementById('pendientes');
+  var sev=null;
+  function apply(){
+    var text=(q&&q.value||'').trim().toLowerCase(),s=svc&&svc.value,k=std&&std.value,shown=0,pshown=0,total=0;
+    cards.forEach(function(c){
+      var isPending=!!c.closest('.pending');
+      var ok=(isPending||!sev||c.dataset.severity===sev)&&(!s||c.dataset.service===s)&&(!k||c.dataset.labels.indexOf(k)!==-1)&&(!text||c.dataset.text.indexOf(text)!==-1);
+      c.hidden=!ok;
+      if(isPending){if(ok)pshown++;}else{total++;if(ok)shown++;}
+    });
+    groups.forEach(function(g){g.hidden=!g.querySelector('.finding:not([hidden])');});
+    if(counter)counter.textContent=shown;
+    if(pcounter)pcounter.textContent=pshown;
+    if(none)none.hidden=shown!==0||!total;
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var v=c.dataset.sev||null;sev=(sev===v||!v)?null:v;
+    chips.forEach(function(o){o.setAttribute('aria-pressed',String((o.dataset.sev||null)===sev));});apply();
+  });});
+  [q,svc,std].forEach(function(el){if(el)el.addEventListener('input',apply);});
+  var exp=document.getElementById('expand');
+  if(exp)exp.addEventListener('click',function(){
+    var open=exp.dataset.open!=='1';exp.dataset.open=open?'1':'0';exp.textContent=open?'Contraer todo':'Expandir todo';
+    cards.forEach(function(c){if(!c.hidden&&!c.closest('.pending'))c.open=open;});
+  });
+  window.addEventListener('beforeprint',function(){cards.forEach(function(c){if(!c.closest('.pending'))c.open=true;});});
+})();
+</script>
 </body>
 </html>

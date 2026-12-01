@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+import webbrowser
 from pathlib import Path
 
 from .catalog import STANDARDS
@@ -27,6 +28,8 @@ def main(argv=None):
     command.add_argument("--standards", type=csv_option(STANDARDS), default=tuple(STANDARDS))
     command.add_argument("--format", type=csv_option(("json", "html")), default=("json", "html"))
     command.add_argument("--output", default=Path("reportes"), type=Path)
+    command.add_argument("--no-open", dest="open", action="store_false",
+                         help="No abrir el reporte HTML en el navegador al terminar")
     args = parser.parse_args(argv)
     root = args.root.resolve()
     output = args.output.resolve()
@@ -48,4 +51,8 @@ def main(argv=None):
               f"confianza {item['confidence']:.2f} | severidad {item['severity']}")
     for path in paths:
         print(f"Reporte: {path}")
+    html = next((path for path in paths if path.suffix == ".html"), None)
+    if args.open and html is not None:
+        print("Abriendo el reporte en el navegador...")
+        webbrowser.open(html.as_uri())
     return 0

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "project": "review-microservices",
-  "generated_at": "2026-11-23T16:50:53.958158+00:00",
+  "generated_at": "2026-12-01T23:39:18.628761+00:00",
   "standards": [
     "owasp2025",
     "api2023"
   ],
   "model": {
     "algorithm": "logistic",
-    "sha256": "42ec285a8bc95ae20ed8b3d83a57e2bd0058398861cf6ff872910769ccadb8ce",
+    "sha256": "d931286e6d6061cc7c1e7122c3ea6f438011ad75e0aa93edef193cdb5ce8e2dd",
     "confidence": "Puntaje del clasificador sin calibración en entornos de producción."
   },
   "catalog": [

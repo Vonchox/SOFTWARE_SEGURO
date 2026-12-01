@@ -51,7 +51,7 @@ def assess_projects(*, quiet=False):
         output = results / project
         subprocess.run(
             [sys.executable, "-m", "vulnminer", "scan", str(examples / project),
-            "--output", str(output)], cwd=ROOT, check=True,
+            "--output", str(output), "--no-open"], cwd=ROOT, check=True,
             stdout=subprocess.DEVNULL if quiet else None,
         )
         report = json.loads((output / "analisis.json").read_text(encoding="utf-8"))

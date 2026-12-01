@@ -17,6 +17,10 @@ Desde la raíz del proyecto que quieras analizar, ejecuta una instrucción.
 vulnminer scan . --standards owasp2025,api2023 --format json,html --output ./reportes
 ```
 
+Al terminar, el reporte HTML se abre automáticamente en el navegador. Para evitarlo, añade `--no-open`. En el reporte, los hallazgos con categoría OWASP aparecen primero y los de baja confianza se agrupan al final en «Pendientes de revisión».
+
+Los lockfiles (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`, `Pipfile.lock`, etc.) no se analizan: son listas generadas de dependencias de terceros y producían falsos positivos. Las dependencias se auditan con herramientas como `npm audit` o `pip-audit`.
+
 Para la demostración, desde la raíz de este repositorio tras el paso de preparación.
 
 ```powershell
