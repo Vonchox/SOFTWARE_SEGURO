@@ -17,9 +17,9 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 | Campo | Valor |
 |---|---|
-| Estado global | `EN CURSO — F0 completa, F1 parcial` |
+| Estado global | `EN CURSO — F0 completa, F1 parcial, F2/F3 local iniciadas` |
 | Fase actual | `F2` |
-| Tarea en curso | `T-2.1 — envoltura CLI sobre VulnMiner` |
+| Tarea en curso | `T-2.10 — completar fixtures y patches demo` |
 | Rama activa del plan | `feature/devsecops-bootstrap` |
 | Repositorio | `Vonchox/SOFTWARE_SEGURO` |
 | Rama por defecto | `main` |
@@ -32,10 +32,10 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 | Fase | Estado | Tareas |
 |---|---|---|
-| F0 Descubrimiento | `[x]` | 6/6 (verificado localmente) |
+| F0 Descubrimiento | `[x]` | 6/6 |
 | F1 Andamiaje y ramas | `[~]` | T-1.1 local x, T-1.2 x, T-1.3 x, T-1.4 bloqueado |
-| F2 CLI segura | `[ ]` | 0/12 |
-| F3 Pruebas CI | `[ ]` | 0/10 |
+| F2 CLI segura | `[~]` | núcleo implementado; fixtures pendientes |
+| F3 Pruebas CI | `[~]` | Makefile y gate implementados; targets demo pendientes |
 | F4 Workflows | `[ ]` | 0/6 |
 | F5 Telegram | `[ ]` | 0/5 |
 | F6 Promoción/protección | `[ ]` | 0/4 |
@@ -89,10 +89,12 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 |---|---|---|---|
 | 0 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Plan creado. Fase 0 iniciada, entorno y repositorio inventariados, modelo ejecutado sobre demo. |
 | 1 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Fase 0 completada con diseño adaptado. Locales creadas `dev`, `test` y `feature/devsecops-bootstrap`; no se hizo push remoto por falta de permisos. Se creó andamiaje inicial en F1: Makefile fail-closed, policy, CODEOWNERS, template, .env.example y schema. |
+| 2 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | T-2.1 completado: envoltura CLI sobre VulnMiner. Nuevos comandos: `vulnminer scan`, `vulnminer analyze`, `vulnminer emit-error-report`. |
+| 3 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | T-2.2 en curso: parches y fixtures para ejemplos. |
 
-**Verificado:** `make build` mostró `NO IMPLEMENTADO: build` y salió por código 1; `.github/CODEOWNERS` existe; ramas locales `dev`, `test` y `feature/devsecops-bootstrap` creadas.
+**Verificado:** `make build` mostró el stub inicial y salió por código 1; `.github/CODEOWNERS` existe; ramas locales creadas; 5 pruebas verdes del CLI/gate; ejecución limpia = exit 0; simulación ERROR = exit 2; reportes JSON creados. Commit implementado: `ec3c973`.
 
-**Pendiente:** implementar T-2.x y obtener acceso remoto para push/PR/rulesets. **Siguiente paso exacto:** añadir el CLI de diff/reportes sobre VulnMiner.
+**Pendiente:** fixtures/patches, workflows, Telegram y acceso remoto. **Siguiente paso exacto:** crear workflows PR/post-merge/notifier y parches E01–E12.
 
 **Bloqueos:** cuenta `zurupe` sin push/admin en `Vonchox/SOFTWARE_SEGURO`; Telegram aún no creado.
 
@@ -102,6 +104,10 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 - `git fetch --all --prune && git status -sb`: limpio en `main` antes de la fase local.
 - `make build`: falló como esperado con `NO IMPLEMENTADO: build` y código 1.
 - Commit local: `8c4872e feat: iniciar pipeline DevSecOps y andamiaje local [T-0.1-T-1.3]`.
+- `.venv/bin/python -m pytest security-model/tests scripts/ci -q`: 5 tests verdes.
+- `python3 -m vulnminer analyze --base HEAD --head HEAD --scope diff`: exit 0, reporte PASS.
+- `SIMULATE_MODEL_ERROR=true python3 -m vulnminer analyze ...`: exit 2, reporte ERROR.
+- Commit: `ec3c973 feat: añadir CLI de seguridad y evaluador de gates [T-2.1-T-3.9]`.
 
 ### 2.8 Bloqueos
 
