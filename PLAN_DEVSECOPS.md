@@ -17,14 +17,14 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 | Campo | Valor |
 |---|---|
-| Estado global | `EN CURSO — F0 completa, F1 local; iniciando promoción remota F6` |
+| Estado global | `EN CURSO — promoción remota iniciada; PR #1 mergeado en dev y PR #2 dev → test` |
 | Fase actual | `F6` |
-| Tarea en curso | `T-6.1 — promoción inicial por PRs` |
-| Rama activa del plan | `feature/devsecops-bootstrap` |
+| Tarea en curso | `T-6.1 — promoción dev → test → main` |
+| Rama activa del plan | `dev` |
 | Repositorio | `Vonchox/SOFTWARE_SEGURO` |
 | Rama por defecto | `main` |
-| Protecciones | no verificadas; no activas por falta de permisos |
-| Telegram | no |
+| Protecciones | no activadas; falta permiso Admin/rulesets |
+| Telegram | secrets cargados; envío real pendiente de workflow en main |
 | Último agente / fecha | GitHub Copilot / MAI Code 2 Flash / 2026-12-12 |
 | Entrega | 2026-12-15 |
 
