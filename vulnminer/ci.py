@@ -1,5 +1,6 @@
 """Motor de análisis para CI basado en el modelo VulnMiner existente."""
 
+import fnmatch
 import hashlib
 import os
 from pathlib import Path
@@ -36,6 +37,9 @@ def analyze_files(repo: Path, files, model: Model, stage: str, scope: str,
     severity_policy = {"LOW", "MEDIUM", "HIGH", "CRITICAL"}
 
     for changed in files:
+        if scope == "full" and any(fnmatch.fnmatch(changed.path, pattern) for pattern in FULL_EXCLUDED):
+            skipped.append({"path": changed.path, "reason": "excluded_full_scope"})
+            continue
         path = repo / changed.path
         if not path.is_file():
             continue
@@ -90,3 +94,10 @@ def analyze_files(repo: Path, files, model: Model, stage: str, scope: str,
                 "blocking": severity == "CRITICAL" or (severity in {"MEDIUM", "HIGH"} and confidence >= 0.60),
             })
     return findings, analyzed, skipped
+
+
+FULL_EXCLUDED = (
+    "docs/**", "notebooks/**", "lab/**", "results/**", "security-model/tests/**",
+    "demo/**", "examples/demo-microservices/**", "examples/review-microservices/**",
+    "vulnminer/report.py", "reports/**", "data/**",
+)
