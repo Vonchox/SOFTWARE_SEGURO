@@ -17,9 +17,9 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 | Campo | Valor |
 |---|---|
-| Estado global | `EN CURSO — F0 completa, F1/F2/F4 preparadas localmente` |
-| Fase actual | `F4` |
-| Tarea en curso | `T-4.6 — validar workflows localmente` |
+| Estado global | `EN CURSO — F0 completa, F1 local; iniciando promoción remota F6` |
+| Fase actual | `F6` |
+| Tarea en curso | `T-6.1 — promoción inicial por PRs` |
 | Rama activa del plan | `feature/devsecops-bootstrap` |
 | Repositorio | `Vonchox/SOFTWARE_SEGURO` |
 | Rama por defecto | `main` |
@@ -47,7 +47,8 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 - Herramientas: git 2.56.1; gh 2.106.1 autenticado como `zurupe`; Python 3.14.10; Docker 29.10.1; Compose 5.8.1; jq 1.8.2; Make 4.4.1; `actionlint` y `shellcheck` no disponibles.
 - Entorno: Linux.
 - Repositorio: público `Vonchox/SOFTWARE_SEGURO`, rama `main`, sin PRs ni ramas remotas adicionales.
-- Permisos: el usuario autenticado no tiene permisos push/admin sobre el repositorio.
+- Permisos: `zurupe` tiene permiso `WRITE`; se confirmó push al repositorio público. Admin/rulesets aún por verificar.
+- Bloqueo previo B-01: cerrado para push básico. Ramas remotas y PR aún pueden requerir permisos adicionales para rulesets.
 - Microservicios: `api-gateway` (TypeScript/Node), `user-service` (JavaScript/Node), `product-service` (Java/Spring), `order-service` (Python/Flask). Hay dos conjuntos de ejemplos: `demo-microservices` y `review-microservices`.
 - Levantamiento: existe `examples/demo-microservices/docker-compose.yml` y `examples/review-microservices/compose.yaml`; varios servicios son demostraciones estáticas sin pruebas conocidas.
 - Modelo: VulnMiner ya implementado en Python, sin dependencias, `vulnminer/model.json`; usa TF-IDF + logistic/multinomial Naive Bayes para clasificación multietiqueta. Entrada: texto/candidato del archivo; salida: etiquetas OWASP y puntuación de confianza. Artefacto detectado: `vulnminer/model.json`, 188 KiB, sin hashes Git LFS necesarios.
@@ -92,6 +93,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | 2 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | T-2.1 completado: envoltura CLI sobre VulnMiner. Nuevos comandos: `vulnminer scan`, `vulnminer analyze`, `vulnminer emit-error-report`. |
 | 3 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | T-2.2 en curso: parches y fixtures para ejemplos. |
 | 4 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Implementado CLI, reportes, gate, workflows PR/post-merge/notifier, rulesets JSON y scripts locales. 9 pruebas verdes. Dry-run Telegram validado. Parches E01, E02, E09 y E12 aplicables. |
+| 5 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Permiso push confirmado con `WRITE`. Se inicia T-6.1: crear ramas remotas y primer PR `feature/devsecops-bootstrap -> dev`. |
 
 **Verificado:** 9 tests verdes; `git apply --check` pasó para E01-limpio, E02-vulnerable, E09-test-fallido y E12-telegram; dry-run Telegram mostró los campos principales.
 
