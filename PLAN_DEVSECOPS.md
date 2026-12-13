@@ -17,9 +17,9 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 | Campo | Valor |
 |---|---|
-| Estado global | `EN CURSO — F0 completa, F1 parcial, F2/F3 local iniciadas` |
-| Fase actual | `F2` |
-| Tarea en curso | `T-2.10 — completar fixtures y patches demo` |
+| Estado global | `EN CURSO — F0 completa, F1/F2/F4 preparadas localmente` |
+| Fase actual | `F4` |
+| Tarea en curso | `T-4.6 — validar workflows localmente` |
 | Rama activa del plan | `feature/devsecops-bootstrap` |
 | Repositorio | `Vonchox/SOFTWARE_SEGURO` |
 | Rama por defecto | `main` |
@@ -33,11 +33,11 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | Fase | Estado | Tareas |
 |---|---|---|
 | F0 Descubrimiento | `[x]` | 6/6 |
-| F1 Andamiaje y ramas | `[~]` | T-1.1 local x, T-1.2 x, T-1.3 x, T-1.4 bloqueado |
-| F2 CLI segura | `[~]` | núcleo implementado; fixtures pendientes |
-| F3 Pruebas CI | `[~]` | Makefile y gate implementados; targets demo pendientes |
-| F4 Workflows | `[ ]` | 0/6 |
-| F5 Telegram | `[ ]` | 0/5 |
+| F1 Andamiaje y ramas | `[~]` | trabajo local completo; push/rulesets bloqueados |
+| F2 CLI segura | `[~]` | CLI 0/1/2 y reportes implementados; fixtures validados |
+| F3 Pruebas CI | `[~]` | gate/Makefile implementados; Docker y targets remotos pendientes |
+| F4 Workflows | `[~]` | PR, post-merge y notifier creados; actionlint pendiente |
+| F5 Telegram | `[~]` | script, template y workflow preparados; secrets pendientes |
 | F6 Promoción/protección | `[ ]` | 0/4 |
 | F7 Escenarios E01–E12 | `[ ]` | 0/4 |
 | F8 Documentación/defensa | `[ ]` | 0/8 |
@@ -91,10 +91,11 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | 1 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Fase 0 completada con diseño adaptado. Locales creadas `dev`, `test` y `feature/devsecops-bootstrap`; no se hizo push remoto por falta de permisos. Se creó andamiaje inicial en F1: Makefile fail-closed, policy, CODEOWNERS, template, .env.example y schema. |
 | 2 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | T-2.1 completado: envoltura CLI sobre VulnMiner. Nuevos comandos: `vulnminer scan`, `vulnminer analyze`, `vulnminer emit-error-report`. |
 | 3 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | T-2.2 en curso: parches y fixtures para ejemplos. |
+| 4 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Implementado CLI, reportes, gate, workflows PR/post-merge/notifier, rulesets JSON y scripts locales. 9 pruebas verdes. Dry-run Telegram validado. Parches E01, E02, E09 y E12 aplicables. |
 
-**Verificado:** `make build` mostró el stub inicial y salió por código 1; `.github/CODEOWNERS` existe; ramas locales creadas; 5 pruebas verdes del CLI/gate; ejecución limpia = exit 0; simulación ERROR = exit 2; reportes JSON creados. Commit implementado: `ec3c973`.
+**Verificado:** 9 tests verdes; `git apply --check` pasó para E01-limpio, E02-vulnerable, E09-test-fallido y E12-telegram; dry-run Telegram mostró los campos principales.
 
-**Pendiente:** fixtures/patches, workflows, Telegram y acceso remoto. **Siguiente paso exacto:** crear workflows PR/post-merge/notifier y parches E01–E12.
+**Pendiente:** acceso push/admin; creación remota de ramas/rulesets/secrets; validación real con PR. **Siguiente paso exacto:** implementar documentación, trazabilidad y verificar el flujo local completo.
 
 **Bloqueos:** cuenta `zurupe` sin push/admin en `Vonchox/SOFTWARE_SEGURO`; Telegram aún no creado.
 

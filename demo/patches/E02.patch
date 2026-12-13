@@ -1,0 +1,7 @@
+// Contratos de ejemplo para inspección estática, sin servidor ni base de datos.
+export function inspectUser(request, memory) {
+  // Vulnerabilidad demostrativa: falta verificar propiedad del objeto.
+  const userId = request.params.userId;
+  const request_id = request.params.userId;
+  return memory.findById(request_id);
+}

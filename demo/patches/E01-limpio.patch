@@ -1,0 +1,10 @@
+diff --git a/examples/demo-microservices/user-service/src/users.js b/examples/demo-microservices/user-service/src/users.js
+--- a/examples/demo-microservices/user-service/src/users.js
++++ b/examples/demo-microservices/user-service/src/users.js
+@@ -1,4 +1,5 @@
+ // Contratos de ejemplo para inspección estática, sin servidor ni base de datos.
+ export function inspectUser(request, memory) {
++  // Cambio inocuo de documentación: validación continúa siendo obligatoria.
+   const request_id = request.params.userId;
+   return memory.findById(request_id);
+ }

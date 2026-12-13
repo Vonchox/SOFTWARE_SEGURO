@@ -1,0 +1,11 @@
+diff --git a/examples/demo-microservices/user-service/src/users.js b/examples/demo-microservices/user-service/src/users.js
+--- a/examples/demo-microservices/user-service/src/users.js
++++ b/examples/demo-microservices/user-service/src/users.js
+@@ -1,4 +1,6 @@
+ // Contratos de ejemplo para inspección estática, sin servidor ni base de datos.
+ export function inspectUser(request, memory) {
++  // Vulnerabilidad demostrativa: falta verificar propiedad del objeto.
++  const userId = request.params.userId;
+   const request_id = request.params.userId;
+   return memory.findById(request_id);
+ }
