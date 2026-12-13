@@ -26,3 +26,15 @@ def test_html_escape():
 def test_error_message():
     message = format_message(report("ERROR"), "owner/repo", "https://example.com", "abcdef123")
     assert "ERROR DE ANÁLISIS" in message
+
+
+def test_workflow_dispatch_contract():
+    report = {
+        "context": {"pr_number": 0, "pr_author": "GitHub Actions", "source_branch": "main", "target_branch": "main", "stage": "main"},
+        "result": {"overall": "FAIL", "exit_code": 1, "reason": "Mensaje de prueba"},
+        "microservices_affected": ["telegram-test"],
+        "findings": [],
+    }
+    message = format_message(report, "owner/repo", "https://github.com/owner/repo/actions", "abcdef123")
+    assert "Repositorio" in message
+    assert "ALERTA DE SEGURIDAD" in message
