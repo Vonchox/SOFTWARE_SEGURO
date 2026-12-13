@@ -12,7 +12,7 @@
 | REQ-08 Telegram | `scripts/notify/`, notifier workflow | E02/E12 |
 | REQ-09 Reejecución | `pull_request synchronize` | E10 |
 | REQ-10 Protección modelo/pipeline | `CODEOWNERS`, rulesets | PR/rulesets |
-| REQ-11 E01-E12 | `scripts/demo/`, `demo/patches/` | Evidencias pendientes |
+| REQ-11 E01-E12 | `scripts/demo/`, `demo/patches/`, `docs/EVIDENCIAS/` | Evidencias reales pendientes de ejecución y Admin |
 | REQ-12 Entregables | README/docs | Repo/GitHub |
-| REQ-13 Integrantes | Commits/PR propios | Git shortlog |
+| REQ-13 Integrantes | Commits/PR propios | Pendiente: usuarios de los tres integrantes en E01-E12 |
 | REQ-14 Trazabilidad | Este archivo/bitácora | Commits/PR |

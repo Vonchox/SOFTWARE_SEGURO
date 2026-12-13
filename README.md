@@ -66,3 +66,16 @@ py -m lab.notebooks
 Para ejecutar solo el entrenamiento o solo las pruebas de proyectos se pueden usar `py -m lab.train` y `py -m lab.assess_projects`.
 
 La demostración cubre **6 categorías web y 5 de API**. El catálogo de 20 categorías identifica las nueve no evaluadas. Las etiquetas e indicadores CWE son hipótesis para revisión. La confianza expresa el puntaje del modelo y la severidad estima el impacto según el tipo de hallazgo.
+
+## Pipeline DevSecOps
+
+Este repositorio incluye el CLI, workflow por Pull Request, reporte JSON, controles por etapa y notificación Telegram. La rama activa de implementación es `main` y el release estable reciente es `v1.0.16`.
+
+Estado remoto actual:
+
+- PR y promociones `feature/* -> dev -> test -> main` probadas.
+- Post-merge, controles MAIN y Telegram configurados.
+- Reglasets pendientes: `zurupe` tiene permiso `WRITE`, no `ADMIN`.
+- Escenarios E01–E12 preparados; ejecución y evidencias reales pendientes.
+
+Guías: [arquitectura](docs/ARQUITECTURA.md), [trazabilidad](docs/TRAZABILIDAD.md), [escenarios](docs/ESCENARIOS.md) y [evidencias](docs/EVIDENCIAS/README.md).
