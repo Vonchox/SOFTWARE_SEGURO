@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VulnMiner security report",
+  "type": "object",
+  "required": ["schema_version", "tool", "generated_at", "context", "scope", "findings", "summary", "result"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "tool": {"type": "object"},
+    "generated_at": {"type": "string"},
+    "context": {"type": "object", "required": ["repository", "commit_id", "stage"]},
+    "scope": {"enum": ["diff", "full"]},
+    "files_analyzed": {"type": "integer", "minimum": 0},
+    "files_skipped": {"type": "array"},
+    "microservices_affected": {"type": "array", "items": {"type": "string"}},
+    "findings": {"type": "array"},
+    "summary": {"type": "object"},
+    "policy": {"type": "object"},
+    "result": {
+      "type": "object",
+      "required": ["overall", "exit_code", "reason"],
+      "properties": {
+        "overall": {"enum": ["PASS", "FAIL", "ERROR"]},
+        "exit_code": {"enum": [0, 1, 2]}
+      }
+    },
+    "errors": {"type": "array"}
+  }
+}
