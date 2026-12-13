@@ -90,6 +90,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
       - run: make test-unit
 
   integration-tests:
@@ -99,6 +102,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
       - run: make test-integration
 
   functional-tests:
@@ -109,6 +115,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
       - run: make test-functional
 
   api-tests:
@@ -119,6 +128,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
       - run: make test-api
 
   auth-tests:
@@ -129,6 +141,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
       - run: make test-auth
 
   security-regression:
@@ -139,6 +154,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
       - run: make test-security-regression
 
   final-security:

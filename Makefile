@@ -5,8 +5,9 @@ REPORTS ?= reports
 .PHONY: build scan scan-fixtures scan-local test-unit test-integration test-functional test-api test-auth test-security-regression final-security verify-provenance lint-ci verify
 
 build:
-	docker compose -f examples/demo-microservices/docker-compose.yml build
-	docker compose -f examples/review-microservices/compose.yaml build
+	python3 -m py_compile vulnminer/*.py lab/*.py examples/review-microservices/catalog/app/catalog.py examples/demo-microservices/order-service/app/orders.py
+	docker compose -f examples/demo-microservices/docker-compose.yml config >/dev/null
+	docker compose -f examples/review-microservices/compose.yaml config >/dev/null
 
 scan:
 	mkdir -p $(REPORTS)
@@ -27,23 +28,23 @@ test-unit:
 
 test-integration:
 	mkdir -p $(REPORTS)/junit
-	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-integration.xml
+	$(PYTHON_SYSTEM) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-integration.xml
 
 test-functional:
 	mkdir -p $(REPORTS)/junit
-	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-functional.xml
+	$(PYTHON_SYSTEM) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-functional.xml
 
 test-api:
 	mkdir -p $(REPORTS)/junit
-	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-api.xml
+	$(PYTHON_SYSTEM) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-api.xml
 
 test-auth:
 	mkdir -p $(REPORTS)/junit
-	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-auth.xml
+	$(PYTHON_SYSTEM) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-auth.xml
 
 test-security-regression:
 	mkdir -p $(REPORTS)/junit
-	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-security-regression.xml
+	$(PYTHON_SYSTEM) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-security-regression.xml
 
 final-security:
 	mkdir -p $(REPORTS)
