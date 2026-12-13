@@ -1,0 +1,14 @@
+version: 1
+services:
+  api-gateway:
+    - "examples/demo-microservices/api-gateway/**"
+  user-service:
+    - "examples/demo-microservices/user-service/**"
+  product-service:
+    - "examples/demo-microservices/product-service/**"
+  order-service:
+    - "examples/demo-microservices/order-service/**"
+  review-catalog:
+    - "examples/review-microservices/catalog/**"
+  review-dashboard:
+    - "examples/review-microservices/dashboard/**"
