@@ -80,8 +80,22 @@ def main():
     args = parser.parse_args()
 
     try:
-        report_path = Path(args.report) if args.report else find_report(args.report_dir)
-        report = json.loads(report_path.read_text(encoding="utf-8"))
+        if args.event == "workflow_dispatch":
+            report = {
+                "context": {
+                    "pr_number": 0,
+                    "pr_author": "GitHub Actions",
+                    "source_branch": "main",
+                    "target_branch": "main",
+                    "stage": "main",
+                },
+                "result": {"overall": "FAIL", "exit_code": 1, "reason": "Mensaje de prueba"},
+                "microservices_affected": ["telegram-test"],
+                "findings": [],
+            }
+        else:
+            report_path = Path(args.report) if args.report else find_report(args.report_dir)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
         if not isinstance(report, dict):
             raise ValueError("Reporte inválido")
         repo = os.getenv("REPO", "owner/repo")
