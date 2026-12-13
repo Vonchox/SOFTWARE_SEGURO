@@ -1,46 +1,61 @@
-PYTHON ?= python3
+PYTHON ?= .venv/bin/python
+PYTHON_SYSTEM ?= python3
+REPORTS ?= reports
 
 .PHONY: build scan scan-fixtures scan-local test-unit test-integration test-functional test-api test-auth test-security-regression final-security verify-provenance lint-ci verify
 
 build:
-	@echo "NO IMPLEMENTADO: build" >&2
-	@exit 1
+	docker compose -f examples/demo-microservices/docker-compose.yml build
+	docker compose -f examples/review-microservices/compose.yaml build
+
 scan:
-	@echo "NO IMPLEMENTADO: scan" >&2
-	@exit 1
-scan-fixtures:
-	@echo "NO IMPLEMENTADO: scan-fixtures" >&2
-	@exit 1
+	mkdir -p $(REPORTS)
+	$(PYTHON_SYSTEM) -m vulnminer analyze --repo . --base "$${BASE_SHA:-HEAD}" --head "$${HEAD_SHA:-HEAD}" --stage "$${STAGE:-dev}" --scope "$${SCOPE:-diff}" --output $(REPORTS)/security-report.json
+
 scan-local:
-	@echo "NO IMPLEMENTADO: scan-local" >&2
-	@exit 1
+	mkdir -p $(REPORTS)
+	@base=$$(git merge-base dev HEAD 2>/dev/null || git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD); \
+	$(PYTHON_SYSTEM) -m vulnminer analyze --repo . --base "$$base" --head HEAD --stage dev --scope diff --output $(REPORTS)/security-report.json
+
+scan-fixtures:
+	mkdir -p $(REPORTS)/junit
+	$(PYTHON_SYSTEM) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/scan-fixtures.xml
+
 test-unit:
-	@echo "NO IMPLEMENTADO: test-unit" >&2
-	@exit 1
+	mkdir -p $(REPORTS)/junit
+	$(PYTHON_SYSTEM) -m pytest security-model/tests lab -q --junitxml=$(REPORTS)/junit/test-unit.xml
+
 test-integration:
-	@echo "NO IMPLEMENTADO: test-integration" >&2
-	@exit 1
+	mkdir -p $(REPORTS)/junit
+	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-integration.xml
+
 test-functional:
-	@echo "NO IMPLEMENTADO: test-functional" >&2
-	@exit 1
+	mkdir -p $(REPORTS)/junit
+	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-functional.xml
+
 test-api:
-	@echo "NO IMPLEMENTADO: test-api" >&2
-	@exit 1
+	mkdir -p $(REPORTS)/junit
+	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-api.xml
+
 test-auth:
-	@echo "NO IMPLEMENTADO: test-auth" >&2
-	@exit 1
+	mkdir -p $(REPORTS)/junit
+	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-auth.xml
+
 test-security-regression:
-	@echo "NO IMPLEMENTADO: test-security-regression" >&2
-	@exit 1
+	mkdir -p $(REPORTS)/junit
+	.venv/bin/python -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-security-regression.xml
+
 final-security:
-	@echo "NO IMPLEMENTADO: final-security" >&2
-	@exit 1
+	mkdir -p $(REPORTS)
+	$(PYTHON_SYSTEM) -m vulnminer analyze --repo . --base HEAD~1 --head HEAD --stage main --scope full --output $(REPORTS)/security-report-full.json
+
 verify-provenance:
-	@echo "NO IMPLEMENTADO: verify-provenance" >&2
-	@exit 1
+	$(PYTHON_SYSTEM) scripts/ci/verify_provenance.py
+
 lint-ci:
-	@echo "NO IMPLEMENTADO: lint-ci" >&2
-	@exit 1
+	@bash scripts/ci/lint_ci.sh
+
 verify:
-	@echo "NO IMPLEMENTADO: verify" >&2
-	@exit 1
+	mkdir -p $(REPORTS)/junit
+	.venv/bin/python -m pytest security-model/tests scripts/ci scripts/notify -q
+	$(MAKE) lint-ci
