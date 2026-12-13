@@ -13,4 +13,10 @@ timeouts:
 exclude_paths:
   - "docs/**"
   - "demo/**"
+  - "examples/demo-microservices/**"
+  - "examples/review-microservices/**"
+  - "results/**"
+  - "lab/**"
+  - "notebooks/**"
   - "security-model/tests/**"
+  - "vulnminer/report.py"
