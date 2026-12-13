@@ -99,8 +99,9 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 ### 2.7 Comandos verificados
 
 - `python3 -m vulnminer scan examples/demo-microservices --no-open --format json --output /tmp/vulnminer-demo`: 7 hallazgos potenciales, exit 0.
-- `git fetch --all --prune && git status -sb`: limpio en `main`.
-- `gh repo view --json nameWithOwner,visibility,defaultBranchRef,owner`: público, `main`, `Vonchox/SOFTWARE_SEGURO`.
+- `git fetch --all --prune && git status -sb`: limpio en `main` antes de la fase local.
+- `make build`: falló como esperado con `NO IMPLEMENTADO: build` y código 1.
+- Commit local: `8c4872e feat: iniciar pipeline DevSecOps y andamiaje local [T-0.1-T-1.3]`.
 
 ### 2.8 Bloqueos
 
