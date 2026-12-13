@@ -1,0 +1,13 @@
+diff --git a/security-model/tests/test_ci_wrapper.py b/security-model/tests/test_ci_wrapper.py
+--- a/security-model/tests/test_ci_wrapper.py
++++ b/security-model/tests/test_ci_wrapper.py
+@@ -1,4 +1,7 @@
+ from pathlib import Path
+ 
+ from vulnminer.ci_report import microservice_for, category
++
++def test_demo_failure():
++    assert False, "Fallo deliberado del escenario E09"
+ 
+ 
+ def test_microservice_mapping():

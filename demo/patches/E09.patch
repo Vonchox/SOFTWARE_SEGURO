@@ -1,0 +1,10 @@
+from pathlib import Path
+
+from vulnminer.ci_report import microservice_for, category
+
+
+def test_demo_failure():
+    assert False, "Fallo deliberado del escenario E09"
+
+
+def test_microservice_mapping():
