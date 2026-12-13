@@ -6,3 +6,5 @@ build/
 dist/
 .ipynb_checkpoints/
 reportes/
+reports/
+.env

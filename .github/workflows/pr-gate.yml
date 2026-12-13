@@ -1,0 +1,212 @@
+name: DevSecOps PR Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+    branches: [dev, test, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  branch-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      stage: ${{ steps.validate.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate branch flow
+        id: validate
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: bash scripts/ci/validate_branches.sh
+
+  build:
+    needs: branch-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - run: make build
+
+  security-model:
+    needs: branch-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Run SEMMA security model
+        id: model
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          STAGE: ${{ needs.branch-policy.outputs.stage }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          TARGET_BRANCH: ${{ github.event.pull_request.base.ref }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SIMULATE_MODEL_ERROR: ${{ vars.DEVSECOPS_SIMULATE_MODEL_ERROR }}
+        run: |
+          mkdir -p reports
+          set +e
+          python -m vulnminer analyze --repo . --base "$BASE_SHA" --head "$HEAD_SHA" --stage "$STAGE" --scope diff --policy policy/security-policy.yml --services policy/microservices.yml --output reports/security-report.json --pr-number "$PR_NUMBER" --pr-author "$PR_AUTHOR" --source-branch "$SOURCE_BRANCH" --target-branch "$TARGET_BRANCH" --run-url "$RUN_URL"
+          code=$?
+          set -e
+          if [ ! -s reports/security-report.json ]; then
+            [ "$code" -eq 0 ] && code=2
+            python -m vulnminer emit-error-report --code "$code" --reason "CLI sin reporte" --output reports/security-report.json
+          fi
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit "$code"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report-${{ github.event.pull_request.head.sha }}
+          path: reports/
+          retention-days: 90
+          if-no-files-found: error
+
+  unit-tests:
+    needs: branch-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
+      - run: make test-unit
+
+  integration-tests:
+    needs: branch-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
+      - run: make test-integration
+
+  functional-tests:
+    needs: branch-policy
+    if: needs.branch-policy.outputs.stage == 'test' || needs.branch-policy.outputs.stage == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
+      - run: make test-functional
+
+  api-tests:
+    needs: branch-policy
+    if: needs.branch-policy.outputs.stage == 'test' || needs.branch-policy.outputs.stage == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
+      - run: make test-api
+
+  auth-tests:
+    needs: branch-policy
+    if: needs.branch-policy.outputs.stage == 'test' || needs.branch-policy.outputs.stage == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
+      - run: make test-auth
+
+  security-regression:
+    needs: branch-policy
+    if: needs.branch-policy.outputs.stage == 'test' || needs.branch-policy.outputs.stage == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python -m pip install pytest jsonschema
+      - run: make test-security-regression
+
+  final-security:
+    needs: branch-policy
+    if: needs.branch-policy.outputs.stage == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - run: make final-security
+
+  provenance:
+    needs: branch-policy
+    if: needs.branch-policy.outputs.stage == 'main'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Verify test provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make verify-provenance
+
+  reports:
+    if: always()
+    needs: [branch-policy, build, security-model, unit-tests, integration-tests, functional-tests, api-tests, auth-tests, security-regression, final-security, provenance]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Write gate summary
+        run: mkdir -p reports && echo '${{ toJSON(needs) }}' > reports/needs.json
+
+  gate:
+    name: DevSecOps Gate
+    if: always()
+    needs: [branch-policy, build, security-model, unit-tests, integration-tests, functional-tests, api-tests, auth-tests, security-regression, final-security, provenance, reports]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Evaluate gate
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+          STAGE: ${{ needs.branch-policy.outputs.stage }}
+        run: python scripts/ci/evaluate_gate.py --stage "$STAGE" --needs-json "$NEEDS_JSON" --output reports/gate-result.json

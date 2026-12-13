@@ -1,0 +1,22 @@
+version: 1
+block_min_severity: MEDIUM
+min_confidence: 0.60
+always_block_severities: [CRITICAL]
+fail_closed: true
+scope_by_stage:
+  dev: diff
+  test: diff
+  main: full
+timeouts:
+  per_file_seconds: 30
+  total_seconds: 600
+exclude_paths:
+  - "docs/**"
+  - "demo/**"
+  - "examples/demo-microservices/**"
+  - "examples/review-microservices/**"
+  - "results/**"
+  - "lab/**"
+  - "notebooks/**"
+  - "security-model/tests/**"
+  - "vulnminer/report.py"
