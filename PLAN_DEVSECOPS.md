@@ -94,6 +94,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | 3 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | T-2.2 en curso: parches y fixtures para ejemplos. |
 | 4 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Implementado CLI, reportes, gate, workflows PR/post-merge/notifier, rulesets JSON y scripts locales. 9 pruebas verdes. Dry-run Telegram validado. Parches E01, E02, E09 y E12 aplicables. |
 | 5 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Permiso push confirmado con `WRITE`. Se inicia T-6.1: crear ramas remotas y primer PR `feature/devsecops-bootstrap -> dev`. |
+| 6 | 2026-12-13 | GitHub Copilot / MAI Code 2 Flash | PR #1 mergeado en dev y secrets Telegram cargados. PR #2 dev → test mergeado. Detectado fallo real: post-merge de test no tenía pytest antes de las pruebas. Abierto PR #3 feature/fix-postmerge-python → dev. |
 
 **Verificado:** 9 tests verdes; `git apply --check` pasó para E01-limpio, E02-vulnerable, E09-test-fallido y E12-telegram; dry-run Telegram mostró los campos principales.
 
