@@ -17,45 +17,46 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 | Campo | Valor |
 |---|---|
-| Estado global | `EN CURSO — promoción completa hasta main; protección Admin pendiente` |
+| Estado global | `EN CURSO — pipeline y protección activos; E07/E11 verificados; escenarios restantes con el equipo` |
 | Fase actual | `F7/F8` |
-| Tarea en curso | `Esperar Admin; preparar E01-E12 y evidencias` |
-| Rama activa del plan | `main` |
-| Repositorio | `Vonchox/SOFTWARE_SEGURO` |
+| Tarea en curso | `Coordinar E01-E06, E08-E10 y E12 con los integrantes` |
+| Rama activa del plan | `feature/finalize-admin-protection` |
+| Repositorio | `Websityn/SOFTWARE_SEGURO` (antes `Vonchox/SOFTWARE_SEGURO`) |
 | Rama por defecto | `main` |
-| Protecciones | no activadas; usuario `zurupe` tiene permiso WRITE, no ADMIN |
-| Telegram | operativo; mensaje de prueba confirmado en el grupo |
-| Último agente / fecha | GitHub Copilot / MAI Code 2 Flash / 2026-12-12 |
+| Protecciones | rulesets `protect-dev`, `protect-test`, `protect-main` activos; bypass vacío; E11 rechazado |
+| Telegram | secrets configurados; run `49088649060` exitoso y mensaje confirmado en el grupo |
+| Último agente / fecha | GitHub Copilot / MAI Code 2 Flash / 2026-12-13 |
 | Entrega | 2026-12-15 |
 
 ### 2.2 Tablero
 
 | Fase | Estado | Tareas |
 |---|---|---|
-| F0 Descubrimiento | `[x]` | 6/6 |
-| F1 Andamiaje y ramas | `[~]` | trabajo local completo; push/rulesets bloqueados |
-| F2 CLI segura | `[~]` | CLI 0/1/2 y reportes implementados; fixtures validados |
-| F3 Pruebas CI | `[~]` | gate/Makefile implementados; Docker y targets remotos pendientes |
-| F4 Workflows | `[~]` | PR, post-merge y notifier creados; actionlint pendiente |
-| F5 Telegram | `[~]` | script, template y workflow preparados; secrets pendientes |
-| F6 Promoción/protección | `[ ]` | 0/4 |
-| F7 Escenarios E01–E12 | `[ ]` | 0/4 |
-| F8 Documentación/defensa | `[ ]` | 0/8 |
+| F0 Descubrimiento | `[x]` | entorno, servicios, equipo y modelo inventariados |
+| F1 Andamiaje y ramas | `[x]` | ramas base y andamiaje publicados; Actions en solo lectura |
+| F2 CLI segura | `[~]` | CLI 0/1/2 y reportes operativos; reforzar schema/paridad del modelo |
+| F3 Pruebas CI | `[~]` | gate operativo; tipos de prueba aún comparten suite mínima |
+| F4 Workflows | `[x]` | PR Gate, Post-Merge, provenance y release ejecutados |
+| F5 Telegram | `[x]` | secrets y mensaje real de prueba confirmados |
+| F6 Promoción/protección | `[x]` | promociones completadas; tres rulesets activos; E11 rechazado |
+| F7 Escenarios E01–E12 | `[~]` | E07 y E11 verificados; los otros escenarios requieren al equipo |
+| F8 Documentación/defensa | `[~]` | arquitectura y guías listas; clon limpio/ensayo individual pendientes |
 
 ### 2.3 Hallazgos
 
 - Herramientas: git 2.56.1; gh 2.106.1 autenticado como `zurupe`; Python 3.14.10; Docker 29.10.1; Compose 5.8.1; jq 1.8.2; Make 4.4.1; `actionlint` y `shellcheck` no disponibles.
 - Entorno: Linux.
-- Repositorio: público `Vonchox/SOFTWARE_SEGURO`, rama `main`, sin PRs ni ramas remotas adicionales.
-- Permisos: `zurupe` tiene permiso `WRITE`; se confirmó push al repositorio público. Admin/rulesets aún por verificar.
-- Bloqueo previo B-01: cerrado para push básico. Ramas remotas y PR aún pueden requerir permisos adicionales para rulesets.
+- Repositorio canónico: público `Websityn/SOFTWARE_SEGURO`, rama `main`; `Vonchox/SOFTWARE_SEGURO` redirige al nombre actual.
+- Permisos: `zurupe` tiene `ADMIN`; `Vonchox` sigue siendo el code owner.
+- Rulesets `protect-dev`, `protect-test`, `protect-main` activos, sin bypass, una aprobación + revisión de code owner, check requerido `DevSecOps Gate` de GitHub Actions (`integration_id: 15368`).
+- Permisos Actions comprobados: `GITHUB_TOKEN` predeterminado read-only y sin permiso para aprobar PRs.
 - Microservicios: `api-gateway` (TypeScript/Node), `user-service` (JavaScript/Node), `product-service` (Java/Spring), `order-service` (Python/Flask). Hay dos conjuntos de ejemplos: `demo-microservices` y `review-microservices`.
 - Levantamiento: existe `examples/demo-microservices/docker-compose.yml` y `examples/review-microservices/compose.yaml`; varios servicios son demostraciones estáticas sin pruebas conocidas.
 - Modelo: VulnMiner ya implementado en Python, sin dependencias, `vulnminer/model.json`; usa TF-IDF + logistic/multinomial Naive Bayes para clasificación multietiqueta. Entrada: texto/candidato del archivo; salida: etiquetas OWASP y puntuación de confianza. Artefacto detectado: `vulnminer/model.json`, 188 KiB, sin hashes Git LFS necesarios.
 - Predicción real sobre la demo: 12 archivos analizados y 7 hallazgos potenciales. Ejemplos: A02/API8, A10, API4, A05, A04/API10, A01/API1 y A07/API2.
 - Taxonomía: ya contiene OWASP Top 10:2025 y OWASP API Top 10:2023, pero el formato actual no coincide con el reporte contractual previsto.
 - Modelo de ejecución actual: `python -m vulnminer scan ...`; no ofrece códigos 0/1/2 ni análisis por diff.
-- CI/workflows/rulesets existentes: ninguno encontrado.
+- CI/workflows: PR Gate, Post-Merge y Security Notifier ejecutados. Release `v1.0.16` publicado.
 
 ### 2.4 Decisiones propuestas
 
@@ -75,14 +76,14 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 ### 2.5 Preguntas bloqueantes
 
-- `[ ]` Q-01: Trabajo local decidido por el usuario. El repositorio público es `Vonchox/SOFTWARE_SEGURO`, pero `zurupe` no tiene push/admin. Respuesta: continuar solo localmente hasta que se conceda acceso. `Vonchox` puede ser owner y autorizador remoto.
+- `[x]` Q-01: repo público `Websityn/SOFTWARE_SEGURO`; `zurupe` tiene Admin.
 - `[x]` Q-02: Equipo de 3 — Pablo Zurita (`zurupe`), Alex Cuzco (`AlexDCY2004`) y Stiven Díaz (`Vonchox`). Owner/admin propietario provisional: `Vonchox`.
 - `[x]` Q-03: reutilizar VulnMiner como motor SEMMA y envolverlo sin reentrenarlo.
-- `[ ]` Q-05: Telegram todavía no creado/configurado.
+- `[x]` Q-05: bot, grupo y secrets creados; mensaje real confirmado.
 - `[x]` Q-07: aceptar bloqueo MEDIUM+ con confianza ≥0.60; CRITICAL siempre bloquea.
-- `[x]` Q-09: acciones remotas autorizadas, pero el usuario decidió trabajar solo localmente. Los secrets serán cargados por el usuario mediante `gh secret set`.
+- `[x]` Q-09: acciones remotas autorizadas; rulesets aplicadas. Los secrets fueron ingresados por el usuario.
 
-- En la ejecución actual no se hizo `git push`, creación de reglasets, variables, secretos ni apertura de PRs.
+- `DEVSECOPS_SIMULATE_*`: no hay variables activas.
 
 ### 2.6 Bitácora
 
@@ -96,18 +97,25 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | 5 | 2026-12-12 | GitHub Copilot / MAI Code 2 Flash | Permiso push confirmado con `WRITE`. Se inicia T-6.1: crear ramas remotas y primer PR `feature/devsecops-bootstrap -> dev`. |
 | 6 | 2026-12-13 | GitHub Copilot / MAI Code 2 Flash | PR #1 mergeado en dev y secrets Telegram cargados. PR #2 dev → test mergeado. Detectado fallo real: post-merge de test no tenía pytest antes de las pruebas. Abierto PR #3 feature/fix-postmerge-python → dev. |
 | 7 | 2026-12-13 | GitHub Copilot / MAI Code 2 Flash | PR #15 mergeado en main. Main sincronizada, post-merge verde y release/tag estable v1.0.16. Telegram confirmado en el grupo. Permiso de `zurupe` sigue en WRITE; rulesets pendientes de Admin. Variables DEVSECOPS_SIMULATE_* inexistentes. |
+| 8 | 2026-12-13 | GitHub Copilot / MAI Code 2 Flash | Admin confirmado. Rulesets activas y verificadas. Push directo E11 a dev rechazado con GH013. E07 evidenciado con PR #15, run 49088471396, post-merge 49088595931 y reporte JSON. Telegram y release confirmados. |
 
-**Verificado:** 9 tests verdes; `git apply --check` pasó para E01-limpio, E02-vulnerable, E09-test-fallido y E12-telegram; dry-run Telegram mostró los campos principales.
+**Verificado:** 10 tests verdes; lint CI exit 0; `verify_protection.sh` PASS en dev/test/main; Telegram dispatch `49088649060` success y recepción confirmada; release `v1.0.16`; E07/E11 con evidencias iniciales.
 
-**Pendiente:** acceso push/admin; creación remota de ramas/rulesets/secrets; validación real con PR. **Siguiente paso exacto:** implementar documentación, trazabilidad y verificar el flujo local completo.
+**Pendiente:** correr E01-E06, E08-E10 y E12 con los integrantes; adjuntar capturas y evidencia de cada escenario; ensayar defensa y clon limpio. **Siguiente paso exacto:** asignar escenario y usuario de GitHub a cada integrante.
 
-**Bloqueos:** cuenta `zurupe` sin push/admin en `Vonchox/SOFTWARE_SEGURO`; Telegram aún no creado.
+**Bloqueos:** ninguno técnico para ramas. La evidencia completa y REQ-13 dependen de la participación de Pablo, Alex y Stiven.
 
 ### 2.7 Comandos verificados
 
 - `python3 -m vulnminer scan examples/demo-microservices --no-open --format json --output /tmp/vulnminer-demo`: 7 hallazgos potenciales, exit 0.
 - `git fetch --all --prune && git status -sb`: limpio en `main` antes de la fase local.
 - `make build`: falló como esperado con `NO IMPLEMENTADO: build` y código 1.
+- `bash scripts/github/verify_protection.sh Websityn/SOFTWARE_SEGURO`: PASS en dev/test/main; active, bypass vacío, aprobación de code owner y DevSecOps Gate requerido.
+- E11: `git push origin HEAD:dev` rechazado por GH013: `Changes must be made through a pull request`; `DevSecOps Gate` requerido.
+- `.venv/bin/python -m pytest security-model/tests scripts/ci scripts/notify -q`: 10 passed.
+- `bash scripts/ci/lint_ci.sh`: exit 0.
+- Post-merge main `49087563633`: success; release `v1.0.16`.
+- Telegram dispatch `49088649060`: success; el usuario confirmó recepción.
 - Commit local: `8c4872e feat: iniciar pipeline DevSecOps y andamiaje local [T-0.1-T-1.3]`.
 - `.venv/bin/python -m pytest security-model/tests scripts/ci -q`: 5 tests verdes.
 - `python3 -m vulnminer analyze --base HEAD --head HEAD --scope diff`: exit 0, reporte PASS.
@@ -116,7 +124,9 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 ### 2.8 Bloqueos
 
-- B-01: cuenta `zurupe` sin push/admin en el repositorio público. Impacto: no puede crear dev/test, workflows remotos, rulesets, secrets ni PRs.
+- B-01: cerrado; `zurupe` tiene Admin.
+- B-02: E01-E06, E08-E10 y E12 requieren ejecución real y coordinación con el equipo; no marcar hechos sin PR/run/evidencia.
+- B-03: los targets unit/integration/functional/API/auth/security-regression ejecutan actualmente una suite mínima común; faltan pruebas específicas y significativas por servicio/tipo.
 
 ## 3. Arquitectura objetivo adaptada
 

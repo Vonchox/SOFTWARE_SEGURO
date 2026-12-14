@@ -69,13 +69,13 @@ La demostración cubre **6 categorías web y 5 de API**. El catálogo de 20 cate
 
 ## Pipeline DevSecOps
 
-Este repositorio incluye el CLI, workflow por Pull Request, reporte JSON, controles por etapa y notificación Telegram. La rama activa de implementación es `main` y el release estable reciente es `v1.0.16`.
+Este repositorio incluye el CLI, workflow por Pull Request, reporte JSON, controles por etapa y notificación Telegram. El release estable verificado es `v1.0.16`.
 
 Estado remoto actual:
 
-- PR y promociones `feature/* -> dev -> test -> main` probadas.
-- Post-merge, controles MAIN y Telegram configurados.
-- Reglasets pendientes: `zurupe` tiene permiso `WRITE`, no `ADMIN`.
-- Escenarios E01–E12 preparados; ejecución y evidencias reales pendientes.
+- Promociones `feature/* -> dev -> test -> main` probadas.
+- Post-merge, controles MAIN, release y Telegram configurados y ejecutados.
+- Rulesets `dev`, `test`, `main` activas; requieren PR, check `DevSecOps Gate`, una aprobación y code-owner review, sin bypass.
+- E07 y E11 verificados; ejecución del resto E01–E06, E08–E10 y E12 pendiente con el equipo.
 
 Guías: [arquitectura](docs/ARQUITECTURA.md), [trazabilidad](docs/TRAZABILIDAD.md), [escenarios](docs/ESCENARIOS.md) y [evidencias](docs/EVIDENCIAS/README.md).
