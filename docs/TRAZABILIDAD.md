@@ -33,10 +33,10 @@ que se puede abrir durante la defensa (PR, run, fichero o evidencia).
 | E05 `dev → main` | REQ-02 | ídem | local ✔ · GitHub pendiente |
 | E06 `dev → test` | REQ-07 | controles TEST en el PR de promoción | pendiente |
 | E07 `test → main` | REQ-01…REQ-11 | PR #15 + run 49088471396 | **verificado** |
+| E10 corrección del PR rojo→verde | REQ-09 | PR #16, runs 49198509620 (rojo) y 49198958695 (verde) | **verificado** (`docs/EVIDENCIAS/E10/`) |
 | E08 error del modelo | REQ-06 | `SIMULATE_MODEL_ERROR` → exit 2 | local ✔ · GitHub pendiente |
 | E09 prueba fallida | REQ-07, REQ-09 | `check_patches.py` → `unit-tests` rojo | local ✔ · GitHub pendiente |
-| E10 corrección rojo→verde | REQ-09 | `E10-fix.patch` revierte E02 | local ✔ · GitHub pendiente |
-| E11 push directo | REQ-02, REQ-10 | `GH013` en dev/test/main | **verificado** |
+| E11 push directo | REQ-02, REQ-10 | `GH013` en dev/test/main | **verificado** (`docs/EVIDENCIAS/E11/`) |
 | E12 Telegram caído | REQ-08, R5 | `check_patches.py` → exit 1, gate sin cambios | local ✔ · GitHub pendiente |
 
 ## 3. Checklist de la rúbrica (20 puntos)
@@ -56,7 +56,7 @@ que se puede abrir durante la defensa (PR, run, fichero o evidencia).
 | 11 | Controles por etapa (dev/test/main) | matriz de jobs `docs/ARQUITECTURA.md` §1 | ✔ |
 | 12 | Notificación a Telegram | `notify-security.yml` + run 49088649060 | ✔ |
 | 13 | Telegram no altera el gate | E12 + `test_send_failure_never_blocks` | ✔ |
-| 14 | Escenarios E01–E12 ejecutados | `demo/patches/manifest.json` + `docs/EVIDENCIAS/` | parcial (2/12 verificados) |
+| 14 | Escenarios E01–E12 ejecutados | `demo/patches/manifest.json` + `docs/EVIDENCIAS/` | parcial (E07, E10, E11 verificados; el resto requiere el equipo) |
 | 15 | Evidencias por escenario | [`docs/EVIDENCIAS/`](EVIDENCIAS/README.md) | parcial |
 | 16 | Pruebas automatizadas por tipo | `tests/{integration,functional,api,auth,security_regression}` (91) | ✔ |
 | 17 | Golden set / regresión | `make scan-fixtures` + `test_parity.py` | ✔ |
