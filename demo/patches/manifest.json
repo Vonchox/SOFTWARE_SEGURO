@@ -82,7 +82,7 @@
     "base": "dev",
     "target": "dev",
     "patch": "E02-vulnerable.patch",
-    "fix_patch": "E01-limpio.patch",
+    "fix_patch": "E10-fix.patch",
     "expected_exit": 1,
     "expected_fix_exit": 0
   },

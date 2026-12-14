@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Verifica localmente los escenarios con parche: `make scan-fixtures`.
+"""Verifica localmente los escenarios con parche o con condición simulada: `make scan-fixtures`.
 
 Para cada escenario del manifiesto que lleve parche:
 
 1. extrae una copia limpia del árbol versionado (`git archive HEAD`),
 2. aplica `demo/patches/<parche>` (si no aplica, el escenario está roto),
 3. ejecuta el CLI en modo `diff` como lo haría el workflow,
-4. comprueba el código de salida (0/1/2) y la categoría OWASP esperada.
+4. comprueba el código de salida (0/1/2), la categoría OWASP esperada y,
+   si el escenario lo pide (E10), que el commit de corrección pasa a verde.
+
+Los escenarios sin parche pero con condición simulada (E08: el modelo falla)
+se ejecutan sobre el árbol limpio con la variable de entorno correspondiente.
 
 Es el "golden set" del T-2.10: si falla, el gate no puede demostrar nada, así
 que la verificación termina con código ≠ 0 (fail-closed).
@@ -68,11 +72,11 @@ def analyze(cwd: Path, base: str, head: str, env: dict) -> tuple[int, dict]:
 
 
 def check_scenario(name: str, spec: dict, verbose: bool) -> tuple[bool, str]:
-    if not spec.get("patch"):
+    if not spec.get("patch") and not spec.get("env"):
         return True, "sin parche local (se verifica en GitHub)"
 
-    patch = ROOT / "demo" / "patches" / spec["patch"]
-    if not patch.is_file():
+    patch = ROOT / "demo" / "patches" / spec["patch"] if spec.get("patch") else None
+    if patch and not patch.is_file():
         return False, f"no existe el parche {spec['patch']}"
 
     with tempfile.TemporaryDirectory(prefix=f"vulnminer-{name}-") as tmp:
@@ -81,13 +85,18 @@ def check_scenario(name: str, spec: dict, verbose: bool) -> tuple[bool, str]:
 
         # 1) el parche tiene que aplicarse sobre la rama base. Si no aplica,
         #    la excepción sube a main() y el escenario se reporta como FAIL.
-        run(["git", "apply", "--check", str(patch)], cwd=work)
-        run(["git", "apply", str(patch)], cwd=work)
-        commit_all(work, f"{name}: aplicar parche de demostración")
+        if patch:
+            run(["git", "apply", "--check", str(patch)], cwd=work)
+            run(["git", "apply", str(patch)], cwd=work)
+            commit_all(work, f"{name}: aplicar parche de demostración")
 
         # 2) el modelo debe devolver el código esperado
         env = spec.get("env", {})
-        code, report = analyze(work, "HEAD~1", "HEAD", env)
+        if patch:
+            code, report = analyze(work, "HEAD~1", "HEAD", env)
+        else:
+            # Sin parche (E08): se provoca la condición sobre el árbol limpio.
+            code, report = analyze(work, "HEAD", "HEAD", env)
 
         expected = spec["expected_exit"]
         if code != expected:
@@ -100,6 +109,8 @@ def check_scenario(name: str, spec: dict, verbose: bool) -> tuple[bool, str]:
         if expected_overall and overall != expected_overall:
             return False, f"result.overall={overall}, se esperaba {expected_overall}"
 
+        detail = f"exit={code} reporte={overall} hallazgos={report.get('summary', {}).get('total')}"
+
         expected_category = spec.get("expected_category")
         if expected_category:
             categories = {
@@ -108,10 +119,23 @@ def check_scenario(name: str, spec: dict, verbose: bool) -> tuple[bool, str]:
             }
             if expected_category not in categories:
                 return False, f"categorías {sorted(categories)}, se esperaba {expected_category}"
-
-        detail = f"exit={code} reporte={overall} hallazgos={report.get('summary', {}).get('total')}"
-        if expected_category:
             detail += f" categoría={expected_category}"
+
+        # E10: el commit de corrección debe pasar de rojo a verde.
+        fix_patch = spec.get("fix_patch")
+        if fix_patch:
+            fix = ROOT / "demo" / "patches" / fix_patch
+            if not fix.is_file():
+                return False, f"no existe el parche de corrección {fix_patch}"
+            run(["git", "apply", "--check", str(fix)], cwd=work)
+            run(["git", "apply", str(fix)], cwd=work)
+            commit_all(work, f"{name}: aplicar corrección")
+            fix_code, fix_report = analyze(work, "HEAD~1", "HEAD", {})
+            expected_fix = spec.get("expected_fix_exit", 0)
+            if fix_code != expected_fix:
+                return False, f"tras corregir exit={fix_code}, se esperaba {expected_fix}"
+            detail += f" → corregido exit={fix_code} reporte={fix_report.get('result', {}).get('overall')}"
+
         return True, detail
 
 
