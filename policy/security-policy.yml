@@ -21,6 +21,10 @@ timeouts:
 # ── Exclusiones (solo código que no es producto) ──────────────────────────────
 # Los microservicios NO se excluyen: se analizan y se reportan. Lo que se
 # declara aquí es documentación, notas, resultados de experimentos y tests.
+# Los tests se excluyen porque contienen a propósito los anti-patrones que
+# verifican (fixtures de BOLA, JWT sin verificar, TLS desactivado…): analizarlos
+# como producto bloquearía el propio gate que los comprueba. Su contenido se
+# valida con el golden set y con tests/auth, no con el modelo.
 exclude_paths:
   - "docs/**"
   - "demo/**"
@@ -29,6 +33,7 @@ exclude_paths:
   - "results/**"
   - "reports/**"
   - "data/**"
+  - "tests/**"
   - "security-model/tests/**"
   - "__pycache__/**"
   - ".venv/**"

@@ -82,6 +82,17 @@ def test_policy_does_not_hide_the_service_corpus():
     assert policy["scope_by_stage"]["main"] == "full"
 
 
+def test_policy_excludes_test_fixtures_but_not_the_product():
+    """Los tests contienen anti-patrones a propósito; el producto no se excluye."""
+    import yaml
+
+    policy = yaml.safe_load((ROOT / "policy" / "security-policy.yml").read_text(encoding="utf-8"))
+    excluded = set(policy["exclude_paths"])
+    assert "tests/**" in excluded and "security-model/tests/**" in excluded
+    for product in ("vulnminer/**", "scripts/**", "policy/**"):
+        assert product not in excluded, f"la política excluye código de producto: {product}"
+
+
 def test_no_secret_is_tracked_by_git():
     import subprocess
 
