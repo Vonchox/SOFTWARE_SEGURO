@@ -1,28 +1,159 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Websityn/SOFTWARE_SEGURO/security-model/schemas/security-report.schema.json",
   "title": "VulnMiner security report",
+  "description": "Contrato del reporte JSON del gate DevSecOps (Anexo A del plan). Debe validar en los tres resultados: PASS, FAIL y ERROR.",
   "type": "object",
-  "required": ["schema_version", "tool", "generated_at", "context", "scope", "findings", "summary", "result"],
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "tool", "generated_at", "context", "scope",
+    "files_analyzed", "files_skipped", "microservices_affected",
+    "findings", "summary", "policy", "result", "errors"
+  ],
   "properties": {
-    "schema_version": {"type": "string"},
-    "tool": {"type": "object"},
-    "generated_at": {"type": "string"},
-    "context": {"type": "object", "required": ["repository", "commit_id", "stage"]},
+    "schema_version": {"type": "string", "pattern": "^1\\."},
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "model_version", "model_sha256"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1},
+        "model_sha256": {"type": "string", "minLength": 1}
+      }
+    },
+    "generated_at": {"type": "string", "minLength": 1},
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "event", "pr_number", "pr_author", "source_branch",
+                   "target_branch", "stage", "commit_id", "base_sha", "run_url"],
+      "properties": {
+        "repository": {"type": "string"},
+        "event": {"type": "string", "minLength": 1},
+        "pr_number": {"type": ["integer", "null"], "minimum": 0},
+        "pr_author": {"type": ["string", "null"]},
+        "source_branch": {"type": ["string", "null"]},
+        "target_branch": {"type": ["string", "null"]},
+        "stage": {"enum": ["dev", "test", "main"]},
+        "commit_id": {"type": "string"},
+        "base_sha": {"type": "string"},
+        "run_url": {"type": ["string", "null"]}
+      }
+    },
     "scope": {"enum": ["diff", "full"]},
     "files_analyzed": {"type": "integer", "minimum": 0},
-    "files_skipped": {"type": "array"},
-    "microservices_affected": {"type": "array", "items": {"type": "string"}},
-    "findings": {"type": "array"},
-    "summary": {"type": "object"},
-    "policy": {"type": "object"},
+    "files_skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "reason"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "microservices_affected": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "$comment": "'known' (hallazgos informados que no bloquean) es opcional para seguir aceptando reportes emitidos por versiones anteriores del gate.",
+      "required": ["total", "blocking",
+                   "by_severity",
+                   "by_owasp_top10_2025", "by_owasp_api_top10_2023"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "blocking": {"type": "integer", "minimum": 0},
+        "known": {"type": "integer", "minimum": 0},
+        "by_severity": {"type": "object"},
+        "by_owasp_top10_2025": {"type": "object"},
+        "by_owasp_api_top10_2023": {"type": "object"}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "block_min_severity", "min_confidence"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "block_min_severity": {"enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]},
+        "min_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "always_block_severities": {"type": "array", "items": {"type": "string"}},
+        "fail_closed": {"type": "boolean"}
+      }
+    },
     "result": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["overall", "exit_code", "reason"],
       "properties": {
         "overall": {"enum": ["PASS", "FAIL", "ERROR"]},
-        "exit_code": {"enum": [0, 1, 2]}
+        "exit_code": {"enum": [0, 1, 2]},
+        "reason": {"type": "string"}
       }
     },
-    "errors": {"type": "array"}
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "message": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "owasp_top10_2025": {"$ref": "#/$defs/owaspId"},
+        "owasp_api_top10_2023": {"$ref": "#/$defs/owaspId"}
+      }
+    },
+    "owaspId": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^(A(0[1-9]|10):2025|API(10|[1-9]):2023)$"},
+        "name": {"type": "string", "minLength": 1}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "commit_id", "microservice", "file", "line_start", "line_end",
+                   "category", "severity", "confidence", "description", "recommendation",
+                   "detection_source", "blocking"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^F-[0-9]{3,}$"},
+        "commit_id": {"type": "string"},
+        "microservice": {"type": "string", "minLength": 1},
+        "file": {"type": "string", "minLength": 1},
+        "line_start": {"type": "integer", "minimum": 1},
+        "line_end": {"type": "integer", "minimum": 1},
+        "category": {"$ref": "#/$defs/category"},
+        "severity": {"enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "description": {"type": "string", "minLength": 1},
+        "recommendation": {"type": "string", "minLength": 1},
+        "detection_source": {"enum": ["model", "rule", "model+rule"]},
+        "cwe": {"type": ["string", "null"]},
+        "known": {"type": "boolean"},
+        "blocking": {"type": "boolean"}
+      }
+    }
   }
 }

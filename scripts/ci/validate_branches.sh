@@ -6,13 +6,13 @@ fail() { echo "::error title=Flujo de ramas inválido::$1"; exit 1; }
 case "$base" in
   dev)
     [[ "$head" =~ ^feature/[A-Za-z0-9._/-]+$ ]] || fail "Hacia dev solo se acepta feature/* (origen: $head)"
-    stage=dev ;;
+    stage="dev" ;;
   test)
     [[ "$head" == "dev" ]] || fail "Hacia test solo se acepta dev (origen: $head)"
-    stage=test ;;
+    stage="test" ;;
   main)
     [[ "$head" == "test" ]] || fail "Hacia main solo se acepta test (origen: $head)"
-    stage=main ;;
+    stage="main" ;;
   *) fail "Rama destino no gobernada: $base" ;;
 esac
 echo "stage=$stage" >> "${GITHUB_OUTPUT:?}"

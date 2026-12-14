@@ -1,0 +1,15 @@
+DevSecOps Gate	pass	6s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999451889	
+api-tests	pass	10s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362121	
+auth-tests	pass	7s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362204	
+branch-policy	pass	6s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999323929	
+build	pass	5s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362188	
+final-security	pass	6s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362216	
+functional-tests	pass	10s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362178	
+integration-tests	pass	6s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362113	
+provenance	pass	8s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362218	
+reports	pass	4s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999422073	
+security-model	pass	6s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362154	
+security-regression	pass	11s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362250	
+unit-tests	pass	6s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396/job/150999362195	
+release	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088437665/job/150999267698	
+validate	pass	9s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088437665/job/150999216402	

@@ -1,22 +1,95 @@
 version: 1
-block_min_severity: MEDIUM
-min_confidence: 0.60
-always_block_severities: [CRITICAL]
-fail_closed: true
+
+# ── Política de bloqueo (decisión D-04) ───────────────────────────────────────
+# Cambiar estos umbrales CAMBIA el comportamiento del gate: es la única fuente
+# de verdad (antes estaban hardcodeados en el código y este fichero no se leía).
+block_min_severity: MEDIUM        # CRITICAL | HIGH | MEDIUM | LOW | INFO
+min_confidence: 0.60              # por debajo se informa pero no bloquea…
+always_block_severities: [CRITICAL]   # …salvo estas, que bloquean siempre
+fail_closed: true                 # R5: cualquier error interno ⇒ exit 2
+
+# ── Alcance por etapa ─────────────────────────────────────────────────────────
 scope_by_stage:
-  dev: diff
+  dev: diff        # el gate bloquea lo que el PR introduce
   test: diff
-  main: full
+  main: full       # control final sobre todo el repositorio
+
 timeouts:
   per_file_seconds: 30
   total_seconds: 600
+
+# ── Exclusiones (solo código que no es producto) ──────────────────────────────
+# Los microservicios NO se excluyen: se analizan y se reportan. Lo que se
+# declara aquí es documentación, notas, resultados de experimentos y tests.
+# Los tests se excluyen porque contienen a propósito los anti-patrones que
+# verifican (fixtures de BOLA, JWT sin verificar, TLS desactivado…): analizarlos
+# como producto bloquearía el propio gate que los comprueba. Su contenido se
+# valida con el golden set y con tests/auth, no con el modelo.
 exclude_paths:
   - "docs/**"
   - "demo/**"
-  - "examples/demo-microservices/**"
-  - "examples/review-microservices/**"
-  - "results/**"
-  - "lab/**"
   - "notebooks/**"
+  - "lab/**"
+  - "results/**"
+  - "reports/**"
+  - "data/**"
+  - "tests/**"
   - "security-model/tests/**"
-  - "vulnminer/report.py"
+  - "__pycache__/**"
+  - ".venv/**"
+
+# ── Hallazgos conocidos (golden set / T-3.8) ──────────────────────────────────
+# Se analizan y aparecen en el reporte, pero no bloquean por sí solos.
+# `applies_to` distingue dos casos:
+#   [full]        → corpus de demostración intencionalmente vulnerable. En el
+#                   control final de `main` no bloquea (es un fixture), pero en
+#                   modo `diff` sí: por eso E02 sigue demostrando el bloqueo.
+#   [diff, full]  → falsos positivos conocidos del modelo sobre el propio
+#                   código del escáner (HTML/JS dentro de f-strings de
+#                   vulnminer/report.py). Sin esto, cualquier PR que tocara ese
+#                   fichero quedaría bloqueado sin solución posible.
+known_findings:
+  - path: "examples/demo-microservices/api-gateway/src/application.ts"
+    category: "A02:2025"
+    applies_to: ["full"]
+    reason: "Fixture de demostración: modo depuración activo y cabeceras por defecto."
+  - path: "examples/demo-microservices/api-gateway/src/application.ts"
+    category: "A10:2025"
+    applies_to: ["full"]
+    reason: "Fixture de demostración: captura de excepción vacía en refreshPreview."
+  - path: "examples/demo-microservices/order-service/app/orders.py"
+    category: "A06:2025"
+    applies_to: ["full"]
+    reason: "Fixture de demostración: listado sin límite de tamaño (API4)."
+  - path: "examples/demo-microservices/product-service/src/main/java/lab/ProductExample.java"
+    category: "A05:2025"
+    applies_to: ["full"]
+    reason: "Fixture de demostración: consulta construida por concatenación."
+  - path: "examples/demo-microservices/product-service/src/main/resources/application.properties"
+    category: "A04:2025"
+    applies_to: ["full"]
+    reason: "Fixture de demostración: configuración TLS/certificado insegura."
+  - path: "examples/demo-microservices/user-service/src/users.js"
+    category: "A01:2025"
+    applies_to: ["full"]
+    reason: "Fixture de demostración (E02): acceso a objeto sin verificar propiedad."
+  - path: "examples/demo-microservices/user-service/src/users.js"
+    category: "A07:2025"
+    applies_to: ["full"]
+    reason: "Fixture de demostración (E02): token decodificado sin verificar firma."
+  - path: "examples/review-microservices/dashboard/application.yml"
+    category: "A02:2025"
+    applies_to: ["full"]
+    reason: "Fixture de revisión: configuración insegura."
+  - path: "examples/review-microservices/dashboard/src/dashboard.ts"
+    category: "A01:2025"
+    applies_to: ["full"]
+    reason: "Fixture de revisión: acceso a objeto sin verificar propiedad."
+  - path: "vulnminer/report.py"
+    category: "A05:2025"
+    applies_to: ["diff", "full"]
+    reason: "Falso positivo del modelo sobre plantillas HTML/JS dentro de f-strings del generador de reportes."
+  - path: "vulnminer/report.py"
+    category: "A10:2025"
+    applies_to: ["diff", "full"]
+    reason: "Falso positivo del modelo sobre bloques capturados sin manejo del error dentro de las plantillas del generador de reportes."

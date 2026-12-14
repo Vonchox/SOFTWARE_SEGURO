@@ -1,13 +1,16 @@
-diff --git a/security-model/tests/test_ci_wrapper.py b/security-model/tests/test_ci_wrapper.py
---- a/security-model/tests/test_ci_wrapper.py
-+++ b/security-model/tests/test_ci_wrapper.py
-@@ -1,4 +1,7 @@
- from pathlib import Path
- 
- from vulnminer.ci_report import microservice_for, category
+diff --git a/security-model/tests/test_e09_demo_failure.py b/security-model/tests/test_e09_demo_failure.py
+new file mode 100644
+index 0000000..67e3f76
+--- /dev/null
++++ b/security-model/tests/test_e09_demo_failure.py
+@@ -0,0 +1,10 @@
++"""Escenario E09: prueba que DEBE fallar para demostrar el bloqueo del gate.
 +
-+def test_demo_failure():
++Este fichero solo existe mientras dura el escenario E09 (lo añade el parche
++demo/patches/E09-test-fallido.patch). El modelo no debe marcar nada aquí: el
++merge se bloquea porque `unit-tests` termina en rojo, no por el escáner.
++"""
++
++
++def test_demo_failure_e09():
 +    assert False, "Fallo deliberado del escenario E09"
- 
- 
- def test_microservice_mapping():

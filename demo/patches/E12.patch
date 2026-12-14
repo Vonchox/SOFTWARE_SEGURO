@@ -1,7 +1,0 @@
-// Muestra estática de configuración. No arranca un servidor.
-export const gatewaySettings = {
-  // Vulnerabilidad demostrativa: CORS abierto.
-  cors: '*',
-  headers: { cacheControl: "private" },
-  debug: true,
-};

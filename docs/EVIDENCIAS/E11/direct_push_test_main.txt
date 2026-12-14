@@ -1,0 +1,9 @@
+=== E11: push directo a test
+To https://github.com/Vonchox/SOFTWARE_SEGURO.git
+ ! [remote rejected] HEAD -> test (push declined due to repository rule violations)
+error: falló el empuje de algunas referencias a 'https://github.com/Vonchox/SOFTWARE_SEGURO.git'
+
+=== E11: push directo a main
+To https://github.com/Vonchox/SOFTWARE_SEGURO.git
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+error: falló el empuje de algunas referencias a 'https://github.com/Vonchox/SOFTWARE_SEGURO.git'
