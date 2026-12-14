@@ -4,9 +4,31 @@ import html
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+VALID_OVERALL = {"PASS", "FAIL", "ERROR"}
+
+
+def validate_report(report) -> dict:
+    """Comprobación mínima del contrato antes de formatear el mensaje.
+
+    Un reporte malformado o de otro formato no debe traducirse en un mensaje
+    engañoso: se rechaza y el notificador termina sin enviar nada.
+    """
+    if not isinstance(report, dict):
+        raise ValueError("Reporte inválido: debe ser un objeto JSON")
+    result = report.get("result")
+    if not isinstance(result, dict) or result.get("overall") not in VALID_OVERALL:
+        raise ValueError("Reporte inválido: result.overall debe ser PASS, FAIL o ERROR")
+    if not isinstance(report.get("findings", []), list):
+        raise ValueError("Reporte inválido: findings debe ser una lista")
+    context = report.get("context")
+    if context is not None and not isinstance(context, dict):
+        raise ValueError("Reporte inválido: context debe ser un objeto")
+    return report
 
 
 def find_report(report_dir: str):
@@ -80,7 +102,12 @@ def main():
     args = parser.parse_args()
 
     try:
-        if args.event == "workflow_dispatch":
+        if args.report or args.report_dir:
+            # Fuente explícita: `--report` / `--report-dir` mandan sobre el
+            # mensaje sintético de workflow_dispatch (T-5.2).
+            report_path = Path(args.report) if args.report else find_report(args.report_dir)
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+        elif args.event == "workflow_dispatch":
             report = {
                 "context": {
                     "pr_number": 0,
@@ -94,10 +121,9 @@ def main():
                 "findings": [],
             }
         else:
-            report_path = Path(args.report) if args.report else find_report(args.report_dir)
+            report_path = find_report(args.report_dir)
             report = json.loads(report_path.read_text(encoding="utf-8"))
-        if not isinstance(report, dict):
-            raise ValueError("Reporte inválido")
+        report = validate_report(report)
         repo = os.getenv("REPO", "owner/repo")
         run_url = os.getenv("RUN_URL", "")
         sha = os.getenv("HEAD_SHA", "")
@@ -118,17 +144,29 @@ def main():
         payload = json.dumps({"chat_id": chat_id, "text": message, "parse_mode": "HTML", "disable_web_page_preview": True}).encode()
         url = f"https://api.telegram.org/bot{token}/sendMessage"
         request = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(request, timeout=10) as response:
-                response.read()
-        except urllib.error.HTTPError as exc:
-            print(f"::warning::Telegram HTTP {exc.code}; el gate no cambia", file=sys.stderr)
-            return 0
-        except urllib.error.URLError as exc:
-            print("::warning::Telegram no disponible; el gate no cambia", file=sys.stderr)
-            return 0
+        # Reintento corto: un fallo transitorio no debe perder la alerta.
+        for attempt in (1, 2):
+            try:
+                with urllib.request.urlopen(request, timeout=10) as response:
+                    response.read()
+                return 0
+            except urllib.error.HTTPError as exc:
+                if attempt == 2:
+                    print(f"::warning::Telegram HTTP {exc.code}; el gate no cambia", file=sys.stderr)
+                    return 0
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                if attempt == 2:
+                    # Nunca se imprime la URL: ahí vive el token.
+                    print(f"::warning::Telegram no disponible ({type(exc).__name__}); el gate no cambia", file=sys.stderr)
+                    return 0
+            time.sleep(1)
         return 0
     except Exception as exc:
+        # En `--dry-run` el error es un fallo de validación y sale en rojo;
+        # en envío real el notificador jamás cambia el resultado del gate (R5).
+        if args.dry_run:
+            print(f"ERROR al preparar el mensaje: {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 1
         print(f"::warning::No se pudo preparar Telegram: {type(exc).__name__}; el gate no cambia", file=sys.stderr)
         return 0
 

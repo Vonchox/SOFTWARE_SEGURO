@@ -32,23 +32,23 @@ test-unit:
 
 test-integration:
 	mkdir -p $(REPORTS)/junit
-	$(PYTHON) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-integration.xml
+	$(PYTHON) -m pytest tests/integration scripts/ci -q --junitxml=$(REPORTS)/junit/test-integration.xml
 
 test-functional:
 	mkdir -p $(REPORTS)/junit
-	$(PYTHON) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-functional.xml
+	$(PYTHON) -m pytest tests/functional -q --junitxml=$(REPORTS)/junit/test-functional.xml
 
 test-api:
 	mkdir -p $(REPORTS)/junit
-	$(PYTHON) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-api.xml
+	$(PYTHON) -m pytest tests/api -q --junitxml=$(REPORTS)/junit/test-api.xml
 
 test-auth:
 	mkdir -p $(REPORTS)/junit
-	$(PYTHON) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-auth.xml
+	$(PYTHON) -m pytest tests/auth -q --junitxml=$(REPORTS)/junit/test-auth.xml
 
 test-security-regression:
 	mkdir -p $(REPORTS)/junit
-	$(PYTHON) -m pytest security-model/tests -q --junitxml=$(REPORTS)/junit/test-security-regression.xml
+	$(PYTHON) -m pytest tests/security_regression -q --junitxml=$(REPORTS)/junit/test-security-regression.xml
 
 final-security:
 	mkdir -p $(REPORTS)
@@ -64,7 +64,7 @@ lint-ci:
 # revisa el CI y ejecuta la suite completa (sin `|| true`: si algo falla, sale rojo).
 verify: build scan-fixtures lint-ci
 	mkdir -p $(REPORTS)/junit
-	$(PYTHON) -m pytest security-model/tests scripts/ci scripts/notify -q --junitxml=$(REPORTS)/junit/verify.xml
+	$(PYTHON) -m pytest security-model/tests tests scripts/ci scripts/notify lab -q --junitxml=$(REPORTS)/junit/verify.xml
 
 # Escenarios E01-E12 contra GitHub: make demo-scenario ID=E02 FLAGS=--watch
 demo-scenario:
