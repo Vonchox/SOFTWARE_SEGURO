@@ -57,6 +57,9 @@ def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
     if overall == "ERROR":
         title = "⚠️ <b>ERROR DE ANÁLISIS: MERGE BLOQUEADO PREVENTIVAMENTE</b>"
         details = ""
+    elif overall == "PASS":
+        title = "✅ <b>ANÁLISIS DE SEGURIDAD APROBADO</b>"
+        details = ""
     else:
         title = "🚨 <b>ALERTA DE SEGURIDAD: MERGE BLOQUEADO</b>"
         details = ""
@@ -86,7 +89,7 @@ def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
         f"<b>Microservicios:</b> {safe_text(services)}\n"
         f"<b>Vulnerabilidades detectadas:</b> {len(findings)}\n"
         f"{details}"
-        f"<b>Estado:</b> {safe_text('Análisis no completado (bloqueo preventivo)' if overall == 'ERROR' else 'Integración rechazada')}\n"
+        f"<b>Estado:</b> {safe_text({'ERROR': 'Análisis no completado (bloqueo preventivo)', 'PASS': 'Controles en verde; el merge queda habilitado'}.get(overall, 'Integración rechazada'))}\n"
         f"<a href=\"{safe_text(run_url, 500)}\">Consultar reporte en GitHub Actions</a>"
     )
     return message[:4096]
