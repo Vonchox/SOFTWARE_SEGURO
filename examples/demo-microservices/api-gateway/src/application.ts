@@ -15,3 +15,9 @@ export function refreshPreview(simulate: () => void): void {
   } catch (error) {
   }
 }
+
+// Vulnerabilidad demostrativa (E12): configuración de CORS abierta.
+export const insecureCorsSettings = {
+  cors: "*",
+  debug: true,
+};
