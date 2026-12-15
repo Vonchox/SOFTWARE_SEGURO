@@ -1,10 +1,11 @@
 diff --git a/examples/demo-microservices/user-service/src/users.js b/examples/demo-microservices/user-service/src/users.js
+index 56568b8..9222e0d 100644
 --- a/examples/demo-microservices/user-service/src/users.js
 +++ b/examples/demo-microservices/user-service/src/users.js
-@@ -1,4 +1,5 @@
- // Contratos de ejemplo para inspección estática, sin servidor ni base de datos.
- export function inspectUser(request, memory) {
-+  // Cambio inocuo de documentación: validación continúa siendo obligatoria.
-   const request_id = request.params.userId;
-   return memory.findById(request_id);
+@@ -12,3 +12,6 @@ export function readIdentity(request, jwt) {
+   const sessionToken = request.headers.authorization;
+   return jwt.decode(sessionToken);
  }
++
++// Cambio inocuo de documentación: la validación continúa siendo obligatoria.
++export function ping(request) { return request.params.id; }

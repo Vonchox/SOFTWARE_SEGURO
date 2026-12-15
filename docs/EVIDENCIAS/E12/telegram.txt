@@ -1,0 +1,1 @@
+Telegram: simulación activa DEVSECOPS_SIMULATE_TELEGRAM_FAILURE=true; el bloqueo del gate no depende del notificador.

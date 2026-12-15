@@ -1,0 +1,20 @@
+{
+  "stage": "test",
+  "jobs": {
+    "branch-policy": "success",
+    "build": "success",
+    "lint-ci": "success",
+    "security-model": "success",
+    "unit-tests": "success",
+    "integration-tests": "success",
+    "functional-tests": "success",
+    "api-tests": "success",
+    "auth-tests": "success",
+    "security-regression": "success",
+    "final-security": "skipped",
+    "provenance": "skipped",
+    "reports": "success"
+  },
+  "blocked_reasons": [],
+  "decision": "PASS"
+}
