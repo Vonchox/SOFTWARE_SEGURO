@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "vulnminer",
+    "version": "1.0.0",
+    "model_version": "semma-v1",
+    "model_sha256": "42ec285a8bc95ae20ed8b3d83a57e2bd0058398861cf6ff872910769ccadb8ce"
+  },
+  "generated_at": "2026-12-13T08:42:05.347954Z",
+  "context": {
+    "repository": "Vonchox/SOFTWARE_SEGURO",
+    "event": "pull_request",
+    "pr_number": 15,
+    "pr_author": "zurupe",
+    "source_branch": "test",
+    "target_branch": "main",
+    "stage": "main",
+    "commit_id": "3f35e141c9446a04fe4182d354319a1c92b2aed9",
+    "base_sha": "2c986077fabea4e78e8fcd6cb44e93169000111b",
+    "run_url": "https://github.com/Vonchox/SOFTWARE_SEGURO/actions/runs/49088471396"
+  },
+  "scope": "diff",
+  "files_analyzed": 2,
+  "files_skipped": [],
+  "microservices_affected": [],
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "blocking": 0,
+    "by_severity": {},
+    "by_owasp_top10_2025": {},
+    "by_owasp_api_top10_2023": {}
+  },
+  "policy": {
+    "name": "policy/security-policy.yml",
+    "block_min_severity": "MEDIUM",
+    "min_confidence": 0.6
+  },
+  "result": {
+    "overall": "PASS",
+    "exit_code": 0,
+    "reason": "sin hallazgos bloqueantes"
+  },
+  "errors": []
+}

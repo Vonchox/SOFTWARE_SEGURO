@@ -1,11 +1,14 @@
 diff --git a/examples/demo-microservices/api-gateway/src/application.ts b/examples/demo-microservices/api-gateway/src/application.ts
+index 774addf..83fd1f6 100644
 --- a/examples/demo-microservices/api-gateway/src/application.ts
 +++ b/examples/demo-microservices/api-gateway/src/application.ts
-@@ -1,4 +1,6 @@
- // Muestra estática de configuración. No arranca un servidor.
- export const gatewaySettings = {
-+  // Vulnerabilidad demostrativa: CORS abierto.
-+  cors: '*',
-   headers: { cacheControl: "private" },
-   debug: true,
- };
+@@ -15,3 +15,9 @@ export function refreshPreview(simulate: () => void): void {
+   } catch (error) {
+   }
+ }
++
++// Vulnerabilidad demostrativa (E12): configuración de CORS abierta.
++export const insecureCorsSettings = {
++  cors: "*",
++  debug: true,
++};

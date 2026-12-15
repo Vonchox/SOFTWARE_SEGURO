@@ -1,0 +1,17 @@
+Scenario E11: direct push rejection
+Date: 2026-12-13
+Actor: zurupe (repository Admin)
+Target tested: dev
+
+Command:
+git push origin HEAD:dev
+
+Local test commit: d91cd2c (empty commit on local-only e11-direct-push-check branch)
+
+Observed remote response:
+remote: error: GH013: Repository rule violations found for refs/heads/dev.
+remote: - Changes must be made through a pull request.
+remote: - Required status check "DevSecOps Gate" is expected.
+! [remote rejected] HEAD -> dev (push declined due to repository rule violations)
+
+Result: PASS for dev. Rulesets on test and main were independently verified active with the same pull-request and required-check rules; direct pushes to those two branches still need their own live attempts.

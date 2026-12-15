@@ -19,7 +19,7 @@ jobs:
     outputs:
       stage: ${{ steps.validate.outputs.stage }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -37,19 +37,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false, fetch-depth: 0 }
       - run: make build
+
+  lint-ci:
+    needs: branch-policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4.4.0
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/setup-python@v5.6.0
+        with: { python-version: '3.11' }
+      - name: Install lint dependencies
+        run: python -m pip install pyyaml
+      - name: Static review of scripts and workflows
+        run: make lint-ci
 
   security-model:
     needs: branch-policy
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false, fetch-depth: 0 }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5.6.0
         with: { python-version: '3.11' }
+      - name: Install gate dependencies
+        run: python -m pip install jsonschema pyyaml
       - name: Run SEMMA security model
         id: model
         env:
@@ -65,7 +81,7 @@ jobs:
         run: |
           mkdir -p reports
           set +e
-          python -m vulnminer analyze --repo . --base "$BASE_SHA" --head "$HEAD_SHA" --stage "$STAGE" --scope diff --policy policy/security-policy.yml --services policy/microservices.yml --output reports/security-report.json --pr-number "$PR_NUMBER" --pr-author "$PR_AUTHOR" --source-branch "$SOURCE_BRANCH" --target-branch "$TARGET_BRANCH" --run-url "$RUN_URL"
+          python -m vulnminer analyze --repo . --base "$BASE_SHA" --head "$HEAD_SHA" --stage "$STAGE" --policy policy/security-policy.yml --services policy/microservices.yml --output reports/security-report.json --pr-number "$PR_NUMBER" --pr-author "$PR_AUTHOR" --source-branch "$SOURCE_BRANCH" --target-branch "$TARGET_BRANCH" --run-url "$RUN_URL"
           code=$?
           set -e
           if [ ! -s reports/security-report.json ]; then
@@ -73,10 +89,17 @@ jobs:
             python -m vulnminer emit-error-report --code "$code" --reason "CLI sin reporte" --output reports/security-report.json
           fi
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Modelo SEMMA (etapa \`$STAGE\`)"
+            echo
+            echo "- Alcance: el que define \`policy/security-policy.yml\` (\`scope_by_stage\`: dev/test = diff, main = full)"
+            echo "- Código de salida: \`$code\` (0 PASS · 1 FAIL · 2 ERROR)"
+            echo "- Reporte: \`reports/security-report.json\` (artefacto \`security-report-$HEAD_SHA\`)"
+          } >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: security-report-${{ github.event.pull_request.head.sha }}
           path: reports/
@@ -88,24 +111,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false, fetch-depth: 0 }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5.6.0
         with: { python-version: '3.11' }
-      - run: python -m pip install pytest jsonschema
+      - run: python -m pip install pytest jsonschema pyyaml
       - run: make test-unit
+      - name: Upload JUnit
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with: { name: junit-test-unit, path: reports/junit/, retention-days: 30, if-no-files-found: warn }
 
   integration-tests:
     needs: branch-policy
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false, fetch-depth: 0 }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5.6.0
         with: { python-version: '3.11' }
-      - run: python -m pip install pytest jsonschema
+      - run: python -m pip install pytest jsonschema pyyaml
       - run: make test-integration
+      - name: Upload JUnit
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with: { name: junit-test-integration, path: reports/junit/, retention-days: 30, if-no-files-found: warn }
 
   functional-tests:
     needs: branch-policy
@@ -113,12 +144,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5.6.0
         with: { python-version: '3.11' }
-      - run: python -m pip install pytest jsonschema
+      - run: python -m pip install pytest jsonschema pyyaml
       - run: make test-functional
+      - name: Upload JUnit
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with: { name: junit-test-functional, path: reports/junit/, retention-days: 30, if-no-files-found: warn }
 
   api-tests:
     needs: branch-policy
@@ -126,12 +161,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5.6.0
         with: { python-version: '3.11' }
-      - run: python -m pip install pytest jsonschema
+      - run: python -m pip install pytest jsonschema pyyaml
       - run: make test-api
+      - name: Upload JUnit
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with: { name: junit-test-api, path: reports/junit/, retention-days: 30, if-no-files-found: warn }
 
   auth-tests:
     needs: branch-policy
@@ -139,12 +178,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5.6.0
         with: { python-version: '3.11' }
-      - run: python -m pip install pytest jsonschema
+      - run: python -m pip install pytest jsonschema pyyaml
       - run: make test-auth
+      - name: Upload JUnit
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with: { name: junit-test-auth, path: reports/junit/, retention-days: 30, if-no-files-found: warn }
 
   security-regression:
     needs: branch-policy
@@ -152,12 +195,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5.6.0
         with: { python-version: '3.11' }
-      - run: python -m pip install pytest jsonschema
+      - run: python -m pip install pytest jsonschema pyyaml
       - run: make test-security-regression
+      - name: Upload JUnit
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with: { name: junit-test-security-regression, path: reports/junit/, retention-days: 30, if-no-files-found: warn }
 
   final-security:
     needs: branch-policy
@@ -165,9 +212,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false, fetch-depth: 0 }
-      - run: make final-security
+      - uses: actions/setup-python@v5.6.0
+        with: { python-version: '3.11' }
+      - name: Install gate dependencies
+        run: python -m pip install jsonschema pyyaml
+      - name: Control final (alcance completo)
+        run: make final-security
+      - name: Upload final report
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: security-report-full-${{ github.event.pull_request.head.sha }}
+          path: reports/
+          retention-days: 90
+          if-no-files-found: error
 
   provenance:
     needs: branch-policy
@@ -178,7 +238,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false }
       - name: Verify test provenance
         env:
@@ -187,26 +247,47 @@ jobs:
 
   reports:
     if: always()
-    needs: [branch-policy, build, security-model, unit-tests, integration-tests, functional-tests, api-tests, auth-tests, security-regression, final-security, provenance]
+    needs: [branch-policy, build, lint-ci, security-model, unit-tests, integration-tests, functional-tests, api-tests, auth-tests, security-regression, final-security, provenance]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false }
       - name: Write gate summary
-        run: mkdir -p reports && echo '${{ toJSON(needs) }}' > reports/needs.json
+        run: |
+          mkdir -p reports
+          echo '${{ toJSON(needs) }}' > reports/needs.json
+          {
+            echo "## Estado de los controles (etapa \`${{ needs.branch-policy.outputs.stage }}\`)"
+            echo
+            echo "| Job | Resultado |"
+            echo "|---|---|"
+            echo '${{ toJSON(needs) }}' | python3 -c 'import json,sys; d=json.load(sys.stdin); [print("| {} | {} |".format(k, v.get("result") or "no ejecutado")) for k, v in d.items()]'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload consolidation
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with: { name: "gate-needs-${{ github.event.pull_request.head.sha }}", path: reports/, retention-days: 90, if-no-files-found: error }
 
   gate:
     name: DevSecOps Gate
     if: always()
-    needs: [branch-policy, build, security-model, unit-tests, integration-tests, functional-tests, api-tests, auth-tests, security-regression, final-security, provenance, reports]
+    needs: [branch-policy, build, lint-ci, security-model, unit-tests, integration-tests, functional-tests, api-tests, auth-tests, security-regression, final-security, provenance, reports]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
         with: { persist-credentials: false }
       - name: Evaluate gate
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
           STAGE: ${{ needs.branch-policy.outputs.stage }}
         run: python scripts/ci/evaluate_gate.py --stage "$STAGE" --needs-json "$NEEDS_JSON" --output reports/gate-result.json
+      - name: Gate summary
+        if: always()
+        run: |
+          python3 -c 'import json; d=json.load(open("reports/gate-result.json")); print("**Decision del gate: {}** ({})".format(d["decision"], d["stage"])); [print("- " + r) for r in d["blocked_reasons"]]' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload gate result
+        if: always()
+        uses: actions/upload-artifact@v4.6.2
+        with: { name: "gate-result-${{ github.event.pull_request.head.sha }}", path: reports/gate-result.json, retention-days: 90, if-no-files-found: warn }

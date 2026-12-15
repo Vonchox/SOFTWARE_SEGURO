@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "vulnminer",
+    "version": "1.0.0",
+    "model_version": "semma-v1",
+    "model_sha256": "42ec285a8bc95ae20ed8b3d83a57e2bd0058398861cf6ff872910769ccadb8ce"
+  },
+  "generated_at": "2026-12-14T02:31:18.074187Z",
+  "context": {
+    "repository": "Websityn/SOFTWARE_SEGURO",
+    "event": "pull_request",
+    "pr_number": 16,
+    "pr_author": "zurupe",
+    "source_branch": "feature/finalize-admin-protection",
+    "target_branch": "dev",
+    "stage": "dev",
+    "commit_id": "fcf1a6bce6020e9b76e82e61fa853124c9b85624",
+    "base_sha": "0a5e6a0a0422422210b6d22923dddcd570e16912",
+    "run_url": "https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49198958695"
+  },
+  "scope": "diff",
+  "files_analyzed": 19,
+  "files_skipped": [
+    {
+      "path": "Makefile",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "PLAN_DEVSECOPS.md",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "README.md",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "demo/patches/E02-vulnerable.patch",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "demo/patches/E09-test-fallido.patch",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "demo/patches/E10-fix.patch",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "demo/patches/E12-telegram.patch",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "demo/patches/manifest.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/ARQUITECTURA.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/DEFENSA.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/ESCENARIOS.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E07/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E07/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E07/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E07/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E07/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E07/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E11/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E11/direct_push.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/GUIA_LEVANTAR_PROYECTO.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/OWASP_MAPPING.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/TRAZABILIDAD.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "scripts/ci/lint_ci.sh",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "scripts/ci/validate_branches.sh",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "scripts/demo/collect_evidence.sh",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "scripts/demo/run_scenario.sh",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "scripts/github/apply_rulesets.sh",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "scripts/github/verify_protection.sh",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "scripts/verify/verify_all.sh",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "security-model/tests/test_ci_wrapper.py",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "security-model/tests/test_parity.py",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "tests/api/test_service_surface.py",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "tests/auth/test_auth_controls.py",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "tests/functional/test_demo_services.py",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "tests/integration/test_cli_contract.py",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "tests/integration/test_validate_branches.py",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "tests/security_regression/test_golden_set.py",
+      "reason": "excluded_by_policy"
+    }
+  ],
+  "microservices_affected": [],
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "blocking": 0,
+    "known": 0,
+    "by_severity": {},
+    "by_owasp_top10_2025": {},
+    "by_owasp_api_top10_2023": {}
+  },
+  "policy": {
+    "name": "security-policy.yml",
+    "block_min_severity": "MEDIUM",
+    "min_confidence": 0.6,
+    "always_block_severities": [
+      "CRITICAL"
+    ],
+    "fail_closed": true
+  },
+  "result": {
+    "overall": "PASS",
+    "exit_code": 0,
+    "reason": "sin hallazgos bloqueantes"
+  },
+  "errors": []
+}
