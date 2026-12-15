@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "vulnminer",
+    "version": "1.0.0",
+    "model_version": "semma-v1",
+    "model_sha256": "42ec285a8bc95ae20ed8b3d83a57e2bd0058398861cf6ff872910769ccadb8ce"
+  },
+  "generated_at": "2026-12-15T01:16:50.176247Z",
+  "context": {
+    "repository": "Websityn/SOFTWARE_SEGURO",
+    "event": "pull_request",
+    "pr_number": 26,
+    "pr_author": "zurupe",
+    "source_branch": "feature/e12-scenario",
+    "target_branch": "dev",
+    "stage": "dev",
+    "commit_id": "395fa052ffbddccdf07359dbbd5d2e3ba0f342bd",
+    "base_sha": "98d8208ca268479cc3125d342dbc9cfeb412fa18",
+    "run_url": "https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49436774049"
+  },
+  "scope": "diff",
+  "files_analyzed": 1,
+  "files_skipped": [
+    {
+      "path": "docs/EVIDENCIAS/E09/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/gate-needs-b8f70a34a94333290732bf45b4879074bb26f40c/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/gate-result-b8f70a34a94333290732bf45b4879074bb26f40c/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/security-report-b8f70a34a94333290732bf45b4879074bb26f40c/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/security-report.json",
+      "reason": "excluded_by_policy"
+    }
+  ],
+  "microservices_affected": [
+    "api-gateway"
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "commit_id": "395fa052ffbddccdf07359dbbd5d2e3ba0f342bd",
+      "microservice": "api-gateway",
+      "file": "examples/demo-microservices/api-gateway/src/application.ts",
+      "line_start": 22,
+      "line_end": 22,
+      "category": {
+        "owasp_top10_2025": {
+          "id": "A02:2025",
+          "name": "Security Misconfiguration"
+        },
+        "owasp_api_top10_2023": {
+          "id": "API8:2023",
+          "name": "Security Misconfiguration"
+        }
+      },
+      "severity": "MEDIUM",
+      "confidence": 0.76736,
+      "description": "Posible Security Misconfiguration",
+      "recommendation": "Deshabilitar la depuración en despliegues y comprobar la configuración efectiva.",
+      "detection_source": "model",
+      "cwe": "CWE-489",
+      "known": false,
+      "blocking": true
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "blocking": 1,
+    "known": 0,
+    "by_severity": {
+      "MEDIUM": 1
+    },
+    "by_owasp_top10_2025": {
+      "A02:2025": 1
+    },
+    "by_owasp_api_top10_2023": {
+      "API8:2023": 1
+    }
+  },
+  "policy": {
+    "name": "security-policy.yml",
+    "block_min_severity": "MEDIUM",
+    "min_confidence": 0.6,
+    "always_block_severities": [
+      "CRITICAL"
+    ],
+    "fail_closed": true
+  },
+  "result": {
+    "overall": "FAIL",
+    "exit_code": 1,
+    "reason": "1 hallazgos bloqueantes"
+  },
+  "errors": []
+}
