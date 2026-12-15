@@ -1,0 +1,623 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "vulnminer",
+    "version": "1.0.0",
+    "model_version": "semma-v1",
+    "model_sha256": "42ec285a8bc95ae20ed8b3d83a57e2bd0058398861cf6ff872910769ccadb8ce"
+  },
+  "generated_at": "2026-12-15T04:52:04.369076Z",
+  "context": {
+    "repository": "Websityn/SOFTWARE_SEGURO",
+    "event": "pull_request",
+    "pr_number": 31,
+    "pr_author": "zurupe",
+    "source_branch": "dev",
+    "target_branch": "test",
+    "stage": "test",
+    "commit_id": "bf7a2fe0c6c6f5515b4928884fc99b1a552eb8bd",
+    "base_sha": "2c8495e630726de73cbdbd7bb047657387c38ff0",
+    "run_url": "https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49466371014"
+  },
+  "scope": "diff",
+  "files_analyzed": 1,
+  "files_skipped": [
+    {
+      "path": "PLAN_DEVSECOPS.md",
+      "reason": "unsupported_extension"
+    },
+    {
+      "path": "demo/patches/E01-limpio.patch",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "demo/patches/E02-vulnerable.patch",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "demo/patches/E10-fix.patch",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/gate-needs-857976489a7d94a045ef08aca040ba753a821ec6/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/gate-result-857976489a7d94a045ef08aca040ba753a821ec6/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/security-report-857976489a7d94a045ef08aca040ba753a821ec6/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/artifacts/gate-needs-7f636d45e95d47dcd2f70dab77ffc2163a77931c/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/artifacts/gate-result-7f636d45e95d47dcd2f70dab77ffc2163a77931c/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/artifacts/security-report-7f636d45e95d47dcd2f70dab77ffc2163a77931c/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E02/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/artifacts/gate-needs-6e943e6dd6fc7f67d710ca6deee0e9b488d3371d/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/artifacts/gate-needs-727a6f469e786b78ae770cb0c4292462bb24378e/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/artifacts/gate-result-6e943e6dd6fc7f67d710ca6deee0e9b488d3371d/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/artifacts/gate-result-727a6f469e786b78ae770cb0c4292462bb24378e/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/artifacts/gate-needs-95edbbe356679339f6f7d3505ea8798c9a975247/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/artifacts/gate-needs-f8db61c848145b07b6c0b41c0a3875ae803e327a/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/artifacts/gate-result-95edbbe356679339f6f7d3505ea8798c9a975247/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/artifacts/gate-result-f8db61c848145b07b6c0b41c0a3875ae803e327a/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/artifacts/gate-needs-578812da9efff9c4c02296dffe3d77b03480a97f/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/artifacts/gate-needs-84f97fd6c7935f44f794dffe8c59228419819531/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/artifacts/gate-result-84f97fd6c7935f44f794dffe8c59228419819531/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/run.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/gate-needs-578812da9efff9c4c02296dffe3d77b03480a97f/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/gate-result-578812da9efff9c4c02296dffe3d77b03480a97f/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/junit-test-api/test-api.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/junit-test-auth/test-auth.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/junit-test-functional/test-functional.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/junit-test-security-regression/test-security-regression.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/artifacts/security-report-578812da9efff9c4c02296dffe3d77b03480a97f/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/run.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/PR31/telegram.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/gate-needs-98d8208ca268479cc3125d342dbc9cfeb412fa18/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/gate-result-98d8208ca268479cc3125d342dbc9cfeb412fa18/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/junit-test-api/test-api.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/junit-test-auth/test-auth.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/junit-test-functional/test-functional.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/junit-test-security-regression/test-security-regression.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/artifacts/security-report-98d8208ca268479cc3125d342dbc9cfeb412fa18/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E06/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/artifacts/gate-needs-2ab83608e4746461b024d0b962bb754aa51dd840/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/artifacts/gate-result-2ab83608e4746461b024d0b962bb754aa51dd840/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/artifacts/security-report-2ab83608e4746461b024d0b962bb754aa51dd840/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E08/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/gate-needs-b8f70a34a94333290732bf45b4879074bb26f40c/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/gate-result-b8f70a34a94333290732bf45b4879074bb26f40c/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/artifacts/security-report-b8f70a34a94333290732bf45b4879074bb26f40c/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E09/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E11/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E11/repeticion-vonchox.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/artifacts/gate-needs-395fa052ffbddccdf07359dbbd5d2e3ba0f342bd/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/artifacts/gate-result-395fa052ffbddccdf07359dbbd5d2e3ba0f342bd/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/artifacts/security-report-395fa052ffbddccdf07359dbbd5d2e3ba0f342bd/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E12/telegram.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/TRAZABILIDAD.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "scripts/demo/run_scenario.sh",
+      "reason": "unsupported_extension"
+    }
+  ],
+  "microservices_affected": [],
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "blocking": 0,
+    "known": 0,
+    "by_severity": {},
+    "by_owasp_top10_2025": {},
+    "by_owasp_api_top10_2023": {}
+  },
+  "policy": {
+    "name": "security-policy.yml",
+    "block_min_severity": "MEDIUM",
+    "min_confidence": 0.6,
+    "always_block_severities": [
+      "CRITICAL"
+    ],
+    "fail_closed": true
+  },
+  "result": {
+    "overall": "PASS",
+    "exit_code": 0,
+    "reason": "sin hallazgos bloqueantes"
+  },
+  "errors": []
+}

@@ -17,10 +17,10 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 | Campo | Valor |
 |---|---|
-| Estado global | EN CURSO · 11 de 12 escenarios verificados. Falta E06 en el PR #31 |
-| Fase actual | `F7/F8` |
-| Tarea en curso | Integrar los parches y repetir dev → test |
-| Rama activa del plan | feature/verify-demos |
+| Estado global | COMPLETO · 12 de 12 escenarios técnicos verificados |
+| Fase actual | F8 · Defensa individual |
+| Tarea en curso | Ensayo personal de la tutoría |
+| Rama activa del plan | feature/e06-evidencias |
 | Repositorio | `Websityn/SOFTWARE_SEGURO` (antes `Vonchox/SOFTWARE_SEGURO`) |
 | Rama por defecto | `main` |
 | Protecciones | rulesets `protect-dev`, `protect-test`, `protect-main` activos; bypass vacío; E11 rechazado |
@@ -40,7 +40,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | F4 Workflows | `[x]` | PR Gate, Post-Merge, provenance y release ejecutados |
 | F5 Telegram | `[x]` | secrets y mensaje real de prueba confirmados |
 | F6 Promoción/protección | `[x]` | promociones completadas; tres rulesets activos; E11 rechazado |
-| F7 Escenarios E01–E12 | [~] | E06 pendiente tras la fusión del PR #30 |
+| F7 Escenarios E01–E12 | [x] | E06 aprobado y fusionado en test mediante #31 |
 | F8 Documentación/defensa | [~] | Clon limpio verificado. Falta el ensayo personal de la tutoría |
 
 ### 2.3 Hallazgos
@@ -109,10 +109,11 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | 12 | 2026-12-13 | MiMo / OpenCode | README como guía única (`1399533`), 5 diagramas de arquitectura, mapeo OWASP completo (10+10), trazabilidad con checklist de 20 ítems, guion de defensa de 10 min con 8 modificaciones y Q&A, guía de levantamiento, `verify_all.sh` sin `|| true` y plan maestro (`../PLAN_DEVSECOPS.md`) actualizado de `NO INICIADO` a 59 tareas revisadas. |
 | 13 | 2026-12-14 | MiMo / OpenCode | `feature/finalize-admin-protection` | PR #16 (feature → dev) y corrección `fcf1a6b` | E07 (PR #15), E10 (PR #16, rojo→verde en el mismo PR: run 49198509620 → 49198958695), E11 (push rechazado en dev/test/main) | recolección de evidencias E07/E10/E11 con `scripts/demo/collect_evidence.sh` | pendiente: E01–E06, E08–E12 con el equipo |
 | 14 | 2026-12-14 | Codex con Vonchox | #30 aprobado y fusionado. E03 #34, E04 #33 y E05 #32 bloqueados por branch-policy. E11 rechazado en las tres ramas. E06 #31 falló en regresión. Telegram 49462447769 exitoso. Parches actualizados y 93 pruebas locales aprobadas. |
+| 15 | 2026-12-14 | Codex con Vonchox | #35 fusionado en dev. E06 aprobado en 49466371014. #31 fusionado en test y verificado en 49466534568. |
 
-**Verificado** — E01 fusionado, rutas inválidas bloqueadas y tres rechazos GH013. Los resultados están en [Evidencias](docs/EVIDENCIAS/README.md).
+**Verificado** — [12 escenarios](docs/EVIDENCIAS/README.md).
 
-**Pendiente** — integrar la corrección en dev, verificar el nuevo run del PR #31 y realizar el ensayo personal.
+**Pendiente** — ensayo individual de la tutoría.
 
 **Bloqueos:** ninguno técnico. La evidencia completa y REQ-13 dependen de la participación de Pablo, Alex y Stiven.
 
@@ -144,7 +145,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 ### 2.8 Bloqueos
 
 - B-01: cerrado; `zurupe` tiene Admin.
-- B-02 — E06 falló en security-regression (49462346117). La corrección pasó en el clon limpio.
+- B-02 resuelto. La regresión de seguridad pasó en la ejecución 49466371014.
 - B-03: **cerrado**; cada target ejecuta su propia suite (`tests/integration`, `tests/functional`, `tests/api`, `tests/auth`, `tests/security_regression`) — 91 pruebas en `make verify`.
 
 ## 3. Arquitectura objetivo adaptada
@@ -219,7 +220,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 - [x] T-6.4 E11: push directo rechazado en las tres ramas.
 
 ### F7 — `[~]` 2/4
-- [~] T-7.1 Todos los escenarios ejecutados. Repetir E06 tras integrar los parches.
+- [x] T-7.1 Escenarios verificados en GitHub. [E06](docs/EVIDENCIAS/E06/PR31-aprobado/README.md).
 - [x] T-7.2 E07 `test → main` verificado (PR #15, run 49088471396).
 - [x] T-7.3 E11 push directo verificado (GH013).
 - [x] T-7.4 Evidencias de E01 a E12 con el fallo de E06 registrado aparte.
