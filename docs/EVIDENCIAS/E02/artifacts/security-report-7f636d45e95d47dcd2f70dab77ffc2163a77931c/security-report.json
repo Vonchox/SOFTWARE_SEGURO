@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "vulnminer",
+    "version": "1.0.0",
+    "model_version": "semma-v1",
+    "model_sha256": "42ec285a8bc95ae20ed8b3d83a57e2bd0058398861cf6ff872910769ccadb8ce"
+  },
+  "generated_at": "2026-12-15T01:14:12.600078Z",
+  "context": {
+    "repository": "Websityn/SOFTWARE_SEGURO",
+    "event": "pull_request",
+    "pr_number": 24,
+    "pr_author": "zurupe",
+    "source_branch": "feature/e02-scenario",
+    "target_branch": "dev",
+    "stage": "dev",
+    "commit_id": "7f636d45e95d47dcd2f70dab77ffc2163a77931c",
+    "base_sha": "98d8208ca268479cc3125d342dbc9cfeb412fa18",
+    "run_url": "https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49436363980"
+  },
+  "scope": "diff",
+  "files_analyzed": 1,
+  "files_skipped": [
+    {
+      "path": "docs/EVIDENCIAS/E01/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/gate-needs-4504abedb1d6725cef0761e3827ebec234dc0e58/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/gate-result-4504abedb1d6725cef0761e3827ebec234dc0e58/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/junit-test-integration/test-integration.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/junit-test-unit/test-unit.xml",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/artifacts/security-report-4504abedb1d6725cef0761e3827ebec234dc0e58/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E01/security-report.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/artifacts/gate-needs-6e943e6dd6fc7f67d710ca6deee0e9b488d3371d/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/artifacts/gate-result-6e943e6dd6fc7f67d710ca6deee0e9b488d3371d/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E03/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/artifacts/gate-needs-f8db61c848145b07b6c0b41c0a3875ae803e327a/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/artifacts/gate-result-f8db61c848145b07b6c0b41c0a3875ae803e327a/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E04/runs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/README.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/artifacts/gate-needs-84f97fd6c7935f44f794dffe8c59228419819531/needs.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/artifacts/gate-result-84f97fd6c7935f44f794dffe8c59228419819531/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/checks-resumen.md",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/checks.txt",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/gate-result.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/head.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/pr.json",
+      "reason": "excluded_by_policy"
+    },
+    {
+      "path": "docs/EVIDENCIAS/E05/runs.json",
+      "reason": "excluded_by_policy"
+    }
+  ],
+  "microservices_affected": [
+    "user-service"
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "commit_id": "7f636d45e95d47dcd2f70dab77ffc2163a77931c",
+      "microservice": "user-service",
+      "file": "examples/demo-microservices/user-service/src/users.js",
+      "line_start": 19,
+      "line_end": 19,
+      "category": {
+        "owasp_top10_2025": {
+          "id": "A01:2025",
+          "name": "Broken Access Control"
+        },
+        "owasp_api_top10_2023": {
+          "id": "API1:2023",
+          "name": "Broken Object Level Authorization"
+        }
+      },
+      "severity": "HIGH",
+      "confidence": 0.68089,
+      "description": "Posible Broken Object Level Authorization / Broken Access Control",
+      "recommendation": "Verificar propiedad y permisos del objeto en el servidor en cada acceso.",
+      "detection_source": "model",
+      "cwe": "CWE-639",
+      "known": false,
+      "blocking": true
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "blocking": 1,
+    "known": 0,
+    "by_severity": {
+      "HIGH": 1
+    },
+    "by_owasp_top10_2025": {
+      "A01:2025": 1
+    },
+    "by_owasp_api_top10_2023": {
+      "API1:2023": 1
+    }
+  },
+  "policy": {
+    "name": "security-policy.yml",
+    "block_min_severity": "MEDIUM",
+    "min_confidence": 0.6,
+    "always_block_severities": [
+      "CRITICAL"
+    ],
+    "fail_closed": true
+  },
+  "result": {
+    "overall": "FAIL",
+    "exit_code": 1,
+    "reason": "1 hallazgos bloqueantes"
+  },
+  "errors": []
+}
