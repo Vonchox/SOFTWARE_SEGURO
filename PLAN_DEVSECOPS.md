@@ -24,9 +24,9 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | Repositorio | `Websityn/SOFTWARE_SEGURO` (antes `Vonchox/SOFTWARE_SEGURO`) |
 | Rama por defecto | `main` |
 | Protecciones | rulesets `protect-dev`, `protect-test`, `protect-main` activos; bypass vacío; E11 rechazado |
+| Telegram | Send Telegram completado en 49462447769. Recepción histórica confirmada en 49088649060 |
 | Verificación local | make verify completado con 93 pruebas aprobadas |
 | Último agente / fecha | Codex / 2026-12-14 |
-| Último agente / fecha | MiMo / OpenCode / 2026-12-13 |
 | Entrega | 2026-12-15 |
 
 ### 2.2 Tablero
@@ -36,7 +36,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | F0 Descubrimiento | `[x]` | entorno, servicios, equipo y modelo inventariados |
 | F1 Andamiaje y ramas | `[x]` | ramas base y andamiaje publicados; Actions en solo lectura |
 | F2 CLI segura | `[x]` | CLI 0/1/2, política como fuente única, schema y paridad verificados |
-| F3 Pruebas CI | `[x]` | suites por etapa (91 pruebas) + lint estático de workflows |
+| F3 Pruebas CI | `[x]` | suites por etapa (93 pruebas) + lint estático de workflows |
 | F4 Workflows | `[x]` | PR Gate, Post-Merge, provenance y release ejecutados |
 | F5 Telegram | `[x]` | secrets y mensaje real de prueba confirmados |
 | F6 Promoción/protección | `[x]` | promociones completadas; tres rulesets activos; E11 rechazado |
