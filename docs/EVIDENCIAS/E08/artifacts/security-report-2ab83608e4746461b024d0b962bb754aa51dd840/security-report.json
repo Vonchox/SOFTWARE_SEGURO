@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "vulnminer",
+    "version": "1.0.0",
+    "model_version": "semma-v1",
+    "model_sha256": "unknown"
+  },
+  "generated_at": "2026-12-15T01:18:13.295177Z",
+  "context": {
+    "repository": "Websityn/SOFTWARE_SEGURO",
+    "event": "pull_request",
+    "pr_number": null,
+    "pr_author": null,
+    "source_branch": null,
+    "target_branch": "dev",
+    "stage": "dev",
+    "commit_id": "2ab83608e4746461b024d0b962bb754aa51dd840",
+    "base_sha": "98d8208ca268479cc3125d342dbc9cfeb412fa18",
+    "run_url": "https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49436970488"
+  },
+  "scope": "diff",
+  "files_analyzed": 0,
+  "files_skipped": [],
+  "microservices_affected": [],
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "blocking": 0,
+    "known": 0,
+    "by_severity": {},
+    "by_owasp_top10_2025": {},
+    "by_owasp_api_top10_2023": {}
+  },
+  "policy": {
+    "name": "security-policy.yml",
+    "block_min_severity": "MEDIUM",
+    "min_confidence": 0.6,
+    "always_block_severities": [
+      "CRITICAL"
+    ],
+    "fail_closed": true
+  },
+  "result": {
+    "overall": "ERROR",
+    "exit_code": 2,
+    "reason": "AnalysisError: SIMULATE_MODEL_ERROR=true"
+  },
+  "errors": [
+    {
+      "code": "ANALYSIS_ERROR",
+      "message": "AnalysisError: SIMULATE_MODEL_ERROR=true"
+    }
+  ]
+}

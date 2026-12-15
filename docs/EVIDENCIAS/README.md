@@ -1,24 +1,21 @@
 # Evidencias E01–E12
 
-Estado actual: E07 (PR #15), E10 (PR #16, rojo → verde en el mismo PR) y E11
-(dev/test/main) verificados. Los demás escenarios esperan ejecución coordinada
-del equipo (cada uno requiere un PR desde la cuenta del integrante responsable,
-por REQ-13).
+Queda pendiente repetir E06 tras integrar la corrección de los parches.
 
 | ID | Responsable | PR | Run | Resultado esperado | Estado |
 |---|---|---|---|---|---|
-| E01 | pendiente | — | — | Cambio inocuo: gate verde y merge habilitado | `[ ]` |
-| E02 | pendiente | — | — | Vulnerabilidad: exit 1, gate rojo, Telegram y merge bloqueado | `[ ]` |
-| E03 | pendiente | — | — | `feature/* -> test` bloqueado por branch-policy | `[ ]` |
-| E04 | pendiente | — | — | `feature/* -> main` bloqueado por branch-policy | `[ ]` |
-| E05 | pendiente | — | — | `dev -> main` bloqueado por branch-policy | `[ ]` |
-| E06 | pendiente | — | — | `dev -> test`: controles TEST verdes | `[ ]` |
+| E01 | zurupe / Vonchox | #30 | 49457399615 | Cambio inocuo aprobado y fusionado | [x] |
+| E02 | `zurupe` | #24 | runs del PR #24 | Vulnerabilidad: exit 1, gate rojo, Telegram y merge bloqueado | `[x]` |
+| E03 | `Vonchox` | #34 | runs del PR #34 | `feature/* -> test` bloqueado por branch-policy | `[x]` |
+| E04 | `Vonchox` | #33 | runs del PR #33 | `feature/* -> main` bloqueado por branch-policy | `[x]` |
+| E05 | `Vonchox` | #32 | runs del PR #32 | `dev -> main` bloqueado por branch-policy | `[x]` |
+| E06 | zurupe / Vonchox | #31 | 49462346117 | Falló security-regression tras #30 | [!] |
 | E07 | `zurupe` | #15 | `49088471396`, `49088595931` | `test -> main`: controles MAIN verdes y release/tag `v1.0.16` | `[x]` |
-| E08 | pendiente | — | — | Simular error: exit 2 y bloqueo preventivo | `[ ]` |
-| E09 | pendiente | — | — | Prueba fallida bloquea el merge con JUnit | `[ ]` |
+| E08 | `zurupe` | #27 | runs del PR #27 | Simular error: exit 2 y bloqueo preventivo | `[x]` |
+| E09 | `zurupe` | #25 | runs del PR #25 | Prueba fallida bloquea el merge con JUnit | `[x]` |
 | E10 | `zurupe` | #16 | `49198509620` (rojo), `49198958695` (verde) | Nuevo commit corrige PR: rojo → verde | `[x]` |
-| E11 | `zurupe` | — | — | Push directo rechazado en dev/test/main | `[x]` |
-| E12 | pendiente | — | — | Telegram caído no altera el bloqueo | `[ ]` |
+| E11 | Vonchox | — | [Registro](E11/repeticion-vonchox.txt) | GH013 en las tres ramas | [x] |
+| E12 | `zurupe` | #26 | runs del PR #26 | Telegram caído no altera el bloqueo | `[x]` |
 
 Notas:
 

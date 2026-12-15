@@ -1,0 +1,51 @@
+Scenario E11: direct push rejection
+Date: 2026-12-15
+Actor: Vonchox ()
+
+Target tested: dev
+Command: git push origin HEAD:dev
+Local test commit: 3740510b468dedd07f252948980fca8cd1570c8c
+Observed remote response:
+remote: error: GH013: Repository rule violations found for refs/heads/dev.        
+remote: Review all repository rules at https://github.com/Websityn/SOFTWARE_SEGURO/rules?ref=refs%2Fheads%2Fdev        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "DevSecOps Gate" is expected.        
+remote: 
+To https://github.com/Websityn/SOFTWARE_SEGURO.git
+ ! [remote rejected] HEAD -> dev (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Websityn/SOFTWARE_SEGURO.git'
+Result: PASS para dev (rechazado por las reglas del repositorio)
+
+Target tested: test
+Command: git push origin HEAD:test
+Local test commit: 998b85e48771e66ba070675154e863ee6242b30c
+Observed remote response:
+remote: error: GH013: Repository rule violations found for refs/heads/test.        
+remote: Review all repository rules at https://github.com/Websityn/SOFTWARE_SEGURO/rules?ref=refs%2Fheads%2Ftest        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "DevSecOps Gate" is expected.        
+remote: 
+To https://github.com/Websityn/SOFTWARE_SEGURO.git
+ ! [remote rejected] HEAD -> test (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Websityn/SOFTWARE_SEGURO.git'
+Result: PASS para test (rechazado por las reglas del repositorio)
+
+Target tested: main
+Command: git push origin HEAD:main
+Local test commit: b83e9e53fc8cd2800cde84a5aef607e9c2e89f19
+Observed remote response:
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/Websityn/SOFTWARE_SEGURO/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "DevSecOps Gate" is expected.        
+remote: 
+To https://github.com/Websityn/SOFTWARE_SEGURO.git
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/Websityn/SOFTWARE_SEGURO.git'
+Result: PASS para main (rechazado por las reglas del repositorio)

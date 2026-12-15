@@ -199,7 +199,7 @@ run_e11() {
   local target sha before
   for target in dev test main; do
     before="$(gh api "repos/$REPO/branches/$target" --jq .commit.sha)"
-    git switch -q -C "$branch" origin/dev
+    git switch -q -C "$branch" "$before"
     git commit -q --allow-empty -m "[$ID] intento de push directo a $target"
     sha="$(git rev-parse HEAD)"
     echo "" >> "$out"
@@ -207,17 +207,18 @@ run_e11() {
     echo "Command: git push origin HEAD:$target" >> "$out"
     echo "Local test commit: $sha" >> "$out"
     echo "Observed remote response:" >> "$out"
+    start=$(( $(wc -l < "$out") + 1 ))
     if git push origin "HEAD:$target" >> "$out" 2>&1; then
       echo "Result: FAIL para $target (el push fue aceptado)" >> "$out"
-      # Restauración de emergencia: el push nunca debería haberse aceptado.
-      git push --force origin "$before:$target" >/dev/null 2>&1 || true
-      echo "::error::El push directo a $target fue aceptado y se revirtió" >&2
-    else
+      echo "::error::Push aceptado en $target" >&2
+      return 1
+    elif tail -n +"$start" "$out" | grep -Eq 'GH013|GH006'; then
       echo "Result: PASS para $target (rechazado por las reglas del repositorio)" >> "$out"
       ok=$((ok + 1))
     fi
   done
-  git switch -q -D "$branch" 2>/dev/null || true
+  git switch -q "$ORIGIN_BRANCH"
+  git branch -D "$branch"
   echo ""
   if [[ "$ok" -eq 3 ]]; then
     echo "PASS E11: push directo rechazado en dev, test y main"
@@ -234,11 +235,14 @@ run_branch_block() {
     echo "El manifiesto no marca expected_branch_block para $ID" >&2
     return 2
   fi
-  local branch="$BRANCH"
+  local branch="${HEAD_OVERRIDE:-$BRANCH}"
   git fetch origin -q
-  git switch -q -C "$branch" origin/dev
-  trivial_change "$TITLE"
-  git push -q -u origin "$branch"
+  if [[ -z "$HEAD_OVERRIDE" ]]; then
+    branch="$BRANCH-$(git rev-parse --short origin/dev)-$$"
+    git switch -q -c "$branch" origin/dev
+    trivial_change "$TITLE"
+    git push -q -u origin "$branch"
+  fi
   local pr
   pr="$(open_pr "$TARGET" "$branch" "[$ID] $TITLE" "Escenario de demostración: la combinación \`$branch -> $TARGET\` no está permitida por \`scripts/ci/validate_branches.sh\`.")"
   echo "PR #$pr abierto: $branch -> $TARGET"
@@ -249,7 +253,7 @@ run_branch_block() {
     gh pr close "$pr" --repo "$REPO" --comment "Escenario $ID cerrado: la combinación queda bloqueada." >/dev/null || true
     echo "PR #$pr cerrado"
   fi
-  if [[ "$status" == "fail" ]]; then
+  if [[ "$status" == "fail" ]] && grep -Eq "^branch-policy[[:space:]]+fail" "$EVID/checks.txt"; then
     echo "PASS $ID: gate en rojo (branch-policy rechaza $branch -> $TARGET)"
     return 0
   fi

@@ -1,0 +1,23 @@
+{
+  "stage": "dev",
+  "jobs": {
+    "branch-policy": "success",
+    "build": "success",
+    "lint-ci": "success",
+    "security-model": "success",
+    "unit-tests": "failure",
+    "integration-tests": "success",
+    "functional-tests": "skipped",
+    "api-tests": "skipped",
+    "auth-tests": "skipped",
+    "security-regression": "skipped",
+    "final-security": "skipped",
+    "provenance": "skipped",
+    "reports": "success"
+  },
+  "blocked_reasons": [
+    "job fallido/cancelado: unit-tests",
+    "unit-tests: failure"
+  ],
+  "decision": "BLOCK"
+}

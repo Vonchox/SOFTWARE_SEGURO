@@ -1,0 +1,14 @@
+DevSecOps Gate	fail	5s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264272217	
+branch-policy	fail	3s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264176793	
+api-tests	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264218599	
+auth-tests	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264217227	
+build	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264216897	
+final-security	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264217935	
+functional-tests	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264218084	
+integration-tests	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264217796	
+lint-ci	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264217664	
+provenance	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264217653	
+security-model	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264217089	
+security-regression	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264216715	
+unit-tests	skipping	0	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264217506	
+reports	pass	6s	https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49462919257/job/152264216162	

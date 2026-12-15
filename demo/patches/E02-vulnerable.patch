@@ -1,11 +1,11 @@
 diff --git a/examples/demo-microservices/user-service/src/users.js b/examples/demo-microservices/user-service/src/users.js
-index 56568b8..38a6cfc 100644
+index 9222e0d..3f7be14 100644
 --- a/examples/demo-microservices/user-service/src/users.js
 +++ b/examples/demo-microservices/user-service/src/users.js
-@@ -12,3 +12,9 @@ export function readIdentity(request, jwt) {
-   const sessionToken = request.headers.authorization;
-   return jwt.decode(sessionToken);
- }
+@@ -15,3 +15,9 @@ export function readIdentity(request, jwt) {
+ 
+ // Cambio inocuo de documentación: la validación continúa siendo obligatoria.
+ export function ping(request) { return request.params.id; }
 +
 +// Vulnerabilidad demostrativa (E02): acceso a objeto sin verificar propiedad.
 +export function loadForeignRecord(request, repository) {

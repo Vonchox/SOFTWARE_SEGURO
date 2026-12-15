@@ -1,0 +1,50 @@
+{
+  "branch-policy": {
+    "result": "failure",
+    "outputs": {}
+  },
+  "build": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "lint-ci": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "security-model": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "unit-tests": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "integration-tests": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "functional-tests": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "api-tests": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "auth-tests": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "security-regression": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "final-security": {
+    "result": "skipped",
+    "outputs": {}
+  },
+  "provenance": {
+    "result": "skipped",
+    "outputs": {}
+  }
+}
