@@ -80,7 +80,7 @@ make collect-evidence ID=E02 PR=16        # evidencia descargable
 ```bash
 git clone https://github.com/Websityn/SOFTWARE_SEGURO.git && cd SOFTWARE_SEGURO
 python3 -m venv .venv && .venv/bin/pip install -e . pytest
-make verify        # build + golden set + lint + 91 pruebas
+make verify        # build + golden set + lint + 94 pruebas
 ```
 
 > «`make verify` no tiene `|| true`: si algo falla, sale en rojo.»
@@ -146,5 +146,58 @@ GitHub. Cada ejecución remota deja PR, checks, runs y artefactos en
 `docs/EVIDENCIAS/<ID>/`.
 
 **¿Qué falta?**
-La ejecución remota de E01–E06, E08–E10 y E12 con el equipo (REQ-13) y las
-evidencias correspondientes; E07 y E11 ya están verificados.
+Las doce evidencias ya están recogidas en `docs/EVIDENCIAS/` y el flujo
+`feature/* → dev → test → main` está completo (`main` en `v1.0.27`). Queda la
+asignación de integrantes (REQ-13: Alex y Vonchox ejecutan sus escenarios desde
+sus propias cuentas) y las tareas T-8.4 y T-8.8.
+
+---
+
+## 4. Preparación para la defensa (15/12/2026)
+
+### 4.1 Defensa individual (10 pts)
+
+Cada integrante debe poder:
+
+1. Explicar las **8 modificaciones** de la tabla §2 (qué, dónde, por qué y cómo
+   se verifica), especialmente el contrato 0/1/2, el reporte validado contra
+   schema antes de escribirse y el `fail-closed` (cualquier error interno ⇒ exit 2).
+2. Ejecutar en vivo `make verify`, `make scan-fixtures` y el comando
+   `python3 -m vulnminer analyze …` mostrando `echo $?`.
+3. Mostrar **una evidencia propia** en `docs/EVIDENCIAS/<ID>/` (PR, checks,
+   runs, artefactos) y responder el escenario elegido.
+4. Responder las preguntas de §3: modelo sin reentrenar (integridad `MODEL.sha256`
+   + paridad), `known_findings`, `bypass_actors: []`, Telegram no altera el gate.
+5. Demostrar el **clon limpio** (§4.3) desde otra carpeta.
+
+### 4.2 Defensa grupal
+
+- Guion minuto a minuto de §1 (10 min) y diagramas 2 y 4 de `docs/ARQUITECTURA.md`.
+- Flujo obligatorio `feature/* → dev → test → main` con rulesets sin bypass.
+- Los 12 escenarios con evidencia; las PRs rojas quedan abiertas a propósito.
+- Telegram real: E02 (alerta) y E12 (caída no cambia la decisión).
+- Cierre: `main` al día con tag `v1.0.27` y `bash scripts/verify/verify_all.sh` en PASS.
+
+### 4.3 Parte del usuario: clonar el repo aparte
+
+Desde una carpeta distinta al checkout de trabajo:
+
+```bash
+git clone https://github.com/Websityn/SOFTWARE_SEGURO.git
+cd SOFTWARE_SEGURO
+python3 -m venv .venv
+.venv/bin/pip install -e . pytest
+make verify          # build + golden set + lint + 94 pruebas (exit 0)
+```
+
+Opcional (comprobaciones remotas):
+
+```bash
+gh auth login
+gh auth status
+bash scripts/github/verify_protection.sh Websityn/SOFTWARE_SEGURO
+```
+
+No hace falta clonar con otra cuenta: esta parte es solo la verificación del
+proyecto desde cero; las aprobaciones de PRs sí requieren la cuenta de cada
+integrante (ver `docs/DEFENSA_TEAM.md`).

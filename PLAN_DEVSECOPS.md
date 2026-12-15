@@ -133,7 +133,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 - `python3 -m vulnminer analyze --base HEAD --head HEAD --scope diff`: exit 0, reporte PASS.
 - `SIMULATE_MODEL_ERROR=true python3 -m vulnminer analyze ...`: exit 2, reporte ERROR.
 - Commit: `ec3c973 feat: añadir CLI de seguridad y evaluador de gates [T-2.1-T-3.9]`.
-- `make verify` (build + golden set + lint + suite completa): exit 0, **91 passed, 1 skipped**.
+- `make verify` (build + golden set + lint + suite completa): exit 0, **94 passed, 1 skipped**.
 - `.venv/bin/python scripts/demo/check_patches.py`: PASS E01 (exit 0), E02 (exit 1, `A01:2025`), E08 (exit 2, `ERROR`), E09 (exit 0), E10 (rojo → verde), E12 (exit 1, `A02:2025`).
 - `bash scripts/ci/lint_workflows.py`: PASS, 3 workflows revisados (timeout, acciones fijadas, `persist-credentials`, `permissions`, sin `pull_request_target`).
 - `shellcheck --severity=warning scripts/ci/*.sh scripts/demo/*.sh scripts/github/*.sh scripts/verify/*.sh`: exit 0 (shellcheck 0.10.0 descargado en `/tmp/opencode`).
@@ -146,7 +146,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 - B-01: cerrado; `zurupe` tiene Admin.
 - B-02 resuelto. La regresión de seguridad pasó en la ejecución 49466371014.
-- B-03: **cerrado**; cada target ejecuta su propia suite (`tests/integration`, `tests/functional`, `tests/api`, `tests/auth`, `tests/security_regression`) — 91 pruebas en `make verify`.
+- B-03: **cerrado**; cada target ejecuta su propia suite (`tests/integration`, `tests/functional`, `tests/api`, `tests/auth`, `tests/security_regression`) — 94 pruebas en `make verify`.
 
 ## 3. Arquitectura objetivo adaptada
 

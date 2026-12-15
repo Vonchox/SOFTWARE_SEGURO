@@ -21,7 +21,7 @@ python3 -m venv .venv
 .venv/bin/pip install -e .            # instala PyYAML y jsonschema
 .venv/bin/pip install pytest          # solo para desarrollo
 make build                            # compila y valida los compose
-make verify                           # compila + golden set + lint + 91 pruebas
+make verify                           # compila + golden set + lint + 94 pruebas
 ```
 
 Si no existe `.venv`, los objetivos de `Makefile` usan el `python3` del sistema (así funciona en CI).
