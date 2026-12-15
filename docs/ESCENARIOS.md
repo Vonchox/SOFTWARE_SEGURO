@@ -1,12 +1,15 @@
 # Escenarios reales E01–E12
 
-REQ-13 exige que los integrantes participen con commits y PRs propios. Para que
-una defensa individual sea válida:
+REQ-13 exige que los integrantes participen con commits y PRs propios. La
+defensa la presenta **una sola persona** del equipo (elegida entre Vonchox,
+Zurupe o Alex), pero los tres deben estar listos para explicarla:
 
 - Asignar al menos un escenario a cada integrante.
 - Cada integrante crea su propia rama `feature/eXX-*` desde **su** cuenta GitHub.
 - Cada integrante abre su PR y recopila su propio run/capturas.
 - El responsable aparece en `git shortlog -sn`, en el PR y en la fila de evidencias.
+- El representante elegido defiende el funcionamiento del pipeline y del bot de
+  Telegram, incluido el PR que el docente abrirá como desarrollador del repo.
 
 ## 1. Registro único
 
@@ -74,6 +77,9 @@ gh variable delete DEVSECOPS_SIMULATE_MODEL_ERROR            # siempre al termin
 | Pablo Zurita | `zurupe` | orquestación, E01, E02, E08, E09, E10, E12 | bitácora del plan |
 | Alex Cuzco | `AlexDCY2004` | E03, E04, E05 | pendiente |
 | Stiven Díaz | `Vonchox` | E06, E11 | pendiente |
+
+> En la defensa solo presenta un integrante, pero cualquiera de los tres puede
+> ser elegido: el representante debe poder explicar las 12 filas de la matriz.
 
 > Los PR reales **no** deben crearse con el `GITHUB_TOKEN` de Actions: se crean
 > con `gh auth login` del integrante responsable, para que el autor y el

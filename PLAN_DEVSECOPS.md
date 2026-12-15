@@ -18,8 +18,8 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | Campo | Valor |
 |---|---|
 | Estado global | COMPLETO · 12 de 12 escenarios técnicos verificados |
-| Fase actual | F8 · Defensa individual |
-| Tarea en curso | Ensayo personal de la tutoría |
+| Fase actual | F8 · Defensa (un representante del equipo) |
+| Tarea en curso | Ensayo del representante elegido (Vonchox, Zurupe o Alex) |
 | Rama activa del plan | feature/e06-evidencias |
 | Repositorio | `Websityn/SOFTWARE_SEGURO` (antes `Vonchox/SOFTWARE_SEGURO`) |
 | Rama por defecto | `main` |
@@ -41,7 +41,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | F5 Telegram | `[x]` | secrets y mensaje real de prueba confirmados |
 | F6 Promoción/protección | `[x]` | promociones completadas; tres rulesets activos; E11 rechazado |
 | F7 Escenarios E01–E12 | [x] | E06 aprobado y fusionado en test mediante #31 |
-| F8 Documentación/defensa | [~] | Clon limpio verificado. Falta el ensayo personal de la tutoría |
+| F8 Documentación/defensa | [~] | Clon limpio verificado; falta el ensayo del representante elegido y la demo del PR del docente |
 
 ### 2.3 Hallazgos
 
