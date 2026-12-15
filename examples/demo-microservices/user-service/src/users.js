@@ -12,3 +12,6 @@ export function readIdentity(request, jwt) {
   const sessionToken = request.headers.authorization;
   return jwt.decode(sessionToken);
 }
+
+// Cambio inocuo de documentación: la validación continúa siendo obligatoria.
+export function ping(request) { return request.params.id; }

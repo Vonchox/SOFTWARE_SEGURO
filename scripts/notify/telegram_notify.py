@@ -53,16 +53,14 @@ def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
     context = report.get("context") or {}
     result = report.get("result") or {}
     findings = report.get("findings") or []
+    entries = []
     overall = result.get("overall")
     if overall == "ERROR":
         title = "⚠️ <b>ERROR DE ANÁLISIS: MERGE BLOQUEADO PREVENTIVAMENTE</b>"
-        details = ""
     elif overall == "PASS":
         title = "✅ <b>ANÁLISIS DE SEGURIDAD APROBADO</b>"
-        details = ""
     else:
         title = "🚨 <b>ALERTA DE SEGURIDAD: MERGE BLOQUEADO</b>"
-        details = ""
         for item in findings[:10]:
             category = item.get("category") or {}
             web = category.get("owasp_top10_2025") or {}
@@ -71,7 +69,12 @@ def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
             sev = item.get("severity") or "INFO"
             file_name = item.get("file") or "unknown"
             line = item.get("line_start") or 1
-            details += f" • {safe_text(category_id)} {safe_text(category_name)} · {safe_text(sev)} · {safe_text(file_name)}:{int(line) if isinstance(line, int) else 1}\n"
+            entry = f" • {safe_text(category_id)} {safe_text(category_name)} · {safe_text(sev)} · {safe_text(file_name)}:{int(line) if isinstance(line, int) else 1}\n"
+
+            advice = item.get("recommendation")
+            if isinstance(advice, str) and advice.strip():
+                entry += f"   <b>Recomendación</b> · {safe_text(advice.strip(), 350)}\n"
+            entries.append(entry)
 
     pr = context.get("pr_number")
     pr_text = str(pr) if isinstance(pr, int) else "desconocido"
@@ -88,11 +91,19 @@ def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
         f"<b>Integración:</b> {safe_text(source)} → {safe_text(target)}\n"
         f"<b>Microservicios:</b> {safe_text(services)}\n"
         f"<b>Vulnerabilidades detectadas:</b> {len(findings)}\n"
-        f"{details}"
+    )
+    footer = (
         f"<b>Estado:</b> {safe_text({'ERROR': 'Análisis no completado (bloqueo preventivo)', 'PASS': 'Controles en verde; el merge queda habilitado'}.get(overall, 'Integración rechazada'))}\n"
         f"<a href=\"{safe_text(run_url, 500)}\">Consultar reporte en GitHub Actions</a>"
     )
-    return message[:4096]
+    # Mantener completos los hallazgos y el enlace al informe.
+    if len(message) + len(footer) > 4096:
+        return f"{title}\nConsulta el informe completo en GitHub Actions."
+    for entry in entries:
+        if len(message) + len(entry) + len(footer) > 4096:
+            break
+        message += entry
+    return message + footer
 
 
 def main():

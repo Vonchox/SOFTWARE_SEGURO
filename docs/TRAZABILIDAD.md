@@ -26,18 +26,18 @@ que se puede abrir durante la defensa (PR, run, fichero o evidencia).
 
 | Escenario | Requisito que demuestra | Verificación local | Estado |
 |---|---|---|---|
-| E01 cambio inocuo | REQ-03, REQ-07 | `make scan-fixtures` | local ✔ · GitHub pendiente |
-| E02 vulnerabilidad de acceso | REQ-04, REQ-05, REQ-08 | `check_patches.py` → exit 1, `A01:2025` | local ✔ · GitHub pendiente |
-| E03 `feature/* → test` | REQ-02 | `tests/integration/test_validate_branches.py` | local ✔ · GitHub pendiente |
-| E04 `feature/* → main` | REQ-02 | ídem | local ✔ · GitHub pendiente |
-| E05 `dev → main` | REQ-02 | ídem | local ✔ · GitHub pendiente |
-| E06 `dev → test` | REQ-07 | controles TEST en el PR de promoción | pendiente |
+| E01 cambio inocuo | REQ-03, REQ-07 | `make scan-fixtures` (parche corregido en `demo/patches/E01-limpio.patch`) | local ✔ · GitHub pendiente (parche corregido en PR #20) |
+| E02 vulnerabilidad de acceso | REQ-04, REQ-05, REQ-08 | PR #24 (exit 1, `A01:2025`) | **verificado** (`docs/EVIDENCIAS/E02/`) |
+| E03 `feature/* → test` | REQ-02 | PR #21 (bloqueo `branch-policy`) | **verificado** (`docs/EVIDENCIAS/E03/`) |
+| E04 `feature/* → main` | REQ-02 | PR #22 (bloqueo `branch-policy`) | **verificado** (`docs/EVIDENCIAS/E04/`) |
+| E05 `dev → main` | REQ-02 | PR #23 (bloqueo `branch-policy`) | **verificado** (`docs/EVIDENCIAS/E05/`) |
+| E06 `dev → test` | REQ-07 | PR #17 (controles TEST verdes, merge habilitado) | **verificado** (`docs/EVIDENCIAS/E06` pendiente de recoger, PR #17) |
 | E07 `test → main` | REQ-01…REQ-11 | PR #15 + run 49088471396 | **verificado** |
 | E10 corrección del PR rojo→verde | REQ-09 | PR #16, runs 49198509620 (rojo) y 49198958695 (verde) | **verificado** (`docs/EVIDENCIAS/E10/`) |
-| E08 error del modelo | REQ-06 | `SIMULATE_MODEL_ERROR` → exit 2 | local ✔ · GitHub pendiente |
-| E09 prueba fallida | REQ-07, REQ-09 | `check_patches.py` → `unit-tests` rojo | local ✔ · GitHub pendiente |
+| E08 error del modelo | REQ-06 | PR #27 (exit 2, reporte `ERROR`) | **verificado** (`docs/EVIDENCIAS/E08/`) |
+| E09 prueba fallida | REQ-07, REQ-09 | PR #25 (`unit-tests` rojo) | **verificado** (`docs/EVIDENCIAS/E09/`) |
 | E11 push directo | REQ-02, REQ-10 | `GH013` en dev/test/main | **verificado** (`docs/EVIDENCIAS/E11/`) |
-| E12 Telegram caído | REQ-08, R5 | `check_patches.py` → exit 1, gate sin cambios | local ✔ · GitHub pendiente |
+| E12 Telegram caído | REQ-08, R5 | PR #26 (gate rojo, sin notificación) | **verificado** (`docs/EVIDENCIAS/E12/`) |
 
 ## 3. Checklist de la rúbrica (20 puntos)
 
