@@ -1,5 +1,7 @@
 # E06 — ci: promover dev → test (E06)
 
+Esta promoción es histórica. [Repetición tras E01 en el PR #31](PR31/README.md).
+
 - Repositorio: Websityn/SOFTWARE_SEGURO
 - PR: https://github.com/Websityn/SOFTWARE_SEGURO/pull/17 (MERGED, dev → test)
 - Reporte del modelo: PASS (exit 0, alcance diff, 0 hallazgos, 0 bloqueantes)

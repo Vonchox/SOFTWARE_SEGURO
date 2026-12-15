@@ -17,15 +17,15 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 
 | Campo | Valor |
 |---|---|
-| Estado global | `EN CURSO — pipeline endurecido (política, schema, lint, suites por etapa, scripts de escenario); E07/E11 verificados; falta ejecutar E01-E06, E08-E10, E12 con el equipo` |
+| Estado global | EN CURSO · 11 de 12 escenarios verificados. Falta E06 en el PR #31 |
 | Fase actual | `F7/F8` |
-| Tarea en curso | `Empujar los cambios por el flujo (feature → dev → test → main) y ejecutar los escenarios restantes` |
-| Rama activa del plan | `feature/finalize-admin-protection` |
+| Tarea en curso | Integrar los parches y repetir dev → test |
+| Rama activa del plan | feature/verify-demos |
 | Repositorio | `Websityn/SOFTWARE_SEGURO` (antes `Vonchox/SOFTWARE_SEGURO`) |
 | Rama por defecto | `main` |
 | Protecciones | rulesets `protect-dev`, `protect-test`, `protect-main` activos; bypass vacío; E11 rechazado |
-| Telegram | secrets configurados; run `49088649060` exitoso y mensaje confirmado en el grupo |
-| Verificación local | `make verify` = build + golden set + lint + **91 pruebas**, exit 0 |
+| Verificación local | make verify completado con 93 pruebas aprobadas |
+| Último agente / fecha | Codex / 2026-12-14 |
 | Último agente / fecha | MiMo / OpenCode / 2026-12-13 |
 | Entrega | 2026-12-15 |
 
@@ -40,8 +40,8 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | F4 Workflows | `[x]` | PR Gate, Post-Merge, provenance y release ejecutados |
 | F5 Telegram | `[x]` | secrets y mensaje real de prueba confirmados |
 | F6 Promoción/protección | `[x]` | promociones completadas; tres rulesets activos; E11 rechazado |
-| F7 Escenarios E01–E12 | `[~]` | E07, E10 (rojo→verde en el PR #16) y E11 (dev/test/main) verificados; los otros escenarios requieren al equipo |
-| F8 Documentación/defensa | `[~]` | arquitectura y guías listas; clon limpio/ensayo individual pendientes |
+| F7 Escenarios E01–E12 | [~] | E06 pendiente tras la fusión del PR #30 |
+| F8 Documentación/defensa | [~] | Clon limpio verificado. Falta el ensayo personal de la tutoría |
 
 ### 2.3 Hallazgos
 
@@ -108,10 +108,11 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | 11 | 2026-12-13 | MiMo / OpenCode | Commit `92e2a7c`: suites por etapa reales (`tests/integration`, `functional`, `api`, `auth`, `security_regression` + paridad), notificador blindado (validación, `--report`, reintento, sin fuga de token) y Makefile con targets separados: **91 pruebas**. |
 | 12 | 2026-12-13 | MiMo / OpenCode | README como guía única (`1399533`), 5 diagramas de arquitectura, mapeo OWASP completo (10+10), trazabilidad con checklist de 20 ítems, guion de defensa de 10 min con 8 modificaciones y Q&A, guía de levantamiento, `verify_all.sh` sin `|| true` y plan maestro (`../PLAN_DEVSECOPS.md`) actualizado de `NO INICIADO` a 59 tareas revisadas. |
 | 13 | 2026-12-14 | MiMo / OpenCode | `feature/finalize-admin-protection` | PR #16 (feature → dev) y corrección `fcf1a6b` | E07 (PR #15), E10 (PR #16, rojo→verde en el mismo PR: run 49198509620 → 49198958695), E11 (push rechazado en dev/test/main) | recolección de evidencias E07/E10/E11 con `scripts/demo/collect_evidence.sh` | pendiente: E01–E06, E08–E12 con el equipo |
+| 14 | 2026-12-14 | Codex con Vonchox | #30 aprobado y fusionado. E03 #34, E04 #33 y E05 #32 bloqueados por branch-policy. E11 rechazado en las tres ramas. E06 #31 falló en regresión. Telegram 49462447769 exitoso. Parches actualizados y 93 pruebas locales aprobadas. |
 
-**Verificado:** `make verify` exit 0 (build + golden set + lint + 92 pruebas); `verify_protection.sh` PASS en dev/test/main; Telegram dispatch `49088649060` success y recepción confirmada; release `v1.0.16`; E07 (PR #15), E10 (PR #16, rojo→verde en el mismo PR) y E11 (dev/test/main) con evidencias en `docs/EVIDENCIAS/; golden set local PASS para E01, E02, E08, E09, E10 y E12 (exit y categoría esperados).
+**Verificado** — E01 fusionado, rutas inválidas bloqueadas y tres rechazos GH013. Los resultados están en [Evidencias](docs/EVIDENCIAS/README.md).
 
-**Pendiente:** correr E01-E06, E08-E10 y E12 con los integrantes; adjuntar capturas y evidencia de cada escenario; ensayar defensa y clon limpio. **Siguiente paso exacto:** empujar esta rama por `feature/* → dev → test → main` (repara `provenance`) y luego asignar escenario y usuario de GitHub a cada integrante.
+**Pendiente** — integrar la corrección en dev, verificar el nuevo run del PR #31 y realizar el ensayo personal.
 
 **Bloqueos:** ninguno técnico. La evidencia completa y REQ-13 dependen de la participación de Pablo, Alex y Stiven.
 
@@ -143,7 +144,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 ### 2.8 Bloqueos
 
 - B-01: cerrado; `zurupe` tiene Admin.
-- B-02: E01-E06, E08-E10 y E12 requieren ejecución real y coordinación con el equipo; no marcar hechos sin PR/run/evidencia.
+- B-02 — E06 falló en security-regression (49462346117). La corrección pasó en el clon limpio.
 - B-03: **cerrado**; cada target ejecuta su propia suite (`tests/integration`, `tests/functional`, `tests/api`, `tests/auth`, `tests/security_regression`) — 91 pruebas en `make verify`.
 
 ## 3. Arquitectura objetivo adaptada
@@ -218,10 +219,10 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 - [x] T-6.4 E11: push directo rechazado en las tres ramas.
 
 ### F7 — `[~]` 2/4
-- [ ] T-7.1 Ejecutar en GitHub E01-E06, E08-E10 y E12 (con el equipo).
+- [~] T-7.1 Todos los escenarios ejecutados. Repetir E06 tras integrar los parches.
 - [x] T-7.2 E07 `test → main` verificado (PR #15, run 49088471396).
 - [x] T-7.3 E11 push directo verificado (GH013).
-- [~] T-7.4 Evidencias por escenario en `docs/EVIDENCIAS/` (E07/E11 ✔).
+- [x] T-7.4 Evidencias de E01 a E12 con el fallo de E06 registrado aparte.
 
 ### F8 — `[~]` 7/8
 - [x] T-8.1 README como guía única del pipeline.
