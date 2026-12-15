@@ -179,3 +179,21 @@ def test_validate_report_rejects_wrong_shapes():
     with pytest.raises(ValueError):
         telegram_notify.validate_report({"result": {"overall": "FAIL"}, "findings": {}})
     assert telegram_notify.validate_report({"result": {"overall": "PASS"}})
+
+
+def test_recommendation_is_escaped():
+    data = report()
+    data["findings"][0]["recommendation"] = "Validar <id> & permisos"
+    message = format_message(data, "owner/repo", "https://example.com", "abcdef")
+    assert "Recomendación" in message
+    assert "Validar &lt;id&gt; &amp; permisos" in message
+
+
+def test_long_recommendations_keep_report_link():
+    data = report()
+    data["findings"][0]["recommendation"] = "Verificar permisos. " * 25
+    data["findings"] *= 10
+    message = format_message(data, "owner/repo", "https://example.com", "abcdef")
+    assert len(message) <= 4096
+    assert "Verificar permisos" in message
+    assert message.endswith("Consultar reporte en GitHub Actions</a>")
