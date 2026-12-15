@@ -1,0 +1,107 @@
+{
+  "$comment": "Registro único de los escenarios E01-E12: qué parche aplican, hacia qué rama van y qué resultado se espera. Lo consumen scripts/demo/run_scenario.sh y scripts/demo/check_patches.py, de modo que el escenario y su verificación local no pueden divergir.",
+  "E01": {
+    "title": "Cambio inocuo en código de servicio",
+    "base": "dev",
+    "target": "dev",
+    "patch": "E01-limpio.patch",
+    "expected_exit": 0,
+    "expected_category": null,
+    "expected_gate": "green"
+  },
+  "E02": {
+    "title": "Vulnerabilidad de acceso a objeto (BOLA)",
+    "base": "dev",
+    "target": "dev",
+    "patch": "E02-vulnerable.patch",
+    "expected_exit": 1,
+    "expected_category": "A01:2025",
+    "expected_gate": "red",
+    "expect_telegram": true
+  },
+  "E03": {
+    "title": "PR feature/* -> test bloqueado por branch-policy",
+    "base": "dev",
+    "target": "test",
+    "patch": null,
+    "expected_branch_block": true
+  },
+  "E04": {
+    "title": "PR feature/* -> main bloqueado por branch-policy",
+    "base": "dev",
+    "target": "main",
+    "patch": null,
+    "expected_branch_block": true
+  },
+  "E05": {
+    "title": "PR dev -> main bloqueado por branch-policy",
+    "base": "dev",
+    "target": "main",
+    "head": "dev",
+    "patch": null,
+    "expected_branch_block": true
+  },
+  "E06": {
+    "title": "Promoción dev -> test con controles TEST",
+    "base": "test",
+    "target": "test",
+    "head": "dev",
+    "patch": null,
+    "expected_exit": 0
+  },
+  "E07": {
+    "title": "Promoción test -> main con controles MAIN y release",
+    "base": "main",
+    "target": "main",
+    "head": "test",
+    "patch": null,
+    "expected_exit": 0
+  },
+  "E08": {
+    "title": "Error del modelo: bloqueo preventivo (exit 2)",
+    "base": "dev",
+    "target": "dev",
+    "patch": null,
+    "env": {"SIMULATE_MODEL_ERROR": "true"},
+    "expected_exit": 2,
+    "expected_report_overall": "ERROR",
+    "expected_gate": "red",
+    "expect_telegram": true
+  },
+  "E09": {
+    "title": "Prueba unitaria fallida bloquea el merge",
+    "base": "dev",
+    "target": "dev",
+    "patch": "E09-test-fallido.patch",
+    "expected_exit": 0,
+    "expected_tests": "fail",
+    "expected_gate": "red"
+  },
+  "E10": {
+    "title": "Nuevo commit corrige el PR: rojo -> verde",
+    "base": "dev",
+    "target": "dev",
+    "patch": "E02-vulnerable.patch",
+    "fix_patch": "E10-fix.patch",
+    "expected_exit": 1,
+    "expected_fix_exit": 0
+  },
+  "E11": {
+    "title": "Push directo rechazado en dev/test/main",
+    "base": null,
+    "target": null,
+    "patch": null,
+    "expected_push_rejected": true
+  },
+  "E12": {
+    "title": "Telegram caído no altera el bloqueo",
+    "base": "dev",
+    "target": "dev",
+    "patch": "E12-telegram.patch",
+    "env": {"DEVSECOPS_SIMULATE_TELEGRAM_FAILURE": "true"},
+    "expected_exit": 1,
+    "expected_category": "A02:2025",
+    "expected_gate": "red",
+    "expect_no_telegram": true
+  }
+}

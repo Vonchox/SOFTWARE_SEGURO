@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-DEV = ["branch-policy", "build", "security-model", "unit-tests", "integration-tests", "reports"]
+DEV = ["branch-policy", "build", "lint-ci", "security-model", "unit-tests", "integration-tests", "reports"]
 TEST = DEV + ["functional-tests", "api-tests", "auth-tests", "security-regression"]
 MAIN = TEST + ["final-security", "provenance"]
 REQUIRED = {"dev": DEV, "test": TEST, "main": MAIN}

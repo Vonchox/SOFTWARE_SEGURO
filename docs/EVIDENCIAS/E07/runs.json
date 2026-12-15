@@ -1,0 +1,14 @@
+{
+  "pr_gate": {
+    "run_id": 49088471396,
+    "url": "https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088471396",
+    "conclusion": "success",
+    "head_sha": "3f35e141c9446a04fe4182d354319a1c92b2aed9"
+  },
+  "post_merge_main": {
+    "run_id": 49088595931,
+    "url": "https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49088595931",
+    "conclusion": "success",
+    "release": "v1.0.16"
+  }
+}

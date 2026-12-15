@@ -1,11 +1,14 @@
 diff --git a/examples/demo-microservices/user-service/src/users.js b/examples/demo-microservices/user-service/src/users.js
+index 56568b8..38a6cfc 100644
 --- a/examples/demo-microservices/user-service/src/users.js
 +++ b/examples/demo-microservices/user-service/src/users.js
-@@ -1,4 +1,6 @@
- // Contratos de ejemplo para inspección estática, sin servidor ni base de datos.
- export function inspectUser(request, memory) {
-+  // Vulnerabilidad demostrativa: falta verificar propiedad del objeto.
-+  const userId = request.params.userId;
-   const request_id = request.params.userId;
-   return memory.findById(request_id);
+@@ -12,3 +12,9 @@ export function readIdentity(request, jwt) {
+   const sessionToken = request.headers.authorization;
+   return jwt.decode(sessionToken);
  }
++
++// Vulnerabilidad demostrativa (E02): acceso a objeto sin verificar propiedad.
++export function loadForeignRecord(request, repository) {
++  const record_id = request.params.id;
++  return repository.findById(record_id);
++}

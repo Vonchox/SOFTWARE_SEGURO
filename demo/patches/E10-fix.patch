@@ -1,0 +1,14 @@
+diff --git a/examples/demo-microservices/user-service/src/users.js b/examples/demo-microservices/user-service/src/users.js
+index 38a6cfc..56568b8 100644
+--- a/examples/demo-microservices/user-service/src/users.js
++++ b/examples/demo-microservices/user-service/src/users.js
+@@ -12,9 +12,3 @@ export function readIdentity(request, jwt) {
+   const sessionToken = request.headers.authorization;
+   return jwt.decode(sessionToken);
+ }
+-
+-// Vulnerabilidad demostrativa (E02): acceso a objeto sin verificar propiedad.
+-export function loadForeignRecord(request, repository) {
+-  const record_id = request.params.id;
+-  return repository.findById(record_id);
+-}
