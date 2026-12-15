@@ -1,9 +1,9 @@
 # E04 — [E04] PR feature/* -> main bloqueado por branch-policy
 
 - Repositorio: Websityn/SOFTWARE_SEGURO
-- PR: https://github.com/Websityn/SOFTWARE_SEGURO/pull/22 (OPEN, feature/e04-scenario → main)
+- PR: https://github.com/Websityn/SOFTWARE_SEGURO/pull/33 (OPEN, feature/e04-scenario-578812d-513 → main)
 - Reporte del modelo: sin reporte
-- Recolección: `scripts/demo/collect_evidence.sh E04 22`
+- Recolección: `scripts/demo/collect_evidence.sh E04 33`
 
 ## Comprobaciones
 
@@ -24,5 +24,4 @@
 | unit-tests | skipping |
 | reports | pass |
 
-
-Archivos de esta carpeta: `pr.json`, `checks.txt`, `runs.json`, artefactos descargados de Actions (`artifacts/`) y el reporte JSON del modelo.
+La política de ramas rechazó la ruta antes del análisis del modelo.

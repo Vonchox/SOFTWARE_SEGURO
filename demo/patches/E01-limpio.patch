@@ -1,11 +1,10 @@
 diff --git a/examples/demo-microservices/user-service/src/users.js b/examples/demo-microservices/user-service/src/users.js
-index 56568b8..9222e0d 100644
+index 9222e0d..086b981 100644
 --- a/examples/demo-microservices/user-service/src/users.js
 +++ b/examples/demo-microservices/user-service/src/users.js
-@@ -12,3 +12,6 @@ export function readIdentity(request, jwt) {
-   const sessionToken = request.headers.authorization;
-   return jwt.decode(sessionToken);
- }
+@@ -15,3 +15,5 @@ export function readIdentity(request, jwt) {
+ 
+ // Cambio inocuo de documentación: la validación continúa siendo obligatoria.
+ export function ping(request) { return request.params.id; }
 +
-+// Cambio inocuo de documentación: la validación continúa siendo obligatoria.
-+export function ping(request) { return request.params.id; }
++// La validación de identidad sigue a cargo del servicio.

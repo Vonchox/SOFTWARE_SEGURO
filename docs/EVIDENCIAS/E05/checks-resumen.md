@@ -1,16 +1,16 @@
 | Check | Estado |
 |---|---|
-| DevSecOps Gate | fail |
 | branch-policy | fail |
-| api-tests | skipping |
-| auth-tests | skipping |
-| build | skipping |
-| final-security | skipping |
-| functional-tests | skipping |
-| integration-tests | skipping |
-| lint-ci | skipping |
-| provenance | skipping |
-| security-model | skipping |
-| security-regression | skipping |
-| unit-tests | skipping |
 | reports | pass |
+| provenance | skipping |
+| auth-tests | skipping |
+| final-security | skipping |
+| integration-tests | skipping |
+| security-regression | skipping |
+| lint-ci | skipping |
+| functional-tests | skipping |
+| unit-tests | skipping |
+| build | skipping |
+| security-model | skipping |
+| api-tests | skipping |
+| DevSecOps Gate | fail |

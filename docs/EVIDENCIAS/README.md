@@ -1,21 +1,20 @@
 # Evidencias E01–E12
 
-Estado actual: E02, E03, E04, E05, E07, E08, E09, E10, E11 y E12 verificados
-con evidencias. E01 queda pendiente solo por el fix del parche (PR #20).
+Queda pendiente repetir E06 tras integrar la corrección de los parches.
 
 | ID | Responsable | PR | Run | Resultado esperado | Estado |
 |---|---|---|---|---|---|
-| E01 | pendiente | #29 (parche corregido en PR #20, pendiente) | — | Cambio inocuo: gate verde y merge habilitado | `[ ]` (parche corregido en `demo/patches/E01-limpio.patch`; re-ejecutar al fusionar PR #20) |
+| E01 | zurupe / Vonchox | #30 | 49457399615 | Cambio inocuo aprobado y fusionado | [x] |
 | E02 | `zurupe` | #24 | runs del PR #24 | Vulnerabilidad: exit 1, gate rojo, Telegram y merge bloqueado | `[x]` |
-| E03 | `zurupe` | #21 | runs del PR #21 | `feature/* -> test` bloqueado por branch-policy | `[x]` |
-| E04 | `zurupe` | #22 | runs del PR #22 | `feature/* -> main` bloqueado por branch-policy | `[x]` |
-| E05 | `zurupe` | #23 | runs del PR #23 | `dev -> main` bloqueado por branch-policy | `[x]` |
-| E06 | pendiente | — | — | `dev -> test`: controles TEST verdes | `[ ]` |
+| E03 | `Vonchox` | #34 | runs del PR #34 | `feature/* -> test` bloqueado por branch-policy | `[x]` |
+| E04 | `Vonchox` | #33 | runs del PR #33 | `feature/* -> main` bloqueado por branch-policy | `[x]` |
+| E05 | `Vonchox` | #32 | runs del PR #32 | `dev -> main` bloqueado por branch-policy | `[x]` |
+| E06 | zurupe / Vonchox | #31 | 49462346117 | Falló security-regression tras #30 | [!] |
 | E07 | `zurupe` | #15 | `49088471396`, `49088595931` | `test -> main`: controles MAIN verdes y release/tag `v1.0.16` | `[x]` |
 | E08 | `zurupe` | #27 | runs del PR #27 | Simular error: exit 2 y bloqueo preventivo | `[x]` |
 | E09 | `zurupe` | #25 | runs del PR #25 | Prueba fallida bloquea el merge con JUnit | `[x]` |
 | E10 | `zurupe` | #16 | `49198509620` (rojo), `49198958695` (verde) | Nuevo commit corrige PR: rojo → verde | `[x]` |
-| E11 | `zurupe` | — | — | Push directo rechazado en dev/test/main | `[x]` |
+| E11 | Vonchox | — | [Registro](E11/repeticion-vonchox.txt) | GH013 en las tres ramas | [x] |
 | E12 | `zurupe` | #26 | runs del PR #26 | Telegram caído no altera el bloqueo | `[x]` |
 
 Notas:

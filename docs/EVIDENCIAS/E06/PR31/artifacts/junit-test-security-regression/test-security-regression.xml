@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="8" time="1.207" timestamp="2026-12-15T04:21:24.927672+00:00" hostname="runnervm5g69j"><testcase classname="tests.security_regression.test_golden_set" name="test_manifest_covers_every_scenario" time="0.000" /><testcase classname="tests.security_regression.test_golden_set" name="test_manifest_patches_exist_and_are_valid_diffs" time="0.000" /><testcase classname="tests.security_regression.test_golden_set" name="test_every_scenario_declares_an_expected_result" time="0.000" /><testcase classname="tests.security_regression.test_golden_set" name="test_golden_set_passes" time="0.974"><failure message="AssertionError: FAIL E01: RuntimeError: comando fallido (1): git apply --check /home/runner/work/SOFTWARE_SEGURO/SOFTWARE_SEGURO/demo/patches/E01-limpio.patch&#10;  error: patch failed: examples/demo-microservices/user-service/src/users.js:12&#10;  error: examples/demo-microservices/user-service/src/users.js: patch does not apply&#10;  FAIL E02: RuntimeError: comando fallido (1): git apply --check /home/runner/work/SOFTWARE_SEGURO/SOFTWARE_SEGURO/demo/patches/E02-vulnerable.patch&#10;[+19 more lines; full report in element text]">def test_golden_set_passes():
+        """Aplica los parches y comprueba exit 0/1/2 y la categoría OWASP esperada."""
+        process = subprocess.run(
+            [sys.executable, "scripts/demo/check_patches.py"],
+            cwd=ROOT, capture_output=True, text=True, timeout=600,
+        )
+&gt;       assert process.returncode == 0, process.stdout + process.stderr
+E       AssertionError: FAIL E01: RuntimeError: comando fallido (1): git apply --check /home/runner/work/SOFTWARE_SEGURO/SOFTWARE_SEGURO/demo/patches/E01-limpio.patch
+E         error: patch failed: examples/demo-microservices/user-service/src/users.js:12
+E         error: examples/demo-microservices/user-service/src/users.js: patch does not apply
+E         FAIL E02: RuntimeError: comando fallido (1): git apply --check /home/runner/work/SOFTWARE_SEGURO/SOFTWARE_SEGURO/demo/patches/E02-vulnerable.patch
+E         error: patch failed: examples/demo-microservices/user-service/src/users.js:12
+E         error: examples/demo-microservices/user-service/src/users.js: patch does not apply
+E         PASS E03: sin parche local (se verifica en GitHub)
+E         PASS E04: sin parche local (se verifica en GitHub)
+E         PASS E05: sin parche local (se verifica en GitHub)
+E         PASS E06: sin parche local (se verifica en GitHub)
+E         PASS E07: sin parche local (se verifica en GitHub)
+E         PASS E08: exit=2 reporte=ERROR hallazgos=0
+E         PASS E09: exit=0 reporte=PASS hallazgos=0
+E         FAIL E10: RuntimeError: comando fallido (1): git apply --check /home/runner/work/SOFTWARE_SEGURO/SOFTWARE_SEGURO/demo/patches/E02-vulnerable.patch
+E         error: patch failed: examples/demo-microservices/user-service/src/users.js:12
+E         error: examples/demo-microservices/user-service/src/users.js: patch does not apply
+E         PASS E11: sin parche local (se verifica en GitHub)
+E         PASS E12: exit=1 reporte=FAIL hallazgos=1 categoría=A02:2025
+E         
+E         3 escenario(s) sin cumplir el resultado esperado.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3', 'scripts/demo/check_patches.py'], return... exit=1 reporte=FAIL hallazgos=1 categoría=A02:2025\n', stderr='\n3 escenario(s) sin cumplir el resultado esperado.\n').returncode
+
+tests/security_regression/test_golden_set.py:71: AssertionError</failure></testcase><testcase classname="tests.security_regression.test_golden_set" name="test_policy_does_not_hide_the_service_corpus" time="0.013" /><testcase classname="tests.security_regression.test_golden_set" name="test_policy_excludes_test_fixtures_but_not_the_product" time="0.004" /><testcase classname="tests.security_regression.test_golden_set" name="test_no_secret_is_tracked_by_git" time="0.180" /><testcase classname="tests.security_regression.test_golden_set" name="test_rulesets_and_permissions_are_committed" time="0.000" /></testsuite></testsuites>
