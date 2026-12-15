@@ -1,6 +1,6 @@
 # Evidencias E01–E12
 
-Queda pendiente repetir E06 tras integrar la corrección de los parches.
+Los 12 escenarios están verificados. E06 pasó tras integrar el PR #35.
 
 | ID | Responsable | PR | Run | Resultado esperado | Estado |
 |---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Queda pendiente repetir E06 tras integrar la corrección de los parches.
 | E03 | `Vonchox` | #34 | runs del PR #34 | `feature/* -> test` bloqueado por branch-policy | `[x]` |
 | E04 | `Vonchox` | #33 | runs del PR #33 | `feature/* -> main` bloqueado por branch-policy | `[x]` |
 | E05 | `Vonchox` | #32 | runs del PR #32 | `dev -> main` bloqueado por branch-policy | `[x]` |
-| E06 | zurupe / Vonchox | #31 | 49462346117 | Falló security-regression tras #30 | [!] |
+| E06 | zurupe / Vonchox | #31 | [49466371014](E06/PR31-aprobado/README.md) | dev → test fusionado y verificado | [x] |
 | E07 | `zurupe` | #15 | `49088471396`, `49088595931` | `test -> main`: controles MAIN verdes y release/tag `v1.0.16` | `[x]` |
 | E08 | `zurupe` | #27 | runs del PR #27 | Simular error: exit 2 y bloqueo preventivo | `[x]` |
 | E09 | `zurupe` | #25 | runs del PR #25 | Prueba fallida bloquea el merge con JUnit | `[x]` |
