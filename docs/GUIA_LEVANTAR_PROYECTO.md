@@ -28,7 +28,7 @@ echo $?                              # 0 PASS · 1 FAIL · 2 ERROR
 ## 2. Verificar
 
 ```bash
-make verify          # build + golden set + lint + 91 pruebas
+make verify          # build + golden set + lint + 94 pruebas
 ```
 
 `make verify` **no** contiene `|| true`: cualquier fallo sale con código
@@ -37,7 +37,7 @@ distinto de cero. Salidas esperadas al final:
 ```text
 PASS E02: exit=1 reporte=FAIL hallazgos=1 categoría=A01:2025
 PASS lint-ci
-91 passed, 1 skipped
+94 passed, 1 skipped
 ```
 
 Por partes:

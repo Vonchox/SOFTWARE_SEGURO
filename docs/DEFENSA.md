@@ -3,6 +3,14 @@
 Público: jurado de *Desarrollo de Software Seguro* (ESPE). Equipo: Pablo Zurita,
 Alex Cuzco, Stiven Díaz. Entrega: **15/12/2026**.
 
+> **Formato de la defensa (actualizado):** la defensa la presenta **una sola
+> persona del equipo**, elegida entre **Vonchox, Zurupe o Alex**. El docente
+> participa ahora como **desarrollador del repositorio**: abrirá un PR y hará
+> merge en el proyecto, por lo que deben **saltar las alarmas** (gate rojo y
+> notificación de Telegram). El integrante elegido explica y defiende el
+> funcionamiento del pipeline y del bot de Telegram. Para que cualquiera pueda
+> ser elegido, los tres integrantes deben conocer todo el guion.
+
 ---
 
 ## 1. Guion minuto a minuto
@@ -80,7 +88,7 @@ make collect-evidence ID=E02 PR=16        # evidencia descargable
 ```bash
 git clone https://github.com/Websityn/SOFTWARE_SEGURO.git && cd SOFTWARE_SEGURO
 python3 -m venv .venv && .venv/bin/pip install -e . pytest
-make verify        # build + golden set + lint + 91 pruebas
+make verify        # build + golden set + lint + 94 pruebas
 ```
 
 > «`make verify` no tiene `|| true`: si algo falla, sale en rojo.»
@@ -145,6 +153,95 @@ parches reales y comprueban `exit` y categoría esperada en local, sin tocar
 GitHub. Cada ejecución remota deja PR, checks, runs y artefactos en
 `docs/EVIDENCIAS/<ID>/`.
 
+**¿Qué pasa si el docente abre un PR como desarrollador del repo?**
+Se comporta como cualquier otro desarrollador: si el cambio es inocuo, el gate
+está en verde y el merge se habilita tras la aprobación del code owner; si el
+cambio dispara el modelo (o falla una prueba), el `DevSecOps Gate` queda en rojo,
+Telegram envía la alerta y el merge se bloquea. El defensor muestra el PR, sus
+checks y el artefacto `security-report.json`, y explica la decisión (§4.4).
+
 **¿Qué falta?**
-La ejecución remota de E01–E06, E08–E10 y E12 con el equipo (REQ-13) y las
-evidencias correspondientes; E07 y E11 ya están verificados.
+Las doce evidencias ya están recogidas en `docs/EVIDENCIAS/` y el flujo
+`feature/* → dev → test → main` está completo (`main` en `v1.0.27`). Queda la
+asignación de integrantes (REQ-13) y el ensayo del representante elegido para
+la defensa, además de las tareas T-8.4 y T-8.8.
+
+---
+
+## 4. Preparación para la defensa (15/12/2026)
+
+### 4.1 Defensa (10 pts) — la presenta un único integrante
+
+El representante elegido (Vonchox, Zurupe o Alex) debe poder:
+
+1. Explicar las **8 modificaciones** de la tabla §2 (qué, dónde, por qué y cómo
+   se verifica), especialmente el contrato 0/1/2, el reporte validado contra
+   schema antes de escribirse y el `fail-closed` (cualquier error interno ⇒ exit 2).
+2. Ejecutar en vivo `make verify`, `make scan-fixtures` y el comando
+   `python3 -m vulnminer analyze …` mostrando `echo $?`.
+3. Mostrar la evidencia de **cualquier** escenario en `docs/EVIDENCIAS/<ID>/`
+   (PR, checks, runs, artefactos) y responder las preguntas del jurado.
+4. Defender el **funcionamiento del bot de Telegram**: mensajes PASS/FAIL/ERROR,
+   reintento, truncado, sin fuga de token y que nunca cambia la decisión del gate (E12).
+5. Responder las preguntas de §3: modelo sin reentrenar (integridad `MODEL.sha256`
+   + paridad), `known_findings`, `bypass_actors: []`, Telegram no altera el gate.
+6. Demostrar el **clon limpio** (§4.3) y reaccionar al **PR del docente** (§4.4).
+
+### 4.2 Material del equipo que presenta el representante
+
+- Guion minuto a minuto de §1 (10 min) y diagramas 2 y 4 de `docs/ARQUITECTURA.md`.
+- Flujo obligatorio `feature/* → dev → test → main` con rulesets sin bypass.
+- Los 12 escenarios con evidencia; las PRs rojas quedan abiertas a propósito.
+- Telegram real: E02 (alerta), E08 (error de análisis) y E12 (caída no cambia la decisión).
+- Cierre: `main` al día con tag `v1.0.27` y `bash scripts/verify/verify_all.sh` en PASS.
+
+### 4.3 Parte del usuario: clonar el repo aparte
+
+Desde una carpeta distinta al checkout de trabajo:
+
+```bash
+git clone https://github.com/Websityn/SOFTWARE_SEGURO.git
+cd SOFTWARE_SEGURO
+python3 -m venv .venv
+.venv/bin/pip install -e . pytest
+make verify          # build + golden set + lint + 94 pruebas (exit 0)
+```
+
+Opcional (comprobaciones remotas):
+
+```bash
+gh auth login
+gh auth status
+bash scripts/github/verify_protection.sh Websityn/SOFTWARE_SEGURO
+```
+
+No hace falta clonar con otra cuenta: esta parte es solo la verificación del
+proyecto desde cero; las aprobaciones de PRs sí requieren la cuenta de cada
+integrante. El docente hará precisamente esto desde su copia: clonar, crear una
+rama `feature/*` y abrir un PR (§4.4).
+
+### 4.4 PR del docente y salto de alarmas
+
+El docente, como desarrollador del repositorio, clonará el proyecto, creará una
+rama `feature/*` y abrirá un PR contra `dev`. El representante debe mostrar en
+vivo:
+
+1. El **PR del docente**: el `DevSecOps Gate` analiza solo el diff y ejecuta las
+   pruebas de la etapa DEV.
+2. La **alarma**: si el cambio contiene un hallazgo (o falla una prueba), el gate
+   queda en rojo, Telegram envía el mensaje con el resumen del reporte y el
+   artefacto `security-report.json` queda disponible.
+3. El **bloqueo**: el ruleset de `dev` exige 1 aprobación + code owner y el check
+   `DevSecOps Gate` con `bypass_actors: []`; con el gate rojo el merge se bloquea
+   (`fail-closed`). Si el PR es inocuo, el gate está en verde y el merge se
+   habilita solo tras la aprobación.
+4. La **explicación**: por qué el modelo clasifica el cambio, qué categoría
+   OWASP reporta y cómo el bot construye el mensaje (PASS / FAIL / ERROR).
+
+Comandos para la demo:
+
+```bash
+gh pr view <PR> --json state,reviewDecision,mergeStateStatus
+gh pr checks <PR>
+gh run view <run-id> --log-failed
+```
