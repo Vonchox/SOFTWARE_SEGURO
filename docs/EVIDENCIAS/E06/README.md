@@ -1,6 +1,8 @@
-# E06 — ci: promover dev → test (E06)
+# E06 · Promoción verificada
 
-Esta promoción es histórica. [Repetición tras E01 en el PR #31](PR31/README.md).
+[Resultado final del PR #31](PR31-aprobado/README.md) · [Primer intento fallido](PR31/README.md)
+
+## Promoción histórica del PR #17
 
 - Repositorio: Websityn/SOFTWARE_SEGURO
 - PR: https://github.com/Websityn/SOFTWARE_SEGURO/pull/17 (MERGED, dev → test)
