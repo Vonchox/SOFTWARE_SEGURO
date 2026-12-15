@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "vulnminer",
+    "version": "1.0.0",
+    "model_version": "semma-v1",
+    "model_sha256": "42ec285a8bc95ae20ed8b3d83a57e2bd0058398861cf6ff872910769ccadb8ce"
+  },
+  "generated_at": "2026-12-15T00:55:35.982423Z",
+  "context": {
+    "repository": "Websityn/SOFTWARE_SEGURO",
+    "event": "pull_request",
+    "pr_number": 19,
+    "pr_author": "zurupe",
+    "source_branch": "feature/e01-scenario",
+    "target_branch": "dev",
+    "stage": "dev",
+    "commit_id": "4504abedb1d6725cef0761e3827ebec234dc0e58",
+    "base_sha": "98d8208ca268479cc3125d342dbc9cfeb412fa18",
+    "run_url": "https://github.com/Websityn/SOFTWARE_SEGURO/actions/runs/49433539491"
+  },
+  "scope": "diff",
+  "files_analyzed": 1,
+  "files_skipped": [],
+  "microservices_affected": [],
+  "findings": [],
+  "summary": {
+    "total": 0,
+    "blocking": 0,
+    "known": 0,
+    "by_severity": {},
+    "by_owasp_top10_2025": {},
+    "by_owasp_api_top10_2023": {}
+  },
+  "policy": {
+    "name": "security-policy.yml",
+    "block_min_severity": "MEDIUM",
+    "min_confidence": 0.6,
+    "always_block_severities": [
+      "CRITICAL"
+    ],
+    "fail_closed": true
+  },
+  "result": {
+    "overall": "PASS",
+    "exit_code": 0,
+    "reason": "sin hallazgos bloqueantes"
+  },
+  "errors": []
+}

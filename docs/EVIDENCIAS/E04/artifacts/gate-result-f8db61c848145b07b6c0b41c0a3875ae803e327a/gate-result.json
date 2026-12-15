@@ -1,0 +1,23 @@
+{
+  "stage": "",
+  "jobs": {
+    "branch-policy": "failure",
+    "build": "skipped",
+    "lint-ci": "skipped",
+    "security-model": "skipped",
+    "unit-tests": "skipped",
+    "integration-tests": "skipped",
+    "functional-tests": "skipped",
+    "api-tests": "skipped",
+    "auth-tests": "skipped",
+    "security-regression": "skipped",
+    "final-security": "skipped",
+    "provenance": "skipped",
+    "reports": "success"
+  },
+  "blocked_reasons": [
+    "job fallido/cancelado: branch-policy",
+    "stage vacío o desconocido"
+  ],
+  "decision": "BLOCK"
+}
