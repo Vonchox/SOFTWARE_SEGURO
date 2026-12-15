@@ -40,7 +40,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | F4 Workflows | `[x]` | PR Gate, Post-Merge, provenance y release ejecutados |
 | F5 Telegram | `[x]` | secrets y mensaje real de prueba confirmados |
 | F6 Promoción/protección | `[x]` | promociones completadas; tres rulesets activos; E11 rechazado |
-| F7 Escenarios E01–E12 | `[~]` | E07, E10 (rojo→verde en el PR #16) y E11 (dev/test/main) verificados; los otros escenarios requieren al equipo |
+| F7 Escenarios E01–E12 | `[x]` | los 12 escenarios verificados en vivo (E01 #30, E02 #24, E03 #21, E04 #22, E05 #23, E06 #17, E07 #15, E08 #27, E09 #25, E10 PR #16, E11 y E12 #26) |
 | F8 Documentación/defensa | `[~]` | arquitectura y guías listas; clon limpio/ensayo individual pendientes |
 
 ### 2.3 Hallazgos
@@ -109,7 +109,7 @@ Construir sobre el proyecto actual un pipeline DevSecOps que ejecute VulnMiner e
 | 12 | 2026-12-13 | MiMo / OpenCode | README como guía única (`1399533`), 5 diagramas de arquitectura, mapeo OWASP completo (10+10), trazabilidad con checklist de 20 ítems, guion de defensa de 10 min con 8 modificaciones y Q&A, guía de levantamiento, `verify_all.sh` sin `|| true` y plan maestro (`../PLAN_DEVSECOPS.md`) actualizado de `NO INICIADO` a 59 tareas revisadas. |
 | 13 | 2026-12-14 | MiMo / OpenCode | `feature/finalize-admin-protection` | PR #16 (feature → dev) y corrección `fcf1a6b` | E07 (PR #15), E10 (PR #16, rojo→verde en el mismo PR: run 49198509620 → 49198958695), E11 (push rechazado en dev/test/main) | recolección de evidencias E07/E10/E11 con `scripts/demo/collect_evidence.sh` | pendiente: E01–E06, E08–E12 con el equipo |
 
-**Verificado:** `make verify` exit 0 (build + golden set + lint + 92 pruebas); `verify_protection.sh` PASS en dev/test/main; Telegram dispatch `49088649060` success y recepción confirmada; release `v1.0.16`; E07 (PR #15), E10 (PR #16, rojo→verde en el mismo PR) y E11 (dev/test/main) con evidencias en `docs/EVIDENCIAS/; golden set local PASS para E01, E02, E08, E09, E10 y E12 (exit y categoría esperados).
+**Verificado:** `make verify` exit 0 (build + golden set + lint + 92 pruebas); `verify_protection.sh` PASS en dev/test/main; Telegram dispatch `49088649060` success y recepción confirmada; release `v1.0.16` (v1.0.19); E07 (PR #15), E10 (PR #16, rojo→verde en el mismo PR), E01 (PR #30), E02 (PR #24), E03 (PR #21), E04 (PR #22), E05 (PR #23), E06 (PR #17), E08 (PR #27), E09 (PR #25), E11 y E12 (PR #26) con evidencias en `docs/EVIDENCIAS/; golden set local PASS para E01, E02, E08, E09, E10 y E12 (exit y categoría esperados).
 
 **Pendiente:** correr E01-E06, E08-E10 y E12 con los integrantes; adjuntar capturas y evidencia de cada escenario; ensayar defensa y clon limpio. **Siguiente paso exacto:** empujar esta rama por `feature/* → dev → test → main` (repara `provenance`) y luego asignar escenario y usuario de GitHub a cada integrante.
 

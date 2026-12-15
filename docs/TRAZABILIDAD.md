@@ -26,7 +26,7 @@ que se puede abrir durante la defensa (PR, run, fichero o evidencia).
 
 | Escenario | Requisito que demuestra | Verificación local | Estado |
 |---|---|---|---|
-| E01 cambio inocuo | REQ-03, REQ-07 | `make scan-fixtures` (parche corregido en `demo/patches/E01-limpio.patch`) | local ✔ · GitHub pendiente (parche corregido en PR #20) |
+| E01 cambio inocuo | REQ-03, REQ-07 | PR #30 (gate verde, reporte PASS) | **verificado** (`docs/EVIDENCIAS/E01/`) |
 | E02 vulnerabilidad de acceso | REQ-04, REQ-05, REQ-08 | PR #24 (exit 1, `A01:2025`) | **verificado** (`docs/EVIDENCIAS/E02/`) |
 | E03 `feature/* → test` | REQ-02 | PR #21 (bloqueo `branch-policy`) | **verificado** (`docs/EVIDENCIAS/E03/`) |
 | E04 `feature/* → main` | REQ-02 | PR #22 (bloqueo `branch-policy`) | **verificado** (`docs/EVIDENCIAS/E04/`) |

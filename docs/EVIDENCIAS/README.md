@@ -1,11 +1,11 @@
 # Evidencias E01–E12
 
 Estado actual: E02, E03, E04, E05, E07, E08, E09, E10, E11 y E12 verificados
-con evidencias. E01 queda pendiente solo por el fix del parche (PR #20).
+con evidencias.
 
 | ID | Responsable | PR | Run | Resultado esperado | Estado |
 |---|---|---|---|---|---|
-| E01 | pendiente | #29 (parche corregido en PR #20, pendiente) | — | Cambio inocuo: gate verde y merge habilitado | `[ ]` (parche corregido en `demo/patches/E01-limpio.patch`; re-ejecutar al fusionar PR #20) |
+| E01 | `zurupe` | #30 | runs del PR #30 | Cambio inocuo: gate verde y merge habilitado | `[x]` |
 | E02 | `zurupe` | #24 | runs del PR #24 | Vulnerabilidad: exit 1, gate rojo, Telegram y merge bloqueado | `[x]` |
 | E03 | `zurupe` | #21 | runs del PR #21 | `feature/* -> test` bloqueado por branch-policy | `[x]` |
 | E04 | `zurupe` | #22 | runs del PR #22 | `feature/* -> main` bloqueado por branch-policy | `[x]` |
