@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="21" time="0.785" timestamp="2026-12-15T01:19:54.204866+00:00" hostname="runnervm5g69j"><testcase classname="security-model.tests.test_ci_wrapper" name="test_owasp_category" time="0.000" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_owasp_category_api_only_falls_back_to_design" time="0.000" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_owasp_category_never_returns_unknown_ids" time="0.000" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_microservice_mapping" time="0.012" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_every_service_pattern_is_reachable" time="0.001" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_policy_is_loaded_from_yaml_not_hardcoded" time="0.005" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_policy_blocks_by_severity_and_confidence" time="0.005" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_policy_rejects_missing_file" time="0.000" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_policy_rejects_invalid_document" time="0.002" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_policy_cannot_disable_fail_closed" time="0.001" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_known_finding_needs_a_reason" time="0.001" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_known_finding_only_applies_to_declared_scope" time="0.006" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_error_report_always_validates_against_schema[0]" time="0.057" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_error_report_always_validates_against_schema[1]" time="0.021" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_error_report_always_validates_against_schema[2]" time="0.021" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_error_report_result_matches_exit_code" time="0.000" /><testcase classname="security-model.tests.test_ci_wrapper" name="test_committed_reports_still_validate" time="0.083" /><testcase classname="security-model.tests.test_parity" name="test_every_anchor_is_detected" time="0.483"><failure message="AssertionError: anclas sin detectar: ['demo-microservices/user-service/src/users.js:4', 'demo-microservices/user-service/src/users.js:11']&#10;assert not ['demo-microservices/user-service/src/users.js:4', 'demo-microservices/user-service/src/users.js:11']">full_findings = [{'id': 'F-001', 'commit_id': 'HEAD', 'microservice': 'api-gateway', 'file': 'examples/demo-microservices/api-gateway/...d': 'HEAD', 'microservice': 'user-service', 'file': 'examples/demo-microservices/user-service/src/users.js', ...}, ...]
+
+    def test_every_anchor_is_detected(full_findings):
+        expectations = json.loads((ROOT / "examples" / "expectations.json").read_text(encoding="utf-8"))
+        missing = []
+        for project, expected in expectations.items():
+            for anchor in expected["positive_anchors"]:
+                key = (project, anchor["file"], anchor["labels"][0])
+                if key in KNOWN_FALSE_NEGATIVES:
+                    continue
+                found = detected_labels(full_findings, project, anchor["file"], anchor["line"])
+                if not found:
+                    missing.append(f"{project}/{anchor['file']}:{anchor['line']}")
+&gt;       assert not missing, f"anclas sin detectar: {missing}"
+E       AssertionError: anclas sin detectar: ['demo-microservices/user-service/src/users.js:4', 'demo-microservices/user-service/src/users.js:11']
+E       assert not ['demo-microservices/user-service/src/users.js:4', 'demo-microservices/user-service/src/users.js:11']
+
+security-model/tests/test_parity.py:65: AssertionError</failure></testcase><testcase classname="security-model.tests.test_parity" name="test_detected_labels_match_the_expectations" time="0.000"><failure message="AssertionError: demo-microservices/user-service/src/users.js:4 esperaba ['A01:2025', 'API1:2023'], obtuvo []&#10;  demo-microservices/user-service/src/users.js:11 esperaba ['A07:2025', 'API2:2023'], obtuvo []&#10;assert not [&quot;demo-microservices/user-service/src/users.js:4 esperaba ['A01:2025', 'API1:2023'], obtuvo []&quot;, &quot;demo-microservices/user-service/src/users.js:11 esperaba ['A07:2025', 'API2:2023'], obtuvo []&quot;]">full_findings = [{'id': 'F-001', 'commit_id': 'HEAD', 'microservice': 'api-gateway', 'file': 'examples/demo-microservices/api-gateway/...d': 'HEAD', 'microservice': 'user-service', 'file': 'examples/demo-microservices/user-service/src/users.js', ...}, ...]
+
+    def test_detected_labels_match_the_expectations(full_findings):
+        expectations = json.loads((ROOT / "examples" / "expectations.json").read_text(encoding="utf-8"))
+        mismatched = []
+        for project, expected in expectations.items():
+            for anchor in expected["positive_anchors"]:
+                key = (project, anchor["file"], anchor["labels"][0])
+                if key in KNOWN_FALSE_NEGATIVES:
+                    continue
+                found = detected_labels(full_findings, project, anchor["file"], anchor["line"])
+                if not set(anchor["labels"]) &lt;= found:
+                    mismatched.append(
+                        f"{project}/{anchor['file']}:{anchor['line']} esperaba {anchor['labels']}, obtuvo {sorted(found)}"
+                    )
+&gt;       assert not mismatched, "\n".join(mismatched)
+E       AssertionError: demo-microservices/user-service/src/users.js:4 esperaba ['A01:2025', 'API1:2023'], obtuvo []
+E         demo-microservices/user-service/src/users.js:11 esperaba ['A07:2025', 'API2:2023'], obtuvo []
+E       assert not ["demo-microservices/user-service/src/users.js:4 esperaba ['A01:2025', 'API1:2023'], obtuvo []", "demo-microservices/user-service/src/users.js:11 esperaba ['A07:2025', 'API2:2023'], obtuvo []"]
+
+security-model/tests/test_parity.py:81: AssertionError</failure></testcase><testcase classname="security-model.tests.test_parity" name="test_full_scope_uses_the_baseline_and_reports_it" time="0.000" /><testcase classname="security-model.tests.test_parity" name="test_findings_carry_the_required_contract" time="0.000" /></testsuite></testsuites>
