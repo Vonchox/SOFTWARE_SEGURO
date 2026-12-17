@@ -35,6 +35,8 @@ exclude_paths:
   - "data/**"
   - "tests/**"
   - "security-model/tests/**"
+  # Definiciones de patrones: contienen el texto de las construcciones que se buscan.
+  - "vulnminer/signals.py"
   - "__pycache__/**"
   - ".venv/**"
 

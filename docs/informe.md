@@ -26,11 +26,11 @@ El inventario combina las rutas locales de Compose y los directorios con manifie
 
 | Fase | Procedimiento y evidencia |
 | --- | --- |
-| Sample | Se diseñaron siete familias de controles a partir de documentación CWE y OWASP. Las 896 muestras brutas se agruparon por origen. Se conservaron 868 después de retirar 28 duplicados. La partición utiliza cinco proyectos sintéticos para entrenamiento, uno para validación y uno para prueba. |
-| Explore | El conjunto limpio contiene 434 positivos y 434 controles, con una mediana de dos líneas por fragmento. Hay menos muestras de manejo de excepciones que de verificación de certificados o depuración. Las categorías sin ejemplos se excluyeron del cálculo de F1 macro. |
+| Sample | A las siete familias iniciales se sumaron ejemplos de 24 debilidades CWE en 19 lenguajes y formatos ([lab/families.txt](../lab/families.txt)), con versiones vulnerables y corregidas. De 3185 muestras brutas se conservaron 3157 tras retirar 28 duplicados. Cinco proyectos sintéticos se usan para entrenar, uno para validar y uno para probar. |
+| Explore | El conjunto limpio contiene 1652 fragmentos vulnerables y 1505 controles, con una mediana de dos líneas por fragmento. Las categorías sin ejemplos se excluyeron del cálculo de F1 macro. |
 | Modify | El pipeline elimina comentarios para extraer observaciones, tokeniza y representa unigramas y bigramas mediante TF-IDF logarítmico. Las observaciones estáticas reciben un peso adicional antes de la normalización L2. Solo el conjunto de entrenamiento ajusta el vocabulario y el IDF. La matriz dispersa es reproducible a partir de los datos y scripts. |
-| Model | Un clasificador binario estima riesgo y se entrena un clasificador independiente para cada etiqueta. Se comparó regresión logística balanceada con Naive Bayes multinomial. Se ensayó regularización logística de 0,008 y 0,025 y suavizado de Bayes de 0,06 y 0,30. Los umbrales se fijaron por F1 sobre validación. |
-| Assess | Se midieron precisión, recall, F1 binario, F1 macro, coincidencia exacta, métricas por etiqueta y matrices de confusión en las 124 muestras de prueba. También se evaluó la CLI sobre dos proyectos separados del corpus. |
+| Model | Un clasificador binario estima riesgo y se entrena un clasificador independiente para cada etiqueta. Se comparó regresión logística balanceada con Naive Bayes multinomial. Se ensayó regularización logística de 0,0005, 0,002 y 0,008 y suavizado de Bayes de 0,06 y 0,30. Los umbrales se fijaron por F1 sobre validación. Un clasificador adicional por CWE precisa la debilidad entre las compatibles con la categoría predicha. |
+| Assess | Se midieron precisión, recall, F1 binario, F1 macro, coincidencia exacta, métricas por etiqueta y matrices de confusión en las 451 muestras de prueba. También se evaluó la CLI sobre dos proyectos separados del corpus. |
 
 [Notebooks SEMMA](../notebooks/) · [Estadísticas descriptivas](../results/explore.json) · [Matriz de características](../results/matrix.jsonl)
 
@@ -38,12 +38,22 @@ El inventario combina las rutas locales de Compose y los directorios con manifie
 
 | Modelo | Parámetro | F1 macro validación | F1 macro prueba | Precisión binaria | Recall binario |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Regresión logística | 0,008 | 1,000 | 1,000 | 1,000 | 1,000 |
-| Naive Bayes multinomial | 0,06 | 1,000 | 1,000 | 1,000 | 1,000 |
+| Regresión logística | 0,002 | 0,985 | 0,985 | 0,933 | 1,000 |
+| Naive Bayes multinomial | 0,3 | 0,994 | 0,994 | 0,992 | 0,996 |
 
-La comparación dio un empate en F1 macro, F1 binario y coincidencia exacta de validación. Se priorizó regresión logística porque ajusta cada decisión con observaciones correlacionadas sin asumir independencia condicional. Se aplicó el orden declarado de hiperparámetros para el empate dentro del algoritmo. En la prueba controlada, el modelo seleccionado obtuvo 62 verdaderos positivos y 62 verdaderos negativos con cero errores binarios. Los resultados de prueba se calcularon después de seleccionar el modelo. [Métricas, matrices y errores](../results/evaluation.json) · [F1 por categoría](../results/figures/test_categories.svg)
+Con el corpus ampliado, Naive Bayes multinomial obtuvo el mayor F1 macro de validación y fue el modelo seleccionado. Produjo menos falsas alarmas que la regresión logística. Los resultados de prueba se calcularon después de seleccionar el modelo. [Métricas, matrices y errores](../results/evaluation.json) · [F1 por categoría](../results/figures/test_categories.svg)
 
 La separación por proyecto y huella evita reutilizar los mismos fragmentos entre entrenamiento y prueba. El diseño compartido de los grupos sintéticos facilita reconocer los patrones ensayados. El F1 de la prueba por fragmentos mide ese escenario controlado y debe interpretarse junto con los errores observados al analizar proyectos completos.
+
+## Comprobaciones fuera del corpus
+
+| Conjunto | Resultado |
+| --- | --- |
+| Carpeta de defensa (57 muestras) | 57 bloqueadas |
+| Las mismas muestras corregidas | 0 falsas alarmas de 57 |
+| Código escrito después de entrenar (19 vulnerables y 19 seguros) | 17 detectados y 0 falsas alarmas en la primera medición |
+
+Las muestras de defensa no forman parte del entrenamiento, pero se consultaron durante el ajuste de señales y ejemplos. Por eso ese resultado no es una medición a ciegas. La primera medición sobre el código nuevo sí es previa a cualquier ajuste con él.
 
 ## Pruebas funcionales
 

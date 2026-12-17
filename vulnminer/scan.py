@@ -4,7 +4,7 @@ import hashlib
 from collections import Counter
 from datetime import datetime, timezone
 
-from .catalog import BY_LABEL, CATALOG, SEVERITY_ORDER, STANDARDS
+from .catalog import CATALOG, SEVERITY_ORDER, STANDARDS, WEAKNESSES
 from .features import PATTERNS, candidates
 from .project import inventory, read_source, service_path
 
@@ -52,7 +52,8 @@ def scan(root, output, standards, model):
             if not included and confidence < model.artifact["review_threshold"]:
                 continue
             report["findings"].append(
-                finding(relative, service, language, candidate, included, confidence, probabilities, active_labels)
+                finding(relative, service, language, candidate, included, confidence, probabilities, active_labels,
+                        model.weakness(candidate.text, language, included) if included else None)
             )
     findings = report["findings"]
     report["summary"] = {
@@ -65,9 +66,9 @@ def scan(root, output, standards, model):
     return report
 
 
-def finding(path, service, language, candidate, labels, confidence, probabilities, active_labels):
+def finding(path, service, language, candidate, labels, confidence, probabilities, active_labels, cwe):
     ordered = sorted(labels)
-    metadata = list(dict.fromkeys(BY_LABEL[label] for label in ordered))
+    metadata = [(cwe, *WEAKNESSES[cwe])] if cwe else []
     probable = bool(ordered)
     if probable:
         severity = max((item[1] for item in metadata), key=SEVERITY_ORDER.get)

@@ -38,7 +38,7 @@ def vectorize(document, vocabulary):
     return {index: value / norm for index, value in vector.items()} if norm else {}
 
 
-def learn_logistic(vectors, target, size, regularization, epochs=100):
+def learn_logistic(vectors, target, size, regularization, epochs=400):
     positive = sum(target)
     negative = len(target) - positive
     sample_weights = [0.5 / (positive if actual else negative) for actual in target]
@@ -110,6 +110,14 @@ class Model:
     @property
     def labels(self):
         return self.artifact["labels"]
+
+    def weakness(self, text, language, labels):
+        """CWE más probable entre las compatibles con las categorías predichas."""
+        vector = vectorize(terms(text, language), self.artifact["vocabulary"])
+        entries = self.artifact["weaknesses"]
+        options = {cwe: item["head"] for cwe, item in entries.items() if set(item["labels"]) & set(labels)}
+        scores = scores_for(vector, options)
+        return max(scores, key=scores.get) if scores else None
 
     def predict(self, text, language):
         vector = vectorize(terms(text, language), self.artifact["vocabulary"])
