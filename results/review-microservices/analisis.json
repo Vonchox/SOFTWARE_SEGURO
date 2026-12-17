@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "project": "review-microservices",
-  "generated_at": "2026-12-01T23:39:18.628761+00:00",
+  "generated_at": "2026-12-17T02:20:31.371978+00:00",
   "standards": [
     "owasp2025",
     "api2023"
   ],
   "model": {
-    "algorithm": "logistic",
-    "sha256": "d931286e6d6061cc7c1e7122c3ea6f438011ad75e0aa93edef193cdb5ce8e2dd",
+    "algorithm": "multinomial_nb",
+    "sha256": "36d5d8711ca8e0d5273b1ac15006c85ac02590d05625abeea856a47bff4adb07",
     "confidence": "Puntaje del clasificador sin calibración en entornos de producción."
   },
   "catalog": [
@@ -25,7 +25,7 @@
     {
       "id": "A03:2025",
       "name": "Software Supply Chain Failures",
-      "status": "No evaluada"
+      "status": "Evaluada"
     },
     {
       "id": "A04:2025",
@@ -40,7 +40,7 @@
     {
       "id": "A06:2025",
       "name": "Insecure Design",
-      "status": "No evaluada"
+      "status": "Evaluada"
     },
     {
       "id": "A07:2025",
@@ -50,7 +50,7 @@
     {
       "id": "A08:2025",
       "name": "Software or Data Integrity Failures",
-      "status": "No evaluada"
+      "status": "Evaluada"
     },
     {
       "id": "A09:2025",
@@ -170,19 +170,22 @@
       "cwe": [
         "CWE-489"
       ],
-      "confidence": 0.76496,
+      "confidence": 0.97061,
       "label_scores": {
-        "A01:2025": 0.07748,
-        "A02:2025": 0.90518,
-        "A04:2025": 0.08438,
-        "A05:2025": 0.07839,
-        "A07:2025": 0.07732,
-        "A10:2025": 0.08458,
-        "API10:2023": 0.08438,
-        "API1:2023": 0.07748,
-        "API2:2023": 0.07732,
-        "API4:2023": 0.07578,
-        "API8:2023": 0.90518
+        "A01:2025": 0.00378,
+        "A02:2025": 0.99907,
+        "A03:2025": 0.01123,
+        "A04:2025": 0.00524,
+        "A05:2025": 0.00273,
+        "A06:2025": 0.00696,
+        "A07:2025": 0.0066,
+        "A08:2025": 0.00892,
+        "A10:2025": 0.00884,
+        "API10:2023": 0.01318,
+        "API1:2023": 0.00813,
+        "API2:2023": 0.0079,
+        "API4:2023": 0.00808,
+        "API8:2023": 0.99916
       },
       "severity": "Media",
       "severity_rationale": "El modo de depuración podría exponer detalles internos.",
@@ -231,19 +234,22 @@
       "cwe": [
         "CWE-639"
       ],
-      "confidence": 0.67554,
+      "confidence": 0.80181,
       "label_scores": {
-        "A01:2025": 0.90028,
-        "A02:2025": 0.07568,
-        "A04:2025": 0.07507,
-        "A05:2025": 0.11519,
-        "A07:2025": 0.11779,
-        "A10:2025": 0.08167,
-        "API10:2023": 0.07507,
-        "API1:2023": 0.90028,
-        "API2:2023": 0.11779,
-        "API4:2023": 0.11396,
-        "API8:2023": 0.07568
+        "A01:2025": 0.95227,
+        "A02:2025": 0.00116,
+        "A03:2025": 0.00145,
+        "A04:2025": 0.00055,
+        "A05:2025": 0.0176,
+        "A06:2025": 0.00132,
+        "A07:2025": 0.0184,
+        "A08:2025": 0.00649,
+        "A10:2025": 0.00135,
+        "API10:2023": 0.00132,
+        "API1:2023": 0.97725,
+        "API2:2023": 0.02525,
+        "API4:2023": 0.02854,
+        "API8:2023": 0.0016
       },
       "severity": "Alta",
       "severity_rationale": "Podrían leerse datos de otra cuenta si la operación es accesible.",

@@ -3,6 +3,7 @@
 import hashlib
 import re
 from collections import Counter
+from pathlib import Path
 
 from vulnminer.catalog import REMEDIATION
 from vulnminer.features import without_comments
@@ -157,7 +158,7 @@ def fingerprint(text):
     return hashlib.sha256(normalized.encode()).hexdigest()
 
 
-def raw_records():
+def base_records():
     for profile in PROFILES:
         project, *_, split = profile
         for scenario, (labels, api_page) in SCENARIOS.items():
@@ -187,6 +188,53 @@ def raw_records():
                             "text": text,
                             "fingerprint": fingerprint(text),
                         }
+
+
+# Vocabulario propio de cada proyecto para las familias de `families.txt`.
+WORDS = (
+    ("cargar", "nombre", "documentos"), ("obtener", "entrada", "adjuntos"),
+    ("leer", "valor", "public"), ("buscar", "item", "uploads"),
+    ("mostrar", "title", "data"), ("consultar", "termino", "reports"),
+    ("preparar", "customer", "files"),
+)
+
+
+def families():
+    """Lee los ejemplos por debilidad: (escenario, cwe, etiquetas, vulnerable, lenguaje, texto)."""
+    source = (Path(__file__).parent / "families.txt").read_text(encoding="utf-8")
+    for block in re.split(r"(?m)^=== ", source)[1:]:
+        header, *cases = re.split(r"(?m)^--- ", block)
+        scenario, cwe, labels = header.split()
+        for case in cases:
+            kind, text = case.split("\n", 1)
+            mark, language = kind.split()
+            yield scenario, cwe, labels.split(","), mark == "V", language, text.rstrip("\n")
+
+
+def family_records():
+    for scenario, cwe, labels, vulnerable, language, template in families():
+        for (project, *_, split), (verb, value, folder) in zip(PROFILES, WORDS):
+            text = template
+            for key, word in {
+                "{fn}": f"{verb}_{project}", "{v}": value, "{d}": folder,
+                "{p}": project, "{P}": project.upper(),
+            }.items():
+                text = text.replace(key, word)
+            yield {
+                "project": f"controlado-{project}", "scenario": scenario, "language": language,
+                "kind": "configuration" if language in {"YAML", "JSON", "INI", "Properties", "Nginx", "Terraform",
+                                                        "Dockerfile"} else "source",
+                "provenance": "fragmento controlado original",
+                "references": [f"https://cwe.mitre.org/data/definitions/{cwe[4:]}.html"],
+                "split": split, "vulnerable": vulnerable,
+                "labels": list(labels) if vulnerable else [], "cwe": [cwe] if vulnerable else [],
+                "text": text, "fingerprint": fingerprint(text),
+            }
+
+
+def raw_records():
+    yield from base_records()
+    yield from family_records()
 
 
 def sample():

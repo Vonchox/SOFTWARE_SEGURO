@@ -1,6 +1,8 @@
 """Ejecuta Sample, Explore, Modify, Model y Assess en orden reproducible."""
 
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
 from pathlib import Path
 from statistics import median
 
@@ -16,7 +18,18 @@ from .sample import raw_records, sample
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"
-TRIALS = {"logistic": (0.008, 0.025), "multinomial_nb": (0.06, 0.3)}
+TRIALS = {"logistic": (0.0005, 0.002, 0.008), "multinomial_nb": (0.06, 0.3)}
+
+
+def fit_parallel(vectors, truth, labels, size, algorithm, parameter):
+    """Igual que ``fit_heads``, con una tarea por clasificador."""
+    with ProcessPoolExecutor() as pool:
+        jobs = {
+            label: pool.submit(fit_heads, vectors, [{RISK} if label in row else set() for row in truth],
+                               (), size, algorithm, parameter)
+            for label in (RISK, *labels)
+        }
+        return {label: job.result()[RISK] for label, job in jobs.items()}
 
 
 def explore(records, removals):
@@ -109,7 +122,7 @@ def train():
     for algorithm, parameters in TRIALS.items():
         options = []
         for parameter in parameters:
-            heads = fit_heads(x_train, truth, labels, len(vocabulary), algorithm, parameter)
+            heads = fit_parallel(x_train, truth, labels, len(vocabulary), algorithm, parameter)
             scores = [scores_for(vectors[row["id"]], heads) for row in validation]
             thresholds = tune_thresholds(validation, scores, labels)
             evaluation = evaluate(validation, scores, thresholds, labels)
@@ -145,12 +158,21 @@ def train():
     bars(RESULTS / "figures" / "test_categories.svg", "F1 por categoría en la prueba independiente", (
         (label, selected["test"]["by_category"][label]["f1"]) for label in labels
     ), domain=1)
+    # Un clasificador por CWE, entrenado solo con ejemplos vulnerables: afina el hallazgo ya detectado.
+    positives = [row for row in training if row["vulnerable"]]
+    weaknesses = {row["cwe"][0]: row["labels"] for row in positives}
+    weakness_heads = fit_parallel([vectors[row["id"]] for row in positives], [set(row["cwe"]) for row in positives],
+                                  sorted(weaknesses), len(vocabulary), champion["algorithm"], champion["parameter"])
     model = {
         "version": MODEL_VERSION, "algorithm": champion["algorithm"], "parameter": champion["parameter"],
         "labels": labels, "thresholds": champion["thresholds"], "vocabulary": vocabulary, "heads": heads,
+        "weaknesses": {cwe: {"labels": weaknesses[cwe], "head": weakness_heads[cwe]} for cwe in sorted(weaknesses)},
         "review_threshold": max(0.35, champion["thresholds"][RISK] - 0.08),
     }
-    write_json(ROOT / "vulnminer" / "model.json", model, compact=True)
+    artifact = ROOT / "vulnminer" / "model.json"
+    write_json(artifact, model, compact=True)
+    digest = sha256(artifact.read_bytes()).hexdigest()
+    (ROOT / "vulnminer" / "MODEL.sha256").write_text(digest + "\n", encoding="utf-8", newline="\n")
     print(f"{len(records)} registros. Modelo: {champion['algorithm']}. F1 macro de prueba: {selected['test']['macro_f1']:.3f}.")
 
 
