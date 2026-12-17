@@ -9,9 +9,12 @@ SOURCE = {
     ".py": "Python", ".java": "Java", ".js": "JavaScript", ".mjs": "JavaScript",
     ".cjs": "JavaScript", ".jsx": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript",
     ".mts": "TypeScript", ".cts": "TypeScript",
+    ".php": "PHP", ".c": "C", ".h": "C", ".cpp": "C++", ".cc": "C++", ".cxx": "C++", ".hpp": "C++",
+    ".cs": "C#", ".go": "Go", ".rb": "Ruby", ".sh": "Shell", ".bash": "Shell", ".sql": "SQL",
 }
 CONFIG = {".yaml": "YAML", ".yml": "YAML", ".properties": "Properties", ".json": "JSON",
-          ".xml": "XML", ".toml": "TOML", ".gradle": "Gradle", ".ini": "INI"}
+          ".xml": "XML", ".toml": "TOML", ".gradle": "Gradle", ".ini": "INI",
+          ".conf": "Nginx", ".tf": "Terraform", ".dockerfile": "Dockerfile"}
 MANIFESTS = {
     "pom.xml": "Java", "build.gradle": "Java", "build.gradle.kts": "Java",
     "requirements.txt": "Python", "pyproject.toml": "Python", "pipfile": "Python",

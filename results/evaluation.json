@@ -1,13 +1,16 @@
 {
   "selection": "Mayor F1 macro en validación. Desempate por F1 binario y coincidencia exacta. Si persiste el empate se usa el primer candidato del orden declarado. La regresión logística tiene prioridad porque ajusta cada salida sin asumir independencia entre observaciones.",
-  "selected": "logistic",
-  "parameter": 0.008,
+  "selected": "multinomial_nb",
+  "parameter": 0.3,
   "evaluated_labels": [
     "A01:2025",
     "A02:2025",
+    "A03:2025",
     "A04:2025",
     "A05:2025",
+    "A06:2025",
     "A07:2025",
+    "A08:2025",
     "A10:2025",
     "API10:2023",
     "API1:2023",
@@ -16,9 +19,6 @@
     "API8:2023"
   ],
   "not_evaluated": [
-    "A03:2025",
-    "A06:2025",
-    "A08:2025",
     "A09:2025",
     "API3:2023",
     "API5:2023",
@@ -29,120 +29,159 @@
   "trials": [
     {
       "algorithm": "logistic",
-      "parameter": 0.008,
+      "parameter": 0.0005,
       "thresholds": {
         "risk": 0.5,
         "A01:2025": 0.6,
         "A02:2025": 0.6,
+        "A03:2025": 0.6,
         "A04:2025": 0.6,
-        "A05:2025": 0.6,
+        "A05:2025": 0.65,
+        "A06:2025": 0.75,
         "A07:2025": 0.6,
+        "A08:2025": 0.6,
         "A10:2025": 0.6,
         "API10:2023": 0.6,
         "API1:2023": 0.6,
         "API2:2023": 0.6,
-        "API4:2023": 0.6,
+        "API4:2023": 0.75,
         "API8:2023": 0.6
       },
       "validation": {
-        "records": 124,
+        "records": 451,
         "binary": {
-          "precision": 1.0,
+          "precision": 0.932806324110672,
           "recall": 1.0,
-          "f1": 1.0,
-          "support": 62,
+          "f1": 0.9652351738241309,
+          "support": 236,
           "matrix": {
-            "tn": 62,
-            "fp": 0,
+            "tn": 198,
+            "fp": 17,
             "fn": 0,
-            "tp": 62
+            "tp": 236
           }
         },
-        "macro_f1": 1.0,
-        "exact_match": 1.0,
+        "macro_f1": 0.9816950870696722,
+        "exact_match": 0.9733924611973392,
         "by_category": {
           "A01:2025": {
-            "precision": 1.0,
+            "precision": 0.9318181818181818,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 8,
+            "f1": 0.9647058823529412,
+            "support": 41,
             "matrix": {
-              "tn": 116,
-              "fp": 0,
+              "tn": 407,
+              "fp": 3,
               "fn": 0,
-              "tp": 8
+              "tp": 41
             }
           },
           "A02:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 23,
             "matrix": {
-              "tn": 112,
+              "tn": 428,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "matrix": {
+              "tn": 447,
+              "fp": 0,
+              "fn": 0,
+              "tp": 4
             }
           },
           "A04:2025": {
-            "precision": 1.0,
+            "precision": 0.9491525423728814,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 12,
+            "f1": 0.9739130434782609,
+            "support": 56,
             "matrix": {
-              "tn": 112,
-              "fp": 0,
+              "tn": 392,
+              "fp": 3,
               "fn": 0,
-              "tp": 12
+              "tp": 56
             }
           },
           "A05:2025": {
-            "precision": 1.0,
+            "precision": 0.9583333333333334,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 8,
+            "f1": 0.9787234042553191,
+            "support": 46,
             "matrix": {
-              "tn": 116,
-              "fp": 0,
+              "tn": 403,
+              "fp": 2,
               "fn": 0,
-              "tp": 8
+              "tp": 46
+            }
+          },
+          "A06:2025": {
+            "precision": 0.8823529411764706,
+            "recall": 1.0,
+            "f1": 0.9375,
+            "support": 15,
+            "matrix": {
+              "tn": 434,
+              "fp": 2,
+              "fn": 0,
+              "tp": 15
             }
           },
           "A07:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 28,
             "matrix": {
-              "tn": 116,
+              "tn": 423,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 28
             }
           },
-          "A10:2025": {
+          "A08:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 6,
+            "support": 7,
             "matrix": {
-              "tn": 118,
+              "tn": 444,
               "fp": 0,
               "fn": 0,
-              "tp": 6
+              "tp": 7
+            }
+          },
+          "A10:2025": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888,
+            "support": 8,
+            "matrix": {
+              "tn": 441,
+              "fp": 2,
+              "fn": 0,
+              "tp": 8
             }
           },
           "API10:2023": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 18,
             "matrix": {
-              "tn": 112,
+              "tn": 433,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 18
             }
           },
           "API1:2023": {
@@ -151,7 +190,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -163,7 +202,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -175,7 +214,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -187,132 +226,349 @@
             "f1": 1.0,
             "support": 12,
             "matrix": {
-              "tn": 112,
+              "tn": 439,
               "fp": 0,
               "fn": 0,
               "tp": 12
             }
           }
         },
-        "errors": []
+        "errors": [
+          {
+            "id": "VM-b706e0355569",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-0307f94fc4a2",
+            "language": "C++",
+            "scenario": "path",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-1f6fd330c721",
+            "language": "Python",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-6f40d808dfaa",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-d28c1c7a49d1",
+            "language": "JavaScript",
+            "scenario": "xss",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-b87947cd9dc3",
+            "language": "Python",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-8fad6bdfeb45",
+            "language": "JavaScript",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-166c885fda9f",
+            "language": "Shell",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-c2d2dbdf9c68",
+            "language": "JavaScript",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-ad1e97757e2f",
+            "language": "PHP",
+            "scenario": "command",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-390a8701efdd",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-3645440bdbfe",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-2effd6a28898",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-921fb1aff0fb",
+            "language": "JavaScript",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-9654ee9c6956",
+            "language": "Java",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-26133d5d5efa",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [
+              "A10:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-5e608bcc8a96",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [
+              "A10:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
       }
     },
     {
       "algorithm": "logistic",
-      "parameter": 0.025,
+      "parameter": 0.002,
       "thresholds": {
         "risk": 0.5,
         "A01:2025": 0.6,
         "A02:2025": 0.6,
+        "A03:2025": 0.6,
         "A04:2025": 0.6,
         "A05:2025": 0.6,
+        "A06:2025": 0.75,
         "A07:2025": 0.6,
-        "A10:2025": 0.6,
+        "A08:2025": 0.6,
+        "A10:2025": 0.9,
         "API10:2023": 0.6,
         "API1:2023": 0.6,
         "API2:2023": 0.6,
-        "API4:2023": 0.6,
+        "API4:2023": 0.75,
         "API8:2023": 0.6
       },
       "validation": {
-        "records": 124,
+        "records": 451,
         "binary": {
-          "precision": 1.0,
+          "precision": 0.932806324110672,
           "recall": 1.0,
-          "f1": 1.0,
-          "support": 62,
+          "f1": 0.9652351738241309,
+          "support": 236,
           "matrix": {
-            "tn": 62,
-            "fp": 0,
+            "tn": 198,
+            "fp": 17,
             "fn": 0,
-            "tp": 62
+            "tp": 236
           }
         },
-        "macro_f1": 1.0,
-        "exact_match": 1.0,
+        "macro_f1": 0.9846940320750726,
+        "exact_match": 0.9733924611973392,
         "by_category": {
           "A01:2025": {
-            "precision": 1.0,
+            "precision": 0.9318181818181818,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 8,
+            "f1": 0.9647058823529412,
+            "support": 41,
             "matrix": {
-              "tn": 116,
-              "fp": 0,
+              "tn": 407,
+              "fp": 3,
               "fn": 0,
-              "tp": 8
+              "tp": 41
             }
           },
           "A02:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 23,
             "matrix": {
-              "tn": 112,
+              "tn": 428,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "matrix": {
+              "tn": 447,
+              "fp": 0,
+              "fn": 0,
+              "tp": 4
             }
           },
           "A04:2025": {
-            "precision": 1.0,
+            "precision": 0.9491525423728814,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 12,
+            "f1": 0.9739130434782609,
+            "support": 56,
             "matrix": {
-              "tn": 112,
-              "fp": 0,
+              "tn": 392,
+              "fp": 3,
               "fn": 0,
-              "tp": 12
+              "tp": 56
             }
           },
           "A05:2025": {
-            "precision": 1.0,
+            "precision": 0.9387755102040817,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 8,
+            "f1": 0.968421052631579,
+            "support": 46,
             "matrix": {
-              "tn": 116,
-              "fp": 0,
+              "tn": 402,
+              "fp": 3,
               "fn": 0,
-              "tp": 8
+              "tp": 46
+            }
+          },
+          "A06:2025": {
+            "precision": 0.8823529411764706,
+            "recall": 1.0,
+            "f1": 0.9375,
+            "support": 15,
+            "matrix": {
+              "tn": 434,
+              "fp": 2,
+              "fn": 0,
+              "tp": 15
             }
           },
           "A07:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 28,
             "matrix": {
-              "tn": 116,
+              "tn": 423,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 28
             }
           },
-          "A10:2025": {
+          "A08:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 6,
+            "support": 7,
             "matrix": {
-              "tn": 118,
+              "tn": 444,
               "fp": 0,
               "fn": 0,
-              "tp": 6
+              "tp": 7
+            }
+          },
+          "A10:2025": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1": 0.9411764705882353,
+            "support": 8,
+            "matrix": {
+              "tn": 442,
+              "fp": 1,
+              "fn": 0,
+              "tp": 8
             }
           },
           "API10:2023": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 18,
             "matrix": {
-              "tn": 112,
+              "tn": 433,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 18
             }
           },
           "API1:2023": {
@@ -321,7 +577,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -333,7 +589,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -345,7 +601,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -357,26 +613,609 @@
             "f1": 1.0,
             "support": 12,
             "matrix": {
-              "tn": 112,
+              "tn": 439,
               "fp": 0,
               "fn": 0,
               "tp": 12
             }
           }
         },
-        "errors": []
+        "errors": [
+          {
+            "id": "VM-b706e0355569",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-0307f94fc4a2",
+            "language": "C++",
+            "scenario": "path",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-1f6fd330c721",
+            "language": "Python",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-6f40d808dfaa",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-d28c1c7a49d1",
+            "language": "JavaScript",
+            "scenario": "xss",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-b87947cd9dc3",
+            "language": "Python",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-8fad6bdfeb45",
+            "language": "JavaScript",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-166c885fda9f",
+            "language": "Shell",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-c2d2dbdf9c68",
+            "language": "JavaScript",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-ad1e97757e2f",
+            "language": "PHP",
+            "scenario": "command",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-390a8701efdd",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-3645440bdbfe",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-2effd6a28898",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-921fb1aff0fb",
+            "language": "JavaScript",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-9654ee9c6956",
+            "language": "Java",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-26133d5d5efa",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [
+              "A10:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-5e608bcc8a96",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
+      }
+    },
+    {
+      "algorithm": "logistic",
+      "parameter": 0.008,
+      "thresholds": {
+        "risk": 0.5,
+        "A01:2025": 0.5,
+        "A02:2025": 0.6,
+        "A03:2025": 0.6,
+        "A04:2025": 0.5,
+        "A05:2025": 0.5,
+        "A06:2025": 0.65,
+        "A07:2025": 0.6,
+        "A08:2025": 0.6,
+        "A10:2025": 0.9,
+        "API10:2023": 0.6,
+        "API1:2023": 0.6,
+        "API2:2023": 0.6,
+        "API4:2023": 0.7,
+        "API8:2023": 0.6
+      },
+      "validation": {
+        "records": 451,
+        "binary": {
+          "precision": 0.9291338582677166,
+          "recall": 1.0,
+          "f1": 0.963265306122449,
+          "support": 236,
+          "matrix": {
+            "tn": 197,
+            "fp": 18,
+            "fn": 0,
+            "tp": 236
+          }
+        },
+        "macro_f1": 0.9845618586810491,
+        "exact_match": 0.9667405764966741,
+        "by_category": {
+          "A01:2025": {
+            "precision": 0.8913043478260869,
+            "recall": 1.0,
+            "f1": 0.9425287356321839,
+            "support": 41,
+            "matrix": {
+              "tn": 405,
+              "fp": 5,
+              "fn": 0,
+              "tp": 41
+            }
+          },
+          "A02:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 23,
+            "matrix": {
+              "tn": 428,
+              "fp": 0,
+              "fn": 0,
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "matrix": {
+              "tn": 447,
+              "fp": 0,
+              "fn": 0,
+              "tp": 4
+            }
+          },
+          "A04:2025": {
+            "precision": 0.9491525423728814,
+            "recall": 1.0,
+            "f1": 0.9739130434782609,
+            "support": 56,
+            "matrix": {
+              "tn": 392,
+              "fp": 3,
+              "fn": 0,
+              "tp": 56
+            }
+          },
+          "A05:2025": {
+            "precision": 0.92,
+            "recall": 1.0,
+            "f1": 0.9583333333333334,
+            "support": 46,
+            "matrix": {
+              "tn": 401,
+              "fp": 4,
+              "fn": 0,
+              "tp": 46
+            }
+          },
+          "A06:2025": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 15,
+            "matrix": {
+              "tn": 433,
+              "fp": 3,
+              "fn": 0,
+              "tp": 15
+            }
+          },
+          "A07:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 28,
+            "matrix": {
+              "tn": 423,
+              "fp": 0,
+              "fn": 0,
+              "tp": 28
+            }
+          },
+          "A08:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7,
+            "matrix": {
+              "tn": 444,
+              "fp": 0,
+              "fn": 0,
+              "tp": 7
+            }
+          },
+          "A10:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "matrix": {
+              "tn": 443,
+              "fp": 0,
+              "fn": 0,
+              "tp": 8
+            }
+          },
+          "API10:2023": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 18,
+            "matrix": {
+              "tn": 433,
+              "fp": 0,
+              "fn": 0,
+              "tp": 18
+            }
+          },
+          "API1:2023": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "matrix": {
+              "tn": 443,
+              "fp": 0,
+              "fn": 0,
+              "tp": 8
+            }
+          },
+          "API2:2023": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "matrix": {
+              "tn": 443,
+              "fp": 0,
+              "fn": 0,
+              "tp": 8
+            }
+          },
+          "API4:2023": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 8,
+            "matrix": {
+              "tn": 443,
+              "fp": 0,
+              "fn": 0,
+              "tp": 8
+            }
+          },
+          "API8:2023": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 12,
+            "matrix": {
+              "tn": 439,
+              "fp": 0,
+              "fn": 0,
+              "tp": 12
+            }
+          }
+        },
+        "errors": [
+          {
+            "id": "VM-168aa3bb9e8a",
+            "language": "Python",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-b706e0355569",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-0307f94fc4a2",
+            "language": "C++",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-1f6fd330c721",
+            "language": "Python",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-6f40d808dfaa",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-d28c1c7a49d1",
+            "language": "JavaScript",
+            "scenario": "xss",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-b87947cd9dc3",
+            "language": "Python",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-8fad6bdfeb45",
+            "language": "JavaScript",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-166c885fda9f",
+            "language": "Shell",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-c2d2dbdf9c68",
+            "language": "JavaScript",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-ad1e97757e2f",
+            "language": "PHP",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-390a8701efdd",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-3645440bdbfe",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-2effd6a28898",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-921fb1aff0fb",
+            "language": "JavaScript",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-9654ee9c6956",
+            "language": "Java",
+            "scenario": "bounds",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-26133d5d5efa",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-5e608bcc8a96",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
       }
     },
     {
       "algorithm": "multinomial_nb",
       "parameter": 0.06,
       "thresholds": {
-        "risk": 0.5,
+        "risk": 0.6,
         "A01:2025": 0.6,
         "A02:2025": 0.6,
+        "A03:2025": 0.85,
         "A04:2025": 0.6,
         "A05:2025": 0.6,
+        "A06:2025": 0.6,
         "A07:2025": 0.6,
+        "A08:2025": 0.6,
         "A10:2025": 0.6,
         "API10:2023": 0.6,
         "API1:2023": 0.6,
@@ -385,104 +1224,140 @@
         "API8:2023": 0.6
       },
       "validation": {
-        "records": 124,
+        "records": 451,
         "binary": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "support": 62,
+          "precision": 0.9957627118644068,
+          "recall": 0.9957627118644068,
+          "f1": 0.9957627118644068,
+          "support": 236,
           "matrix": {
-            "tn": 62,
-            "fp": 0,
-            "fn": 0,
-            "tp": 62
+            "tn": 214,
+            "fp": 1,
+            "fn": 1,
+            "tp": 235
           }
         },
-        "macro_f1": 1.0,
-        "exact_match": 1.0,
+        "macro_f1": 0.9865335381464414,
+        "exact_match": 0.9933481152993349,
         "by_category": {
           "A01:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 41,
             "matrix": {
-              "tn": 116,
+              "tn": 410,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 41
             }
           },
           "A02:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 23,
             "matrix": {
-              "tn": 112,
+              "tn": 428,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888,
+            "support": 4,
+            "matrix": {
+              "tn": 446,
+              "fp": 1,
+              "fn": 0,
+              "tp": 4
             }
           },
           "A04:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 56,
             "matrix": {
-              "tn": 112,
+              "tn": 395,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 56
             }
           },
           "A05:2025": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "support": 46,
+            "matrix": {
+              "tn": 404,
+              "fp": 1,
+              "fn": 0,
+              "tp": 46
+            }
+          },
+          "A06:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 15,
             "matrix": {
-              "tn": 116,
+              "tn": 436,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 15
             }
           },
           "A07:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 28,
             "matrix": {
-              "tn": 116,
+              "tn": 423,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 28
+            }
+          },
+          "A08:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7,
+            "matrix": {
+              "tn": 444,
+              "fp": 0,
+              "fn": 0,
+              "tp": 7
             }
           },
           "A10:2025": {
             "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "support": 6,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "support": 8,
             "matrix": {
-              "tn": 118,
+              "tn": 443,
               "fp": 0,
-              "fn": 0,
-              "tp": 6
+              "fn": 1,
+              "tp": 7
             }
           },
           "API10:2023": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 18,
             "matrix": {
-              "tn": 112,
+              "tn": 433,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 18
             }
           },
           "API1:2023": {
@@ -491,7 +1366,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -503,7 +1378,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -515,7 +1390,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -527,26 +1402,63 @@
             "f1": 1.0,
             "support": 12,
             "matrix": {
-              "tn": 112,
+              "tn": 439,
               "fp": 0,
               "fn": 0,
               "tp": 12
             }
           }
         },
-        "errors": []
+        "errors": [
+          {
+            "id": "VM-693051642bdf",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [
+              "A10:2025"
+            ],
+            "risk_actual": true,
+            "risk_predicted": false
+          },
+          {
+            "id": "VM-2938543b44cd",
+            "language": "YAML",
+            "scenario": "perms",
+            "false_positive": [
+              "A03:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": true,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-390a8701efdd",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
       }
     },
     {
       "algorithm": "multinomial_nb",
       "parameter": 0.3,
       "thresholds": {
-        "risk": 0.5,
+        "risk": 0.6,
         "A01:2025": 0.6,
         "A02:2025": 0.6,
+        "A03:2025": 0.7,
         "A04:2025": 0.6,
         "A05:2025": 0.6,
+        "A06:2025": 0.6,
         "A07:2025": 0.6,
+        "A08:2025": 0.6,
         "A10:2025": 0.6,
         "API10:2023": 0.6,
         "API1:2023": 0.6,
@@ -555,104 +1467,140 @@
         "API8:2023": 0.6
       },
       "validation": {
-        "records": 124,
+        "records": 451,
         "binary": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "support": 62,
+          "precision": 0.9915611814345991,
+          "recall": 0.9957627118644068,
+          "f1": 0.9936575052854123,
+          "support": 236,
           "matrix": {
-            "tn": 62,
-            "fp": 0,
-            "fn": 0,
-            "tp": 62
+            "tn": 213,
+            "fp": 2,
+            "fn": 1,
+            "tp": 235
           }
         },
-        "macro_f1": 1.0,
-        "exact_match": 1.0,
+        "macro_f1": 0.9938379348313691,
+        "exact_match": 0.9933481152993349,
         "by_category": {
           "A01:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 41,
             "matrix": {
-              "tn": 116,
+              "tn": 410,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 41
             }
           },
           "A02:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 23,
             "matrix": {
-              "tn": 112,
+              "tn": 428,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "matrix": {
+              "tn": 447,
+              "fp": 0,
+              "fn": 0,
+              "tp": 4
             }
           },
           "A04:2025": {
-            "precision": 1.0,
+            "precision": 0.9824561403508771,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 12,
+            "f1": 0.9911504424778761,
+            "support": 56,
             "matrix": {
-              "tn": 112,
-              "fp": 0,
+              "tn": 394,
+              "fp": 1,
               "fn": 0,
-              "tp": 12
+              "tp": 56
             }
           },
           "A05:2025": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "support": 46,
+            "matrix": {
+              "tn": 404,
+              "fp": 1,
+              "fn": 0,
+              "tp": 46
+            }
+          },
+          "A06:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 15,
             "matrix": {
-              "tn": 116,
+              "tn": 436,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 15
             }
           },
           "A07:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 28,
             "matrix": {
-              "tn": 116,
+              "tn": 423,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 28
+            }
+          },
+          "A08:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7,
+            "matrix": {
+              "tn": 444,
+              "fp": 0,
+              "fn": 0,
+              "tp": 7
             }
           },
           "A10:2025": {
             "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "support": 6,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "support": 8,
             "matrix": {
-              "tn": 118,
+              "tn": 443,
               "fp": 0,
-              "fn": 0,
-              "tp": 6
+              "fn": 1,
+              "tp": 7
             }
           },
           "API10:2023": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 18,
             "matrix": {
-              "tn": 112,
+              "tn": 433,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 18
             }
           },
           "API1:2023": {
@@ -661,7 +1609,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -673,7 +1621,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -685,7 +1633,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -697,134 +1645,207 @@
             "f1": 1.0,
             "support": 12,
             "matrix": {
-              "tn": 112,
+              "tn": 439,
               "fp": 0,
               "fn": 0,
               "tp": 12
             }
           }
         },
-        "errors": []
+        "errors": [
+          {
+            "id": "VM-693051642bdf",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [
+              "A10:2025"
+            ],
+            "risk_actual": true,
+            "risk_predicted": false
+          },
+          {
+            "id": "VM-8fad6bdfeb45",
+            "language": "JavaScript",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-390a8701efdd",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
       }
     }
   ],
   "comparison": [
     {
       "algorithm": "logistic",
-      "parameter": 0.008,
+      "parameter": 0.002,
       "thresholds": {
         "risk": 0.5,
         "A01:2025": 0.6,
         "A02:2025": 0.6,
+        "A03:2025": 0.6,
         "A04:2025": 0.6,
         "A05:2025": 0.6,
+        "A06:2025": 0.75,
         "A07:2025": 0.6,
-        "A10:2025": 0.6,
+        "A08:2025": 0.6,
+        "A10:2025": 0.9,
         "API10:2023": 0.6,
         "API1:2023": 0.6,
         "API2:2023": 0.6,
-        "API4:2023": 0.6,
+        "API4:2023": 0.75,
         "API8:2023": 0.6
       },
       "validation": {
-        "records": 124,
+        "records": 451,
         "binary": {
-          "precision": 1.0,
+          "precision": 0.932806324110672,
           "recall": 1.0,
-          "f1": 1.0,
-          "support": 62,
+          "f1": 0.9652351738241309,
+          "support": 236,
           "matrix": {
-            "tn": 62,
-            "fp": 0,
+            "tn": 198,
+            "fp": 17,
             "fn": 0,
-            "tp": 62
+            "tp": 236
           }
         },
-        "macro_f1": 1.0,
-        "exact_match": 1.0,
+        "macro_f1": 0.9846940320750726,
+        "exact_match": 0.9733924611973392,
         "by_category": {
           "A01:2025": {
-            "precision": 1.0,
+            "precision": 0.9318181818181818,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 8,
+            "f1": 0.9647058823529412,
+            "support": 41,
             "matrix": {
-              "tn": 116,
-              "fp": 0,
+              "tn": 407,
+              "fp": 3,
               "fn": 0,
-              "tp": 8
+              "tp": 41
             }
           },
           "A02:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 23,
             "matrix": {
-              "tn": 112,
+              "tn": 428,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "matrix": {
+              "tn": 447,
+              "fp": 0,
+              "fn": 0,
+              "tp": 4
             }
           },
           "A04:2025": {
-            "precision": 1.0,
+            "precision": 0.9491525423728814,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 12,
+            "f1": 0.9739130434782609,
+            "support": 56,
             "matrix": {
-              "tn": 112,
-              "fp": 0,
+              "tn": 392,
+              "fp": 3,
               "fn": 0,
-              "tp": 12
+              "tp": 56
             }
           },
           "A05:2025": {
-            "precision": 1.0,
+            "precision": 0.9387755102040817,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 8,
+            "f1": 0.968421052631579,
+            "support": 46,
             "matrix": {
-              "tn": 116,
-              "fp": 0,
+              "tn": 402,
+              "fp": 3,
               "fn": 0,
-              "tp": 8
+              "tp": 46
+            }
+          },
+          "A06:2025": {
+            "precision": 0.8823529411764706,
+            "recall": 1.0,
+            "f1": 0.9375,
+            "support": 15,
+            "matrix": {
+              "tn": 434,
+              "fp": 2,
+              "fn": 0,
+              "tp": 15
             }
           },
           "A07:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 28,
             "matrix": {
-              "tn": 116,
+              "tn": 423,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 28
             }
           },
-          "A10:2025": {
+          "A08:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 6,
+            "support": 7,
             "matrix": {
-              "tn": 118,
+              "tn": 444,
               "fp": 0,
               "fn": 0,
-              "tp": 6
+              "tp": 7
+            }
+          },
+          "A10:2025": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1": 0.9411764705882353,
+            "support": 8,
+            "matrix": {
+              "tn": 442,
+              "fp": 1,
+              "fn": 0,
+              "tp": 8
             }
           },
           "API10:2023": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 18,
             "matrix": {
-              "tn": 112,
+              "tn": 433,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 18
             }
           },
           "API1:2023": {
@@ -833,7 +1854,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -845,7 +1866,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -857,7 +1878,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -869,114 +1890,328 @@
             "f1": 1.0,
             "support": 12,
             "matrix": {
-              "tn": 112,
+              "tn": 439,
               "fp": 0,
               "fn": 0,
               "tp": 12
             }
           }
         },
-        "errors": []
+        "errors": [
+          {
+            "id": "VM-b706e0355569",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-0307f94fc4a2",
+            "language": "C++",
+            "scenario": "path",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-1f6fd330c721",
+            "language": "Python",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-6f40d808dfaa",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-d28c1c7a49d1",
+            "language": "JavaScript",
+            "scenario": "xss",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-b87947cd9dc3",
+            "language": "Python",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-8fad6bdfeb45",
+            "language": "JavaScript",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-166c885fda9f",
+            "language": "Shell",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-c2d2dbdf9c68",
+            "language": "JavaScript",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-ad1e97757e2f",
+            "language": "PHP",
+            "scenario": "command",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-390a8701efdd",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-3645440bdbfe",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-2effd6a28898",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-921fb1aff0fb",
+            "language": "JavaScript",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-9654ee9c6956",
+            "language": "Java",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-26133d5d5efa",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [
+              "A10:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-5e608bcc8a96",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
       },
       "test": {
-        "records": 124,
+        "records": 451,
         "binary": {
-          "precision": 1.0,
+          "precision": 0.932806324110672,
           "recall": 1.0,
-          "f1": 1.0,
-          "support": 62,
+          "f1": 0.9652351738241309,
+          "support": 236,
           "matrix": {
-            "tn": 62,
-            "fp": 0,
+            "tn": 198,
+            "fp": 17,
             "fn": 0,
-            "tp": 62
+            "tp": 236
           }
         },
-        "macro_f1": 1.0,
-        "exact_match": 1.0,
+        "macro_f1": 0.9846940320750726,
+        "exact_match": 0.9733924611973392,
         "by_category": {
           "A01:2025": {
-            "precision": 1.0,
+            "precision": 0.9318181818181818,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 8,
+            "f1": 0.9647058823529412,
+            "support": 41,
             "matrix": {
-              "tn": 116,
-              "fp": 0,
+              "tn": 407,
+              "fp": 3,
               "fn": 0,
-              "tp": 8
+              "tp": 41
             }
           },
           "A02:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 23,
             "matrix": {
-              "tn": 112,
+              "tn": 428,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "matrix": {
+              "tn": 447,
+              "fp": 0,
+              "fn": 0,
+              "tp": 4
             }
           },
           "A04:2025": {
-            "precision": 1.0,
+            "precision": 0.9491525423728814,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 12,
+            "f1": 0.9739130434782609,
+            "support": 56,
             "matrix": {
-              "tn": 112,
-              "fp": 0,
+              "tn": 392,
+              "fp": 3,
               "fn": 0,
-              "tp": 12
+              "tp": 56
             }
           },
           "A05:2025": {
-            "precision": 1.0,
+            "precision": 0.9387755102040817,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 8,
+            "f1": 0.968421052631579,
+            "support": 46,
             "matrix": {
-              "tn": 116,
-              "fp": 0,
+              "tn": 402,
+              "fp": 3,
               "fn": 0,
-              "tp": 8
+              "tp": 46
+            }
+          },
+          "A06:2025": {
+            "precision": 0.8823529411764706,
+            "recall": 1.0,
+            "f1": 0.9375,
+            "support": 15,
+            "matrix": {
+              "tn": 434,
+              "fp": 2,
+              "fn": 0,
+              "tp": 15
             }
           },
           "A07:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 28,
             "matrix": {
-              "tn": 116,
+              "tn": 423,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 28
             }
           },
-          "A10:2025": {
+          "A08:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 6,
+            "support": 7,
             "matrix": {
-              "tn": 118,
+              "tn": 444,
               "fp": 0,
               "fn": 0,
-              "tp": 6
+              "tp": 7
+            }
+          },
+          "A10:2025": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1": 0.9411764705882353,
+            "support": 8,
+            "matrix": {
+              "tn": 442,
+              "fp": 1,
+              "fn": 0,
+              "tp": 8
             }
           },
           "API10:2023": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 18,
             "matrix": {
-              "tn": 112,
+              "tn": 433,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 18
             }
           },
           "API1:2023": {
@@ -985,7 +2220,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -997,7 +2232,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -1009,7 +2244,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -1021,26 +2256,207 @@
             "f1": 1.0,
             "support": 12,
             "matrix": {
-              "tn": 112,
+              "tn": 439,
               "fp": 0,
               "fn": 0,
               "tp": 12
             }
           }
         },
-        "errors": []
+        "errors": [
+          {
+            "id": "VM-21907859177b",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-3a669dec7665",
+            "language": "C++",
+            "scenario": "path",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-abf0a9b293aa",
+            "language": "Python",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-1961384d9f15",
+            "language": "JavaScript",
+            "scenario": "path",
+            "false_positive": [
+              "A01:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-dcbff3903c49",
+            "language": "JavaScript",
+            "scenario": "xss",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-5f8b49f8f339",
+            "language": "Python",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-1aab01f160bf",
+            "language": "JavaScript",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-05a0fbb725d8",
+            "language": "Shell",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-20497515b8f0",
+            "language": "JavaScript",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-b3b77e9d7072",
+            "language": "PHP",
+            "scenario": "command",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-3b33ad94241e",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-28de1bf46b60",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-90eb47a7557a",
+            "language": "C",
+            "scenario": "format",
+            "false_positive": [
+              "A06:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-d08dc1644014",
+            "language": "JavaScript",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-ce6fb2e4abb4",
+            "language": "Java",
+            "scenario": "bounds",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-59611d732059",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [
+              "A10:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-ac879abf5deb",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
       }
     },
     {
       "algorithm": "multinomial_nb",
-      "parameter": 0.06,
+      "parameter": 0.3,
       "thresholds": {
-        "risk": 0.5,
+        "risk": 0.6,
         "A01:2025": 0.6,
         "A02:2025": 0.6,
+        "A03:2025": 0.7,
         "A04:2025": 0.6,
         "A05:2025": 0.6,
+        "A06:2025": 0.6,
         "A07:2025": 0.6,
+        "A08:2025": 0.6,
         "A10:2025": 0.6,
         "API10:2023": 0.6,
         "API1:2023": 0.6,
@@ -1049,104 +2465,140 @@
         "API8:2023": 0.6
       },
       "validation": {
-        "records": 124,
+        "records": 451,
         "binary": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "support": 62,
+          "precision": 0.9915611814345991,
+          "recall": 0.9957627118644068,
+          "f1": 0.9936575052854123,
+          "support": 236,
           "matrix": {
-            "tn": 62,
-            "fp": 0,
-            "fn": 0,
-            "tp": 62
+            "tn": 213,
+            "fp": 2,
+            "fn": 1,
+            "tp": 235
           }
         },
-        "macro_f1": 1.0,
-        "exact_match": 1.0,
+        "macro_f1": 0.9938379348313691,
+        "exact_match": 0.9933481152993349,
         "by_category": {
           "A01:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 41,
             "matrix": {
-              "tn": 116,
+              "tn": 410,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 41
             }
           },
           "A02:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 23,
             "matrix": {
-              "tn": 112,
+              "tn": 428,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "matrix": {
+              "tn": 447,
+              "fp": 0,
+              "fn": 0,
+              "tp": 4
             }
           },
           "A04:2025": {
-            "precision": 1.0,
+            "precision": 0.9824561403508771,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 12,
+            "f1": 0.9911504424778761,
+            "support": 56,
             "matrix": {
-              "tn": 112,
-              "fp": 0,
+              "tn": 394,
+              "fp": 1,
               "fn": 0,
-              "tp": 12
+              "tp": 56
             }
           },
           "A05:2025": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "support": 46,
+            "matrix": {
+              "tn": 404,
+              "fp": 1,
+              "fn": 0,
+              "tp": 46
+            }
+          },
+          "A06:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 15,
             "matrix": {
-              "tn": 116,
+              "tn": 436,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 15
             }
           },
           "A07:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 28,
             "matrix": {
-              "tn": 116,
+              "tn": 423,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 28
+            }
+          },
+          "A08:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7,
+            "matrix": {
+              "tn": 444,
+              "fp": 0,
+              "fn": 0,
+              "tp": 7
             }
           },
           "A10:2025": {
             "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "support": 6,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "support": 8,
             "matrix": {
-              "tn": 118,
+              "tn": 443,
               "fp": 0,
-              "fn": 0,
-              "tp": 6
+              "fn": 1,
+              "tp": 7
             }
           },
           "API10:2023": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 18,
             "matrix": {
-              "tn": 112,
+              "tn": 433,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 18
             }
           },
           "API1:2023": {
@@ -1155,7 +2607,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -1167,7 +2619,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -1179,7 +2631,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -1191,114 +2643,184 @@
             "f1": 1.0,
             "support": 12,
             "matrix": {
-              "tn": 112,
+              "tn": 439,
               "fp": 0,
               "fn": 0,
               "tp": 12
             }
           }
         },
-        "errors": []
+        "errors": [
+          {
+            "id": "VM-693051642bdf",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [
+              "A10:2025"
+            ],
+            "risk_actual": true,
+            "risk_predicted": false
+          },
+          {
+            "id": "VM-8fad6bdfeb45",
+            "language": "JavaScript",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-390a8701efdd",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
       },
       "test": {
-        "records": 124,
+        "records": 451,
         "binary": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "support": 62,
+          "precision": 0.9915611814345991,
+          "recall": 0.9957627118644068,
+          "f1": 0.9936575052854123,
+          "support": 236,
           "matrix": {
-            "tn": 62,
-            "fp": 0,
-            "fn": 0,
-            "tp": 62
+            "tn": 213,
+            "fp": 2,
+            "fn": 1,
+            "tp": 235
           }
         },
-        "macro_f1": 1.0,
-        "exact_match": 1.0,
+        "macro_f1": 0.9938379348313691,
+        "exact_match": 0.9933481152993349,
         "by_category": {
           "A01:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 41,
             "matrix": {
-              "tn": 116,
+              "tn": 410,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 41
             }
           },
           "A02:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 23,
             "matrix": {
-              "tn": 112,
+              "tn": 428,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 23
+            }
+          },
+          "A03:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4,
+            "matrix": {
+              "tn": 447,
+              "fp": 0,
+              "fn": 0,
+              "tp": 4
             }
           },
           "A04:2025": {
-            "precision": 1.0,
+            "precision": 0.9824561403508771,
             "recall": 1.0,
-            "f1": 1.0,
-            "support": 12,
+            "f1": 0.9911504424778761,
+            "support": 56,
             "matrix": {
-              "tn": 112,
-              "fp": 0,
+              "tn": 394,
+              "fp": 1,
               "fn": 0,
-              "tp": 12
+              "tp": 56
             }
           },
           "A05:2025": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "support": 46,
+            "matrix": {
+              "tn": 404,
+              "fp": 1,
+              "fn": 0,
+              "tp": 46
+            }
+          },
+          "A06:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 15,
             "matrix": {
-              "tn": 116,
+              "tn": 436,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 15
             }
           },
           "A07:2025": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 8,
+            "support": 28,
             "matrix": {
-              "tn": 116,
+              "tn": 423,
               "fp": 0,
               "fn": 0,
-              "tp": 8
+              "tp": 28
+            }
+          },
+          "A08:2025": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 7,
+            "matrix": {
+              "tn": 444,
+              "fp": 0,
+              "fn": 0,
+              "tp": 7
             }
           },
           "A10:2025": {
             "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "support": 6,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "support": 8,
             "matrix": {
-              "tn": 118,
+              "tn": 443,
               "fp": 0,
-              "fn": 0,
-              "tp": 6
+              "fn": 1,
+              "tp": 7
             }
           },
           "API10:2023": {
             "precision": 1.0,
             "recall": 1.0,
             "f1": 1.0,
-            "support": 12,
+            "support": 18,
             "matrix": {
-              "tn": 112,
+              "tn": 433,
               "fp": 0,
               "fn": 0,
-              "tp": 12
+              "tp": 18
             }
           },
           "API1:2023": {
@@ -1307,7 +2829,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -1319,7 +2841,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -1331,7 +2853,7 @@
             "f1": 1.0,
             "support": 8,
             "matrix": {
-              "tn": 116,
+              "tn": 443,
               "fp": 0,
               "fn": 0,
               "tp": 8
@@ -1343,14 +2865,48 @@
             "f1": 1.0,
             "support": 12,
             "matrix": {
-              "tn": 112,
+              "tn": 439,
               "fp": 0,
               "fn": 0,
               "tp": 12
             }
           }
         },
-        "errors": []
+        "errors": [
+          {
+            "id": "VM-0c22d129e507",
+            "language": "Python",
+            "scenario": "exceptions",
+            "false_positive": [],
+            "false_negative": [
+              "A10:2025"
+            ],
+            "risk_actual": true,
+            "risk_predicted": false
+          },
+          {
+            "id": "VM-1aab01f160bf",
+            "language": "JavaScript",
+            "scenario": "random",
+            "false_positive": [
+              "A04:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          },
+          {
+            "id": "VM-3b33ad94241e",
+            "language": "Go",
+            "scenario": "command",
+            "false_positive": [
+              "A05:2025"
+            ],
+            "false_negative": [],
+            "risk_actual": false,
+            "risk_predicted": true
+          }
+        ]
       }
     }
   ]

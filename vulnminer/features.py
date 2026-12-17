@@ -5,6 +5,8 @@ from bisect import bisect_left, bisect_right
 from collections import Counter
 from dataclasses import dataclass
 
+from .signals import CONTROLS, RISKS
+
 # Las expresiones localizan construcciones y controles. No producen etiquetas.
 PATTERNS = {
     "lookup": (r"\b(?:findById|findOne|getById|get_object|load_object|lookup|find_by_id|get_record)\b", "Lectura de un objeto por identificador"),
@@ -30,11 +32,14 @@ PATTERNS = {
     "quantity_bound": (r"\b(?:Math\.min|min|clamp|enforceLimit|validate_limit|enforce_limit|cap_size|capSize|rate_limit)\s*\(", "Acotación explícita del tamaño o frecuencia"),
     "unbounded": (r"\b(?:fetch_all|fetchAll|findAll)\s*\(\s*(?:\)|request\b|req\b)|\b(?:pageSize|page_size|batchSize|batch_size|per_page)\s*[:=]\s*(?:req(?:uest)?\b|params\b|query\b|user_input\b)", "Listado sin límite visible o tamaño tomado de la solicitud"),
 }
-PATTERNS = {key: (re.compile(pattern, re.IGNORECASE), info) for key, (pattern, info) in PATTERNS.items()}
-ANCHORS = set(PATTERNS) - {"owner_scope", "request_input", "error_action", "quantity_bound"}
+PATTERNS = {
+    key: (re.compile(pattern, re.IGNORECASE | re.MULTILINE), info)
+    for key, (pattern, info) in (PATTERNS | RISKS | CONTROLS).items()
+}
+ANCHORS = set(PATTERNS) - {"owner_scope", "request_input", "error_action", "quantity_bound", *CONTROLS}
 TOKEN = re.compile(r"[a-zA-Z_$][\w$]*|\d+|[+.:?=]")
 STRINGS_AND_COMMENTS = re.compile(
-    r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|/\*[\s\S]*?\*/|(?://|\#)[^\n]*'''
+    r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|/\*[\s\S]*?\*/|(?:(?<!:)//|\#|(?<![^\n])--\s)[^\n]*'''
 )
 
 
@@ -49,7 +54,7 @@ class Candidate:
 def without_comments(text):
     def strip_comment(match):
         value = match.group()
-        if value.startswith(("#", "//", "/*")):
+        if value.startswith(("#", "//", "/*", "--")):
             return "".join("\n" if char == "\n" else " " for char in value)
         return value
 
@@ -60,7 +65,13 @@ def observations(text):
     newlines = [match.start() for match in re.finditer("\n", text)]
     found = {}
     for key, (pattern, _) in PATTERNS.items():
-        lines = [bisect_left(newlines, match.start()) + 1 for match in pattern.finditer(text)]
+        lines = []
+        for match in pattern.finditer(text):
+            first = bisect_left(newlines, match.start()) + 1
+            # `end() - 1`: un salto de línea final no añade otra línea a la evidencia.
+            last = bisect_left(newlines, max(match.start(), match.end() - 1)) + 1
+            lines.extend(range(first, min(last, first + 6) + 1))
+        lines = sorted(set(lines))
         if lines:
             found[key] = lines
     return found

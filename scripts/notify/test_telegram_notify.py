@@ -197,3 +197,50 @@ def test_long_recommendations_keep_report_link():
     assert len(message) <= 4096
     assert "Verificar permisos" in message
     assert message.endswith("Consultar reporte en GitHub Actions</a>")
+
+
+def test_every_finding_is_sent_across_messages():
+    """Con muchos hallazgos no se pierde ninguno y cada parte cabe en Telegram."""
+    data = report()
+    base = data["findings"][0] | {"recommendation": "Usar consultas parametrizadas y validar la entrada."}
+    data["findings"] = [base | {"file": f"defensa/archivo_{number}.js"} for number in range(60)]
+    messages = telegram_notify.format_messages(data, "owner/repo", "https://example.com", "abcdef")
+    assert 1 < len(messages) <= telegram_notify.MAX_MESSAGES
+    assert all(len(message) <= telegram_notify.MESSAGE_LIMIT for message in messages)
+    assert all(message.endswith("Consultar reporte en GitHub Actions</a>") for message in messages)
+    joined = "".join(messages)
+    assert all(f"archivo_{number}.js" in joined for number in range(60))
+
+
+def test_message_cap_reports_the_remaining_findings():
+    data = report()
+    base = data["findings"][0] | {"recommendation": "Verificar permisos. " * 25}
+    data["findings"] = [base] * 400
+    messages = telegram_notify.format_messages(data, "owner/repo", "https://example.com", "abcdef")
+    assert len(messages) == telegram_notify.MAX_MESSAGES
+    assert "más en el reporte" in messages[-1]
+
+
+def test_all_parts_are_sent(monkeypatch, tmp_path):
+    sent = []
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return False
+
+        def read(self):
+            return b"{}"
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "token-de-prueba")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    monkeypatch.setattr(telegram_notify.time, "sleep", lambda _: None)
+    monkeypatch.setattr(telegram_notify.urllib.request, "urlopen",
+                        lambda request, timeout: sent.append(json.loads(request.data)["text"]) or Response())
+    data = report()
+    data["findings"] = [data["findings"][0] | {"recommendation": "Revisar el acceso. " * 8}] * 60
+    path = write_report(tmp_path, data)
+    assert run_main(monkeypatch, tmp_path, ["--report", str(path)]) == 0
+    assert len(sent) > 1

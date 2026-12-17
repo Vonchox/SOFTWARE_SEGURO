@@ -12,7 +12,7 @@ import os
 import time
 from pathlib import Path
 
-from .catalog import BY_LABEL
+from .catalog import WEAKNESSES
 from .ci_report import API_NAMES, WEB_NAMES, category
 from .features import candidates
 from .model import Model
@@ -101,15 +101,15 @@ def analyze_files(repo: Path, files, model: Model, stage: str, scope: str,
             if not labels or confidence < policy.min_confidence:
                 continue
 
-            label = sorted(labels)[0]
-            metadata = BY_LABEL.get(label)
-            severity = metadata[1] if metadata else "Media"
+            cwe = model.weakness(candidate.text, language, labels)
+            metadata = WEAKNESSES.get(cwe)
+            severity = metadata[0] if metadata else "Media"
             severity = {"Alta": "HIGH", "Media": "MEDIUM"}.get(severity, "MEDIUM")
 
             categories = category(sorted(labels))
             top_id = categories.get("owasp_top10_2025", {}).get("id")
             line = base_line + candidate.line
-            known = scope == "full" and policy.is_known(changed.path, top_id, scope)
+            known = policy.is_known(changed.path, top_id, scope)
             findings.append({
                 "id": f"F-{len(findings) + 1:03d}",
                 "commit_id": commit,
@@ -121,10 +121,10 @@ def analyze_files(repo: Path, files, model: Model, stage: str, scope: str,
                 "severity": severity,
                 "confidence": round(confidence, 5),
                 "description": describe(labels),
-                "recommendation": metadata[3] if metadata else
+                "recommendation": metadata[2] if metadata else
                                   "Revisar el control de seguridad y añadir una prueba de regresión.",
                 "detection_source": "model",
-                "cwe": metadata[0] if metadata else None,
+                "cwe": cwe,
                 "known": known,
                 # Un hallazgo conocido se informa pero no bloquea.
                 "blocking": (not known) and policy.blocks(severity, confidence),
