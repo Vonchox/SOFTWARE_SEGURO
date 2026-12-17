@@ -8,16 +8,16 @@ Cada línea de [dataset.jsonl](dataset.jsonl) registra un fragmento de fuente o 
 - MITRE CWE proporciona la definición de cada debilidad y la base para etiquetar los pares con y sin control. Cada registro incluye el enlace preciso en `references`. [MITRE CWE List](https://cwe.mitre.org/data/)
 - OWASP Benchmark y NIST SARD son fuentes públicas de ejemplos etiquetados que se identificaron durante el diseño. Los casos propios permitieron incluir los cuatro lenguajes, configuraciones y etiquetas API de forma controlada. Las muestras de esas dos colecciones no forman parte de este corpus. [OWASP Benchmark](https://owasp.org/projects/benchmark) · [NIST SARD](https://samate.nist.gov/SARD/)
 
-El [generador](../lab/sample.py) crea pares para siete familias de debilidad. Cambia el lenguaje, el formato, la operación y la convención del proyecto. Cada proyecto de origen permanece completo en su partición. La huella normaliza mayúsculas y espacios para detectar fragmentos repetidos. Se descartan duplicados entre grupos y conflictos de etiquetado antes de ajustar el vocabulario.
+El [generador](../lab/sample.py) crea pares para siete familias de debilidad y lee las familias por CWE de [families.txt](../lab/families.txt). Cambia el lenguaje, el formato, la operación y la convención del proyecto. Cada proyecto de origen permanece completo en su partición. La huella normaliza mayúsculas y espacios para detectar fragmentos repetidos. Se descartan duplicados entre grupos y conflictos de etiquetado antes de ajustar el vocabulario.
 
 | Partición | Proyectos | Registros | Porcentaje |
 | --- | ---: | ---: | ---: |
-| Entrenamiento | 5 | 620 | 71,4 % |
-| Validación | 1 | 124 | 14,3 % |
-| Prueba | 1 | 124 | 14,3 % |
-| Total | 7 | 868 | 100 % |
+| Entrenamiento | 5 | 2255 | 71,4 % |
+| Validación | 1 | 451 | 14,3 % |
+| Prueba | 1 | 451 | 14,3 % |
+| Total | 7 | 3157 | 100 % |
 
-El corpus contiene 434 fragmentos vulnerables y 434 no vulnerables. Las particiones comparten el diseño de las familias de control, por lo que la prueba interna mide el desempeño en fragmentos comparables de distinto origen sintético. Los proyectos adicionales de `examples/` sirven para comprobar la integración y analizar errores fuera de ese esquema.
+El corpus contiene 1652 fragmentos vulnerables y 1505 no vulnerables. Las particiones comparten el diseño de las familias de control, por lo que la prueba interna mide el desempeño en fragmentos comparables de distinto origen sintético. Los proyectos adicionales de `examples/` sirven para comprobar la integración y analizar errores fuera de ese esquema.
 
 ## Diccionario
 

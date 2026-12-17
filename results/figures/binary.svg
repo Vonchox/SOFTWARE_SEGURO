@@ -6,9 +6,9 @@
 <text x="26" y="76">Vulnerable</text>
 <rect x="270" y="59" width="490" height="23" rx="4" fill="#dfe7f2"/>
 <rect x="270" y="59" width="490.0" height="23" rx="4" fill="#2359aa"/>
-<text x="775" y="76">434</text>
+<text x="775" y="76">1652</text>
 <text x="26" y="110">No vulnerable</text>
 <rect x="270" y="93" width="490" height="23" rx="4" fill="#dfe7f2"/>
-<rect x="270" y="93" width="490.0" height="23" rx="4" fill="#2359aa"/>
-<text x="775" y="110">434</text>
+<rect x="270" y="93" width="446.4" height="23" rx="4" fill="#2359aa"/>
+<text x="775" y="110">1505</text>
 </g></svg>

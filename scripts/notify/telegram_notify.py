@@ -10,6 +10,8 @@ import urllib.request
 from pathlib import Path
 
 VALID_OVERALL = {"PASS", "FAIL", "ERROR"}
+MESSAGE_LIMIT = 4096   # máximo de caracteres que admite Telegram
+MAX_MESSAGES = 12      # evita inundar el grupo; el resto queda en el reporte
 
 
 def validate_report(report) -> dict:
@@ -50,6 +52,12 @@ def safe_text(value, limit=200):
 
 
 def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
+    """Primer mensaje de la alerta."""
+    return format_messages(report, repo, run_url, sha)[0]
+
+
+def format_messages(report: dict, repo: str, run_url: str, sha: str) -> list[str]:
+    """Reparte todos los hallazgos en los mensajes que hagan falta."""
     context = report.get("context") or {}
     result = report.get("result") or {}
     findings = report.get("findings") or []
@@ -61,7 +69,7 @@ def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
         title = "✅ <b>ANÁLISIS DE SEGURIDAD APROBADO</b>"
     else:
         title = "🚨 <b>ALERTA DE SEGURIDAD: MERGE BLOQUEADO</b>"
-        for item in findings[:10]:
+        for number, item in enumerate(findings, 1):
             category = item.get("category") or {}
             web = category.get("owasp_top10_2025") or {}
             category_id = web.get("id") or "Sin categoría"
@@ -69,7 +77,7 @@ def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
             sev = item.get("severity") or "INFO"
             file_name = item.get("file") or "unknown"
             line = item.get("line_start") or 1
-            entry = f" • {safe_text(category_id)} {safe_text(category_name)} · {safe_text(sev)} · {safe_text(file_name)}:{int(line) if isinstance(line, int) else 1}\n"
+            entry = f"{number}. {safe_text(category_id)} {safe_text(category_name)} · {safe_text(sev)} · {safe_text(file_name)}:{int(line) if isinstance(line, int) else 1}\n"
 
             advice = item.get("recommendation")
             if isinstance(advice, str) and advice.strip():
@@ -97,13 +105,49 @@ def format_message(report: dict, repo: str, run_url: str, sha: str) -> str:
         f"<a href=\"{safe_text(run_url, 500)}\">Consultar reporte en GitHub Actions</a>"
     )
     # Mantener completos los hallazgos y el enlace al informe.
-    if len(message) + len(footer) > 4096:
-        return f"{title}\nConsulta el informe completo en GitHub Actions."
+    if len(message) + len(footer) > MESSAGE_LIMIT:
+        return [f"{title}\nConsulta el informe completo en GitHub Actions."]
+    reserve = 120   # encabezado "parte x de y" y aviso de hallazgos restantes
+    parts, shown = [message], [0]
     for entry in entries:
-        if len(message) + len(entry) + len(footer) > 4096:
-            break
-        message += entry
-    return message + footer
+        if len(parts[-1]) + len(entry) + len(footer) + reserve > MESSAGE_LIMIT:
+            if len(parts) == MAX_MESSAGES:
+                break
+            parts.append("")
+            shown.append(0)
+        parts[-1] += entry
+        shown[-1] += 1
+    pending = len(entries) - sum(shown)
+    if pending:
+        parts[-1] += f"… y {pending} más en el reporte.\n"
+    if len(parts) == 1:
+        return [parts[0] + footer]
+    return [
+        f"<b>Parte {index} de {len(parts)}</b> · PR #{safe_text(pr_text)}\n{part}{footer}"
+        for index, part in enumerate(parts, 1)
+    ]
+
+
+def send(token: str, chat_id: str, message: str) -> bool:
+    """Envía un mensaje con un reintento. Un fallo solo genera un aviso."""
+    payload = json.dumps({"chat_id": chat_id, "text": message, "parse_mode": "HTML", "disable_web_page_preview": True}).encode()
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    request = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+    # Reintento corto: un fallo transitorio no debe perder la alerta.
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                response.read()
+            return True
+        except urllib.error.HTTPError as exc:
+            if attempt == 2:
+                print(f"::warning::Telegram HTTP {exc.code}; el gate no cambia", file=sys.stderr)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if attempt == 2:
+                # Nunca se imprime la URL: ahí vive el token.
+                print(f"::warning::Telegram no disponible ({type(exc).__name__}); el gate no cambia", file=sys.stderr)
+        time.sleep(1)
+    return False
 
 
 def main():
@@ -141,9 +185,9 @@ def main():
         repo = os.getenv("REPO", "owner/repo")
         run_url = os.getenv("RUN_URL", "")
         sha = os.getenv("HEAD_SHA", "")
-        message = format_message(report, repo, run_url, sha)
+        messages = format_messages(report, repo, run_url, sha)
         if args.dry_run:
-            print(message)
+            print("\n\n".join(messages))
             return 0
         if args.simulate_failure or os.getenv("DEVSECOPS_SIMULATE_TELEGRAM_FAILURE") == "true":
             print("::warning::Telegram simulado como fallido", file=sys.stderr)
@@ -155,25 +199,11 @@ def main():
             print("::warning::Telegram no configurado; el gate no cambia", file=sys.stderr)
             return 0
 
-        payload = json.dumps({"chat_id": chat_id, "text": message, "parse_mode": "HTML", "disable_web_page_preview": True}).encode()
-        url = f"https://api.telegram.org/bot{token}/sendMessage"
-        request = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-        # Reintento corto: un fallo transitorio no debe perder la alerta.
-        for attempt in (1, 2):
-            try:
-                with urllib.request.urlopen(request, timeout=10) as response:
-                    response.read()
-                return 0
-            except urllib.error.HTTPError as exc:
-                if attempt == 2:
-                    print(f"::warning::Telegram HTTP {exc.code}; el gate no cambia", file=sys.stderr)
-                    return 0
-            except (urllib.error.URLError, TimeoutError, OSError) as exc:
-                if attempt == 2:
-                    # Nunca se imprime la URL: ahí vive el token.
-                    print(f"::warning::Telegram no disponible ({type(exc).__name__}); el gate no cambia", file=sys.stderr)
-                    return 0
-            time.sleep(1)
+        for index, message in enumerate(messages):
+            if index:
+                time.sleep(1)   # Telegram limita la frecuencia de envío por chat
+            if not send(token, chat_id, message):
+                break
         return 0
     except Exception as exc:
         # En `--dry-run` el error es un fallo de validación y sale en rojo;

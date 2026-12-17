@@ -81,7 +81,7 @@ def build_report(repo: str, commit: str, base: str, stage: str, scope: str,
     by_api.pop(None, None)
     return {
         "schema_version": "1.0",
-        "tool": {"name": "vulnminer", "version": "1.0.0", "model_version": "semma-v1",
+        "tool": {"name": "vulnminer", "version": "1.0.0", "model_version": "semma-v2",
                  "model_sha256": model_sha},
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "context": {
@@ -117,7 +117,7 @@ def error_report(reason: str, code: int, repo: str = "", commit: str = "", base:
     overall = "PASS" if code == 0 else ("FAIL" if code == 1 else "ERROR")
     return {
         "schema_version": "1.0",
-        "tool": {"name": "vulnminer", "version": "1.0.0", "model_version": "semma-v1",
+        "tool": {"name": "vulnminer", "version": "1.0.0", "model_version": "semma-v2",
                  "model_sha256": "unknown"},
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "context": {"repository": repo, "event": "pull_request", "pr_number": None,

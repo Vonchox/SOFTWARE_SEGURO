@@ -140,7 +140,7 @@ def render():
         # Model · Entrenamiento
 
         Se entrenan regresión logística y Naive Bayes multinomial con una salida binaria de riesgo
-        y una salida por etiqueta. Se prueban dos hiperparámetros por algoritmo y se ajustan los
+        y una salida por etiqueta. Se prueban varios hiperparámetros por algoritmo y se ajustan los
         umbrales con validación. El modelo y el vocabulario se serializan en JSON.
         """),
         code(BOOTSTRAP),

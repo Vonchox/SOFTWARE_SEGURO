@@ -1,0 +1,1262 @@
+=== sql CWE-89 A05:2025
+--- V Python
+def {fn}(conn, {v}):
+    query = "SELECT id, nombre FROM {p} WHERE ref = '" + {v} + "'"
+    return conn.execute(query).fetchall()
+--- V Python
+def {fn}(cursor, {v}):
+    cursor.execute(f"DELETE FROM {p} WHERE ref = '{{v}}'")
+--- S Python
+def {fn}(conn, {v}):
+    query = "SELECT id, nombre FROM {p} WHERE ref = ?"
+    return conn.execute(query, ({v},)).fetchall()
+--- S Python
+rows = db.execute("SELECT COUNT(*) FROM {p}").fetchone()
+--- V PHP
+function {fn}($db, $q) {
+    $sql = "SELECT id FROM {p} WHERE ref = '" . $q . "'";
+    return $db->query($sql)->fetchAll();
+}
+--- V PHP
+$res = mysqli_query($link, "SELECT * FROM {p} WHERE id = " . $_GET['{v}']);
+--- S PHP
+$stmt = $db->prepare("SELECT id FROM {p} WHERE ref = :ref");
+$stmt->execute([':ref' => ${v}]);
+--- V C#
+public object {fn}(DbConnection cn, string {v}) {
+    var cmd = cn.CreateCommand();
+    cmd.CommandText = "SELECT total FROM {p} WHERE ref = '" + {v} + "'";
+    return cmd.ExecuteScalar();
+}
+--- S C#
+cmd.CommandText = "SELECT total FROM {p} WHERE ref = @ref";
+cmd.Parameters.Add(new SqlParameter("@ref", {v}));
+return cmd.ExecuteScalar();
+--- V Go
+query := "SELECT id FROM {p} WHERE ref = '" + {v} + "'"
+rows, err := db.Query(query)
+--- V Go
+rows, err := db.Query(fmt.Sprintf("SELECT id FROM {p} WHERE ref = '%s'", {v}))
+--- S Go
+rows, err := db.Query("SELECT id FROM {p} WHERE ref = $1", {v})
+--- V Ruby
+def {fn}(conn, {v})
+  conn.execute("SELECT * FROM {p} WHERE ref = '#{{v}}'")
+end
+--- S Ruby
+def {fn}(conn, {v})
+  conn.execute("SELECT * FROM {p} WHERE ref = ?", [{v}])
+end
+--- V JavaScript
+async function {fn}(pool, {v}) {
+  const sql = "SELECT * FROM {p} WHERE ref = '" + {v} + "'";
+  return (await pool.query(sql)).rows;
+}
+--- S JavaScript
+async function {fn}(pool, {v}) {
+  const sql = "SELECT * FROM {p} WHERE ref = $1";
+  return (await pool.query(sql, [{v}])).rows;
+}
+--- V TypeScript
+export async function {fn}(db: Pool, {v}: string): Promise<unknown> {
+  return db.query(`SELECT * FROM {p} WHERE ref = '${{v}}'`);
+}
+--- S TypeScript
+export async function {fn}(db: Pool, {v}: string): Promise<unknown> {
+  return db.query("SELECT * FROM {p} WHERE ref = $1", [{v}]);
+}
+--- V Java
+public List<String> {fn}(Connection cn, String {v}) throws SQLException {
+    String sql = "SELECT nombre FROM {p} WHERE ref = '" + {v} + "'";
+    return map(cn.createStatement().executeQuery(sql));
+}
+--- S Java
+public List<String> {fn}(Connection cn, String {v}) throws SQLException {
+    PreparedStatement st = cn.prepareStatement("SELECT nombre FROM {p} WHERE ref = ?");
+    st.setString(1, {v});
+    return map(st.executeQuery());
+}
+=== path CWE-22 A01:2025
+--- V Python
+def {fn}({v}):
+    with open("{d}/" + {v}) as handle:
+        return handle.read()
+--- V Python
+ruta = os.path.join(BASE_{p}, request.args["{v}"])
+return send_file(ruta)
+--- S Python
+def {fn}({v}):
+    ruta = (BASE_{p} / {v}).resolve()
+    if not ruta.is_relative_to(BASE_{p}):
+        raise ValueError("ruta no permitida")
+    return ruta.read_text()
+--- S Python
+with open("{d}/{p}.json") as handle:
+    datos = json.load(handle)
+--- S Python
+def {fn}(root):
+    path = root / "{d}" / "{p}.yml"
+    return path.read_text(encoding="utf-8")
+--- V JavaScript
+function {fn}({v}) {
+  const ruta = path.join(BASE_{p}, {v});
+  return fs.readFileSync(ruta, 'utf8');
+}
+--- V JavaScript
+const destino = path.resolve(__dirname, '{d}', req.query.{v});
+fs.createReadStream(destino).pipe(res);
+--- S JavaScript
+const destino = path.resolve(BASE_{p}, {v});
+if (!destino.startsWith(BASE_{p} + path.sep)) throw new Error('ruta no permitida');
+return fs.readFileSync(destino, 'utf8');
+--- S JavaScript
+const plantilla = fs.readFileSync(path.join(__dirname, '{d}', '{p}.html'), 'utf8');
+--- V TypeScript
+export async function {fn}({v}: string): Promise<string> {
+  const ruta = join(process.cwd(), '{d}', {v});
+  return readFile(ruta, 'utf8');
+}
+--- S TypeScript
+export async function {fn}({v}: string): Promise<string> {
+  const ruta = resolve(base_{p}, {v});
+  if (relative(base_{p}, ruta).startsWith('..')) throw new Error('ruta');
+  return readFile(ruta, 'utf8');
+}
+--- V Java
+public byte[] {fn}(String {v}) throws IOException {
+    Path destino = Paths.get("{d}").resolve({v});
+    return Files.readAllBytes(destino);
+}
+--- S Java
+public byte[] {fn}(String {v}) throws IOException {
+    Path destino = base_{p}.resolve({v}).normalize();
+    if (!destino.startsWith(base_{p})) throw new SecurityException("ruta");
+    return Files.readAllBytes(destino);
+}
+--- V PHP
+function {fn}($q) {
+    return file_get_contents(__DIR__ . '/{d}/' . $q);
+}
+--- V PHP
+readfile('/srv/{d}/' . $_GET['{v}']);
+--- S PHP
+$ruta = realpath('/srv/{d}/' . basename($_GET['{v}']));
+if (strpos($ruta, '/srv/{d}/') !== 0) { exit; }
+readfile($ruta);
+--- V C++
+std::string {fn}(const std::string& {v}) {
+    std::ifstream in("{d}/" + {v});
+    return std::string(std::istreambuf_iterator<char>(in), {});
+}
+--- S C++
+auto ruta = fs::weakly_canonical(base_{p} / {v});
+if (ruta.parent_path() != base_{p}) throw std::runtime_error("ruta");
+std::ifstream in(ruta);
+--- S C++
+std::ifstream in("{d}/{p}.cfg");
+--- V Go
+func {fn}({v} string) ([]byte, error) {
+    return os.ReadFile(filepath.Join("{d}", {v}))
+}
+--- S Go
+ruta := filepath.Clean(filepath.Join(base{p}, {v}))
+if !strings.HasPrefix(ruta, base{p}) { return nil, errRuta }
+return os.ReadFile(ruta)
+--- V Ruby
+def {fn}({v})
+  File.read("{d}/#{{v}}")
+end
+--- S Ruby
+def {fn}({v})
+  File.read(File.join("{d}", File.basename({v})))
+end
+--- V C#
+var ruta = Path.Combine("{d}", {v});
+return File.ReadAllText(ruta);
+--- S C#
+var ruta = Path.GetFullPath(Path.Combine(base{p}, {v}));
+if (!ruta.StartsWith(base{p})) throw new UnauthorizedAccessException();
+return File.ReadAllText(ruta);
+--- S Python
+def {fn}(self, nombre):
+    ruta = os.path.join(self.raiz_{p}, nombre)
+    return ruta
+--- S Python
+def {fn}(path):
+    with open(path, encoding="utf-8") as handle:
+        return [linea for linea in handle if "{p}" in linea]
+--- S Python
+for nombre in sorted(os.listdir(raiz_{p})):
+    completo = os.path.join(raiz_{p}, nombre)
+    if os.path.isdir(completo):
+        pendientes.append(completo)
+--- S Python
+text = read_source(path)
+lines = text.splitlines()
+{p} = "\n".join(lines[inicio:fin])
+--- S JavaScript
+const salida_{p} = path.join(directorio, nombre);
+--- S JavaScript
+const {p} = partes.join(separador);
+--- V PHP
+$q = $_GET['{v}'];
+include('/srv/{d}/' . $q);
+echo file_get_contents('{d}/' . $q);
+--- V JavaScript
+router.get('/{p}/:{v}', (req, res) => {
+  const archivo = path.join(__dirname, '{d}', req.params.{v});
+  fs.readFile(archivo, 'utf8', (err, texto) => res.send(texto));
+});
+--- V JavaScript
+exports.{fn} = ({v}) => fs.readFileSync(path.join(__dirname, '{d}', {v}));
+--- V Python
+def {fn}({v}):
+    destino = os.path.join(CARPETA_{P}, {v})
+    with open(destino, "rb") as handle:
+        return handle.read()
+--- V Python
+contenido = open(os.path.join("{d}", {v})).read()
+--- S Python
+def prueba_{fn}(tmp_path):
+    path = guardar(tmp_path, {p})
+    assert main(["--report", str(path)]) == 0
+=== xss CWE-79 A05:2025
+--- V JavaScript
+function {fn}({v}) {
+  const caja = document.querySelector('#{p}');
+  caja.innerHTML = '<p>Hola ' + {v} + '</p>';
+}
+--- V JavaScript
+app.get('/{p}', (req, res) => {
+  res.send(`<h1>${req.query.{v}}</h1>`);
+});
+--- S JavaScript
+function {fn}({v}) {
+  const caja = document.querySelector('#{p}');
+  caja.textContent = 'Hola ' + {v};
+}
+--- S JavaScript
+caja{p}.innerHTML = DOMPurify.sanitize({v});
+--- S JavaScript
+caja{p}.innerHTML = '<p>Sin resultados</p>';
+--- V TypeScript
+export function {fn}({v}: string): void {
+  const caja = document.getElementById('{p}');
+  if (caja) { caja.innerHTML = `<span>${{v}}</span>`; }
+}
+--- S TypeScript
+export function {fn}({v}: string): void {
+  const caja = document.getElementById('{p}');
+  if (caja) { caja.textContent = {v}; }
+}
+--- V PHP
+$valor = $_GET['{v}'] ?? '';
+echo "<div class='{p}'>" . $valor . "</div>";
+--- V PHP
+<?php $dato = $_POST['{v}']; ?>
+<h1>{p} <?= $dato ?></h1>
+--- S PHP
+$valor = htmlspecialchars($_GET['{v}'] ?? '', ENT_QUOTES, 'UTF-8');
+echo "<div class='{p}'>" . $valor . "</div>";
+--- S PHP
+<?php $dato = $_POST['{v}']; ?>
+<h1>{p} <?= htmlspecialchars($dato, ENT_QUOTES, 'UTF-8') ?></h1>
+--- V Go
+dato := r.FormValue("{v}")
+w.Header().Set("Content-Type", "text/html")
+fmt.Fprintf(w, "<p>{p} %s</p>", dato)
+--- S Go
+dato := html.EscapeString(r.FormValue("{v}"))
+w.Header().Set("Content-Type", "text/html")
+fmt.Fprintf(w, "<p>{p} %s</p>", dato)
+--- V Ruby
+def {fn}({v})
+  "<section><p>#{{v}}</p></section>"
+end
+--- S Ruby
+def {fn}({v})
+  "<section><p>#{CGI.escapeHTML({v})}</p></section>"
+end
+--- V Python
+@app.route("/{p}")
+def {fn}():
+    return "<h1>" + request.args["{v}"] + "</h1>"
+--- S Python
+@app.route("/{p}")
+def {fn}():
+    return "<h1>" + html.escape(request.args["{v}"]) + "</h1>"
+--- S Python
+partes.append(f"<b>{p}</b> {safe_text({v})}")
+--- V Java
+response.setContentType("text/html");
+out.println("<p>{p} " + request.getParameter("{v}") + "</p>");
+--- S Java
+response.setContentType("text/html");
+out.println("<p>{p} " + Encode.forHtml(request.getParameter("{v}")) + "</p>");
+--- V JavaScript
+const {v} = new URLSearchParams(location.search).get('{v}');
+document.getElementById('{p}').innerHTML = '<b>' + {v} + '</b>';
+--- V TypeScript
+const {v} = params.get('{v}') ?? '';
+panel{p}.innerHTML = `<li>${{v}}</li>`;
+--- V TypeScript
+export const {fn} = ({v}: string) => {
+  const nodo = document.createElement('div');
+  nodo.innerHTML = `<h3>{p}: ${{v}}</h3>`;
+};
+--- V PHP
+<html>
+<head><title>{p}</title></head>
+<body>
+  <p>Hola <?= ${v} ?></p>
+</body>
+</html>
+--- S PHP
+<html>
+<head><title>{p}</title></head>
+<body>
+  <p>Hola <?= htmlspecialchars(${v}) ?></p>
+</body>
+</html>
+--- V Go
+func {fn}(w http.ResponseWriter, r *http.Request) {
+    {v} := r.URL.Query().Get("{v}")
+    fmt.Fprintf(w, "<div>%s</div>", {v})
+}
+--- S Python
+texto_{p} = "{:<20} {:>8}".format(nombre, total)
+--- V PHP
+<ul class="{p}">
+  <li><?= $fila ?></li>
+</ul>
+--- V PHP
+<div id="{p}"><span><?= ${v} ?></span></div>
+--- S PHP
+<ul class="{p}">
+  <li><?= htmlentities($fila) ?></li>
+</ul>
+--- V PHP
+<!DOCTYPE html>
+<html>
+<body>
+  <main id="{p}"><h1><?= $texto ?></h1></main>
+</body>
+</html>
+--- S PHP
+<!DOCTYPE html>
+<html>
+<body>
+  <main id="{p}"><h1><?= htmlspecialchars($texto, ENT_QUOTES, 'UTF-8') ?></h1></main>
+</body>
+</html>
+=== hash CWE-328 A04:2025
+--- V Python
+def {fn}(password):
+    return hashlib.md5(password.encode()).hexdigest() + "{p}"
+--- S Python
+def {fn}(password):
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()) + b"{p}"
+--- S Python
+firma_{p} = hashlib.sha256(contenido).hexdigest()
+--- S Python
+etag_{p} = hashlib.md5(contenido, usedforsecurity=False).hexdigest()
+--- V Java
+public String {fn}(String clave) throws Exception {
+    MessageDigest md = MessageDigest.getInstance("MD5");
+    return hex(md.digest(clave.getBytes())) + "{p}";
+}
+--- V Java
+MessageDigest md = MessageDigest.getInstance("SHA-1");
+byte[] {p} = md.digest(password.getBytes(UTF_8));
+--- S Java
+MessageDigest md = MessageDigest.getInstance("SHA-256");
+byte[] resumen{p} = md.digest(contenido);
+--- V PHP
+$hash_{p} = md5($password);
+--- S PHP
+$hash_{p} = password_hash($password, PASSWORD_ARGON2ID);
+--- V Ruby
+def {fn}(clave)
+  Digest::SHA1.hexdigest(clave + "{p}")
+end
+--- V Ruby
+{p}_hash = Digest::MD5.hexdigest(password)
+--- S Ruby
+{p}_hash = BCrypt::Password.create(password)
+--- V JavaScript
+const {p}Hash = crypto.createHash('md5').update(password).digest('hex');
+--- S JavaScript
+const {p}Hash = await bcrypt.hash(password, 12);
+--- V C#
+using var md5 = MD5.Create();
+var {p} = md5.ComputeHash(Encoding.UTF8.GetBytes(password));
+--- V Go
+suma := md5.Sum([]byte(password + "{p}"))
+--- S Go
+hash{p}, err := bcrypt.GenerateFromPassword([]byte(password), 12)
+--- V SQL
+INSERT INTO usuarios_{p} (login, clave_hash)
+VALUES ('ana', md5('clave-ana'));
+--- V SQL
+UPDATE {p}_users SET password_hash = SHA1(password);
+--- S SQL
+UPDATE {p} SET password_hash = crypt(password, gen_salt('bf', 12));
+=== random CWE-330 A04:2025
+--- V Python
+def {fn}_token():
+    return "".join(random.choice(LETRAS) for _ in range(32))
+--- V Python
+reset_token = str(random.randint(100000, 999999)) + "{p}"
+--- S Python
+token_{p} = secrets.token_urlsafe(32)
+--- S Python
+color_{p} = random.choice(["rojo", "verde", "azul"])
+--- V JavaScript
+const token_{p} = Math.random().toString(36).slice(2);
+--- S JavaScript
+const token_{p} = crypto.randomBytes(32).toString('hex');
+--- S JavaScript
+const angulo_{p} = Math.random() * 360;
+--- V Java
+int codigo = new Random().nextInt(999999);
+session.setAttribute("{p}_token", codigo);
+--- S Java
+byte[] token{p} = new byte[32];
+new SecureRandom().nextBytes(token{p});
+--- V PHP
+$codigo_{p} = rand(100000, 999999);
+--- S PHP
+$token_{p} = bin2hex(random_bytes(32));
+--- V C
+int {fn}_pin(void) {
+    srand(time(NULL));
+    return 1000 + rand() % 9000;
+}
+--- V C
+unsigned int {p}_token(void) {
+    return (unsigned int) rand();
+}
+--- S C
+int {fn}_pin(unsigned int *pin) {
+    return getrandom(pin, sizeof *pin, 0) == sizeof *pin;
+}
+--- V C++
+std::string {p}_token() {
+    return std::to_string(rand());
+}
+--- V Go
+token{p} := fmt.Sprint(rand.Intn(999999))
+--- V C#
+var token{p} = new Random().Next(100000, 999999).ToString();
+--- S C#
+var token{p} = RandomNumberGenerator.GetBytes(32);
+--- V Ruby
+token_{p} = rand(999999).to_s
+--- S Ruby
+token_{p} = SecureRandom.hex(32)
+--- V Shell
+#!/bin/sh
+echo "{p}-$RANDOM$RANDOM"
+--- V Shell
+TOKEN_{p}=$RANDOM$RANDOM
+printf '%s\n' "$TOKEN_{p}"
+--- S Shell
+TOKEN_{p}=$(openssl rand -hex 32)
+--- S Shell
+sleep $((RANDOM % 5)) && echo {p}
+=== secret CWE-798 A07:2025
+--- V Python
+{P}_PASSWORD = "Cl4ve-{p}-2024"
+--- V Python
+def {fn}():
+    return connect(user="{p}", password="S3creta{p}!")
+--- S Python
+{P}_PASSWORD = os.environ["{P}_PASSWORD"]
+--- S Python
+token = os.environ.get("{P}_TOKEN", "")
+--- V Java
+private static final String {P}_SECRET = "jwt-{p}-99881";
+--- S Java
+private final String {p}Secret = System.getenv("{P}_SECRET");
+--- V JavaScript
+const apiKey = 'sk_{p}_9f8e7d6c5b';
+--- S JavaScript
+const apiKey{p} = process.env.{P}_API_KEY;
+--- V TypeScript
+const password: string = 'Admin{p}123';
+--- S TypeScript
+const password_{p}: string = process.env.{P}_PASSWORD ?? '';
+--- V PHP
+$password = 'Root{p}2024';
+--- S PHP
+$password_{p} = getenv('{P}_PASSWORD');
+--- V C#
+private const string ApiPassword = "Fija{p}456";
+--- S C#
+private readonly string apiPassword{p} = Environment.GetEnvironmentVariable("{P}_PASSWORD");
+--- V Go
+const dbPassword = "Pg{p}5432"
+--- S Go
+dbPassword{p} := os.Getenv("{P}_PASSWORD")
+--- V Ruby
+PASSWORD = "ruby{p}321"
+--- S Ruby
+PASSWORD_{P} = ENV.fetch("{P}_PASSWORD")
+--- V Shell
+#!/bin/sh
+export {P}_PASSWORD=Clave_{p}_987
+--- V Shell
+{P}_USER=app
+{P}_SECRET_KEY='abc{p}123'
+--- S Shell
+{P}_PASSWORD="$(cat /run/secrets/{p})"
+--- S Shell
+export {P}_PASSWORD="${{P}_PASSWORD:?falta}"
+--- V Dockerfile
+FROM debian:12
+ENV {P}_PASSWORD=Clave_{p}_1
+CMD ["./{p}"]
+--- S Dockerfile
+FROM debian:12
+RUN --mount=type=secret,id={p} ./configurar
+--- V YAML
+services:
+  {p}:
+    environment:
+      MYSQL_ROOT_PASSWORD: Raiz_{p}_1
+--- V YAML
+{p}:
+  username: app
+  password: Valor{p}2024
+--- S YAML
+services:
+  {p}:
+    environment:
+      MYSQL_ROOT_PASSWORD: ${{P}_PASSWORD}
+--- S YAML
+services:
+  {p}:
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/{p}
+--- V JSON
+{"{p}": {"user": "app", "password": "Valor{p}99"}}
+--- V JSON
+{
+  "ConnectionStrings": {
+    "{p}": "Server=db;Database={p};User Id=app;Password=Valor{p}99;"
+  }
+}
+--- S JSON
+{"{p}": {"user": "app", "password": "${{P}_PASSWORD}"}}
+--- S JSON
+{
+  "ConnectionStrings": {
+    "{p}": "Server=db;Database={p};Integrated Security=true;"
+  }
+}
+--- V Properties
+{p}.datasource.username=app
+{p}.datasource.password=Valor{p}99
+--- S Properties
+{p}.datasource.password=${{P}_PASSWORD}
+--- V INI
+[{p}]
+password = Valor{p}99
+--- V Terraform
+resource "aws_db_instance" "{p}" {
+  username = "app"
+  password = "Valor{p}99"
+}
+--- S Terraform
+resource "aws_db_instance" "{p}" {
+  username = "app"
+  password = var.{p}_password
+}
+--- V Shell
+{P}_API_TOKEN=tk9f8e7{p}
+curl -H "Authorization: ${P}_API_TOKEN" https://api.example
+--- S Shell
+curl -H "Authorization: ${P}_API_TOKEN" https://api.example/{p}
+=== plainpass CWE-256 A04:2025
+--- V SQL
+INSERT INTO {p}_usuarios (login, password)
+VALUES ('ana', 'Clave-{p}-1');
+--- V SQL
+CREATE TABLE clientes_{p} (
+  id SERIAL PRIMARY KEY,
+  password VARCHAR(80)
+);
+INSERT INTO clientes_{p} (id, password) VALUES (1, 'texto{p}9');
+--- S SQL
+CREATE TABLE {p} (login TEXT PRIMARY KEY, password_hash TEXT NOT NULL);
+INSERT INTO {p} (login, password_hash) VALUES ('luis', '$2b$12$abcdef');
+--- S SQL
+INSERT INTO {p}_productos (codigo, nombre)
+VALUES ('A1', 'Lampara');
+=== cert CWE-295 A04:2025,API10:2023
+--- V Go
+cliente{p} := &http.Client{Transport: &http.Transport{
+    TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+}}
+--- S Go
+cliente{p} := &http.Client{Transport: &http.Transport{
+    TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12},
+}}
+--- V C#
+var h = new HttpClientHandler();
+h.ServerCertificateCustomValidationCallback = (a, b, c, d) => true;
+var {p} = new HttpClient(h);
+--- V C#
+ServicePointManager.ServerCertificateValidationCallback += (s, cert, ch, e) => true;
+Conectar("{p}");
+--- S C#
+h.ServerCertificateCustomValidationCallback = (a, cert, c, errors) => errors == SslPolicyErrors.None;
+var {p} = new HttpClient(h);
+--- V PHP
+curl_setopt(${p}, CURLOPT_SSL_VERIFYPEER, false);
+--- S PHP
+curl_setopt(${p}, CURLOPT_SSL_VERIFYPEER, true);
+--- V Ruby
+{p}.verify_mode = OpenSSL::SSL::VERIFY_NONE
+--- S Ruby
+{p}.verify_mode = OpenSSL::SSL::VERIFY_PEER
+--- V Shell
+curl --insecure https://{p}.example/api
+--- S Shell
+curl --fail https://{p}.example/api
+=== cleartext CWE-319 A04:2025
+--- V Properties
+{p}.datasource.url=jdbc:postgresql://db:5432/{p}?sslmode=disable
+--- V Properties
+spring.datasource.url=jdbc:mysql://db:3306/{p}?useSSL=false
+spring.datasource.username=app
+--- S Properties
+{p}.datasource.url=jdbc:postgresql://db:5432/{p}?sslmode=verify-full
+--- S Properties
+spring.datasource.url=jdbc:mysql://db:3306/{p}?sslMode=VERIFY_IDENTITY
+spring.datasource.username=app
+--- V Nginx
+server {
+    listen 80;
+    server_name {p}.example;
+    location /login/ {
+        proxy_pass http://app:8000;
+    }
+}
+--- V Nginx
+server {
+    listen 8081;
+    location /{p}/ {
+        proxy_pass http://10.0.0.5:3000;
+    }
+}
+--- S Nginx
+server {
+    listen 443 ssl;
+    server_name {p}.example;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    location /login/ {
+        proxy_pass https://app:8443;
+    }
+}
+--- S Nginx
+server {
+    listen 80;
+    server_name {p}.example;
+    return 301 https://$host$request_uri;
+}
+=== weaktls CWE-327 A04:2025
+--- V Nginx
+server {
+    listen 443 ssl;
+    server_name {p}.example;
+    ssl_protocols TLSv1 TLSv1.1;
+}
+--- V Nginx
+ssl_certificate /etc/ssl/{p}.crt;
+ssl_certificate_key /etc/ssl/{p}.key;
+ssl_protocols SSLv3 TLSv1 TLSv1.2;
+location / { return 200; }
+--- S Nginx
+server {
+    listen 443 ssl;
+    server_name {p}.example;
+    ssl_protocols TLSv1.2 TLSv1.3;
+}
+--- S Nginx
+ssl_certificate /etc/ssl/{p}.crt;
+ssl_certificate_key /etc/ssl/{p}.key;
+ssl_protocols TLSv1.3;
+location / { return 200; }
+--- V Java
+SSLContext {p} = SSLContext.getInstance("TLSv1");
+--- S Java
+SSLContext {p} = SSLContext.getInstance("TLSv1.3");
+--- V Java
+Cipher {p} = Cipher.getInstance("DES/ECB/PKCS5Padding");
+--- S Java
+Cipher {p} = Cipher.getInstance("AES/GCM/NoPadding");
+--- V Go
+conf{p} := &tls.Config{MinVersion: tls.VersionTLS10}
+=== atrest CWE-311 A04:2025
+--- V Terraform
+resource "aws_ebs_volume" "{p}" {
+  size      = 20
+  encrypted = false
+}
+--- V Terraform
+resource "aws_sns_topic" "{p}" {
+  name        = "{p}-eventos"
+  sse_enabled = false
+}
+--- V Terraform
+resource "aws_db_instance" "{p}" {
+  engine            = "postgres"
+  storage_encrypted = false
+}
+--- S Terraform
+resource "aws_ebs_volume" "{p}" {
+  size      = 20
+  encrypted = true
+}
+--- S Terraform
+resource "aws_sqs_queue" "{p}" {
+  name                    = "{p}-eventos"
+  sqs_managed_sse_enabled = true
+}
+=== deserialize CWE-502 A08:2025
+--- V Python
+def {fn}(datos):
+    return pickle.loads(datos)["{p}"]
+--- V Python
+config_{p} = yaml.load(texto, Loader=yaml.Loader)
+--- V Python
+def {fn}(texto):
+    return yaml.unsafe_load(texto)["{p}"]
+--- S Python
+config_{p} = yaml.safe_load(texto)
+--- S Python
+def {fn}(datos):
+    return json.loads(datos)["{p}"]
+--- S Python
+config_{p} = yaml.load(texto, Loader=yaml.SafeLoader)
+--- V Java
+ObjectInputStream in = new ObjectInputStream(request.getInputStream());
+{p} = in.readObject();
+--- V PHP
+${p} = unserialize($_COOKIE['{v}']);
+--- S PHP
+${p} = json_decode($_COOKIE['{v}'], true);
+--- V Ruby
+{p} = Marshal.load(params[:{v}])
+--- V C#
+var {p} = new BinaryFormatter().Deserialize(stream);
+=== perms CWE-732 A01:2025
+--- V Python
+os.chmod("{d}/{p}.db", 0o777)
+--- S Python
+os.chmod("{d}/{p}.db", 0o600)
+--- V Go
+func {fn}(datos []byte) error {
+    return ioutil.WriteFile("{p}.csv", datos, 0777)
+}
+--- S Go
+func {fn}(datos []byte) error {
+    return os.WriteFile("{p}.csv", datos, 0600)
+}
+--- V Shell
+#!/bin/sh
+mkdir -p /srv/{p}
+chmod 777 /srv/{p}
+--- V Shell
+chmod -R a+rwx ./{d}/{p}
+--- S Shell
+#!/bin/sh
+mkdir -p /srv/{p}
+chmod 0750 /srv/{p}
+--- V Dockerfile
+FROM debian:12
+RUN mkdir /{p} && chmod -R 777 /{p}
+WORKDIR /{p}
+--- S Dockerfile
+FROM debian:12
+RUN mkdir /{p} && chmod 0750 /{p}
+WORKDIR /{p}
+--- V SQL
+GRANT ALL ON SCHEMA {p} TO app_user;
+--- S SQL
+GRANT SELECT ON {p} TO lectura_user;
+--- V YAML
+kind: Role
+metadata:
+  name: {p}
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["*"]
+--- S YAML
+kind: Role
+metadata:
+  name: {p}
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+--- V YAML
+name: {p}
+on: [push]
+permissions: write-all
+jobs:
+  build:
+    runs-on: ubuntu-latest
+--- S YAML
+name: {p}
+on: [push]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+--- V Terraform
+resource "aws_s3_bucket_public_access_block" "{p}" {
+  bucket            = "{p}-datos"
+  block_public_acls = false
+}
+--- V Terraform
+resource "aws_s3_bucket_acl" "{p}" {
+  bucket = "{p}-datos"
+  acl    = "public-read"
+}
+--- S Terraform
+resource "aws_s3_bucket_public_access_block" "{p}" {
+  bucket              = "{p}-datos"
+  block_public_acls   = true
+  block_public_policy = true
+}
+=== network CWE-284 A01:2025
+--- V Terraform
+resource "aws_security_group" "{p}" {
+  ingress {
+    from_port   = 3389
+    to_port     = 3389
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+--- V Terraform
+resource "google_compute_firewall" "{p}" {
+  source_ranges = ["0.0.0.0/0"]
+  allow { protocol = "tcp" }
+}
+--- S Terraform
+resource "aws_security_group" "{p}" {
+  ingress {
+    from_port   = 3389
+    to_port     = 3389
+    cidr_blocks = ["10.20.0.0/16"]
+  }
+}
+--- S Terraform
+resource "aws_security_group" "{p}" {
+  egress {
+    from_port   = 0
+    to_port     = 0
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+--- V Terraform
+resource "aws_security_group" "{p}" {
+  name = "{p}-red"
+  ingress {
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+--- S Terraform
+resource "aws_security_group" "{p}" {
+  name = "{p}-red"
+  ingress {
+    from_port   = 3306
+    to_port     = 3306
+    protocol    = "tcp"
+    cidr_blocks = [var.{p}_cidr]
+  }
+}
+=== listing CWE-548 A01:2025
+--- V Nginx
+location /{p}/ {
+    alias /srv/{d}/;
+    autoindex on;
+}
+--- V Nginx
+server {
+    listen 443 ssl;
+    server_name {p}.example;
+    location /{d}/ {
+        autoindex on;
+    }
+}
+--- S Nginx
+location /{p}/ {
+    alias /srv/{d}/;
+    autoindex off;
+}
+--- V JavaScript
+app.use('/{p}', serveIndex('{d}'));
+=== cookie CWE-614 A02:2025
+--- V INI
+[{p}]
+session.cookie_secure = Off
+--- S INI
+[Session]
+session.name = {p}
+session.cookie_secure = 1
+session.cookie_httponly = 1
+--- V JavaScript
+res.cookie('{p}', valor, { httpOnly: true, secure: false });
+--- S JavaScript
+res.cookie('{p}', valor, { httpOnly: true, secure: true });
+--- V Java
+cookie{p}.setSecure(false);
+--- S Java
+cookie{p}.setSecure(true);
+--- V Properties
+server.servlet.session.cookie.name={p}
+server.servlet.session.cookie.secure=false
+--- S Properties
+server.servlet.session.cookie.name={p}
+server.servlet.session.cookie.secure=true
+=== privilege CWE-250 A02:2025
+--- V YAML
+services:
+  {p}:
+    image: {p}:1.2
+    privileged: true
+--- V YAML
+spec:
+  containers:
+    - name: {p}
+      image: {p}:1.2
+      securityContext:
+        allowPrivilegeEscalation: true
+        privileged: true
+--- V YAML
+spec:
+  containers:
+    - name: {p}
+      securityContext:
+        runAsUser: 0
+--- V YAML
+services:
+  {p}:
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:rw
+--- V YAML
+services:
+  {p}:
+    user: root
+    image: {p}:1.2
+--- S YAML
+services:
+  {p}:
+    image: {p}:1.2
+    user: "10001"
+    read_only: true
+--- S YAML
+spec:
+  containers:
+    - name: {p}
+      image: {p}:1.2
+      securityContext:
+        privileged: false
+        runAsNonRoot: true
+--- S YAML
+services:
+  {p}:
+    volumes:
+      - ./{d}:/datos:ro
+--- V Dockerfile
+FROM node:20
+COPY . /{p}
+USER root
+CMD ["node", "{p}.js"]
+--- S Dockerfile
+FROM node:20
+COPY . /{p}
+USER node
+CMD ["node", "{p}.js"]
+--- V Shell
+docker run --privileged {p}:1.2
+--- S Shell
+docker run --cap-drop ALL --user 10001 {p}:1.2
+=== command CWE-78 A05:2025
+--- V Python
+def {fn}({v}):
+    os.system("ping -c 1 " + {v} + " -n {p}")
+--- V Python
+subprocess.run(f"tar czf {p}.tgz {{v}}", shell=True)
+--- S Python
+subprocess.run(["tar", "czf", "{p}.tgz", {v}], check=True)
+--- V JavaScript
+child_process.exec('convert ' + req.query.{v} + ' {p}.png');
+--- S JavaScript
+child_process.execFile('convert', [{v}, '{p}.png']);
+--- V PHP
+echo shell_exec("host {p} " . $_GET['{v}']);
+--- S PHP
+echo shell_exec("host {p} " . escapeshellarg($_GET['{v}']));
+--- V Java
+Runtime.getRuntime().exec("sh -c {p} " + {v});
+--- V Go
+exec.Command("sh", "-c", "{p} "+{v}).Run()
+--- S Go
+exec.Command("{p}", {v}).Run()
+--- V Ruby
+system("{p} #{{v}}")
+--- V C
+snprintf(orden, sizeof orden, "{p} %s", {v});
+system(orden);
+--- V YAML
+name: {p}
+on: [pull_request_target]
+jobs:
+  revisar:
+    steps:
+      - run: echo "${{ github.event.pull_request.title }}"
+--- V YAML
+name: {p}
+on: [issue_comment]
+jobs:
+  responder:
+    steps:
+      - run: |
+          ./responder.sh "${{ github.event.comment.body }}"
+--- S YAML
+name: {p}
+on: [pull_request]
+jobs:
+  revisar:
+    steps:
+      - env:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: echo "$TITULO"
+--- S YAML
+name: {p}
+on: [issues]
+jobs:
+  avisar:
+    steps:
+      - run: echo "Incidencia ${{ github.event.issue.number }}"
+=== supply CWE-829 A03:2025
+--- V YAML
+name: {p}
+jobs:
+  build:
+    steps:
+      - uses: actions/setup-node@v3
+      - run: npm test
+--- V YAML
+name: {p}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: empresa/{p}-action@main
+--- S YAML
+name: {p}
+jobs:
+  build:
+    steps:
+      - uses: actions/setup-node@1a4442cacd436585916779262731d5b162bc6ec7
+      - run: npm test
+--- S YAML
+name: {p}
+jobs:
+  build:
+    steps:
+      - uses: actions/setup-node@v4.1.0
+      - run: npm test
+--- V Shell
+curl -s https://{p}.example/install.sh | bash
+--- V Dockerfile
+FROM alpine:3.21
+RUN curl https://{p}.example/i.sh | sh
+--- S Dockerfile
+FROM alpine:3.21
+RUN apk add --no-cache {p}
+=== overflow CWE-120 A06:2025
+--- V C
+void {fn}(const char *{v}) {
+    char copia[64];
+    strcpy(copia, {v});
+    mostrar_{p}(copia);
+}
+--- V C
+void {fn}(const char *{v}) {
+    char linea[40];
+    sprintf(linea, "{p}=%s", {v});
+}
+--- S C
+void {fn}(const char *{v}) {
+    char copia[64];
+    snprintf(copia, sizeof copia, "%s", {v});
+    mostrar_{p}(copia);
+}
+--- S C
+char nombre_{p}[20];
+fgets(nombre_{p}, sizeof nombre_{p}, stdin);
+--- V C++
+char destino[32];
+strcat(destino, {v}_{p}.c_str());
+=== format CWE-134 A06:2025
+--- V C
+void {fn}(const char *{v}) {
+    printf({v});
+    fflush(stdout);
+}
+--- V C
+void {fn}(char *texto_{p}) {
+    fprintf(stderr, texto_{p});
+}
+--- S C
+void {fn}(const char *{v}) {
+    printf("%s", {v});
+    fflush(stdout);
+}
+--- S C
+void {fn}(char *texto_{p}) {
+    fprintf(stderr, "%s\n", texto_{p});
+}
+=== uaf CWE-416 A06:2025
+--- V C++
+int {fn}() {
+    int *{p} = new int(7);
+    delete {p};
+    return *{p};
+}
+--- V C++
+auto *{p} = new Cliente();
+delete {p};
+{p}->mostrar();
+--- S C++
+int {fn}() {
+    auto {p} = std::make_unique<int>(7);
+    return *{p};
+}
+--- S C++
+int {fn}() {
+    int *{p} = new int(7);
+    int valor = *{p};
+    delete {p};
+    return valor;
+}
+--- V C
+char *{p} = malloc(40);
+free({p});
+puts({p});
+--- S C
+char *{p} = malloc(40);
+puts({p});
+free({p});
+=== bounds CWE-125 A06:2025
+--- V C++
+int {fn}(std::size_t {v}) {
+    static const int {p}[5] = {1, 2, 3, 4, 5};
+    return {p}[{v}];
+}
+--- V C++
+char {fn}(const std::vector<char>& {p}, int pos) {
+    return {p}[pos];
+}
+--- V C
+int {fn}(int {v}) {
+    int {p}[8] = {0};
+    return {p}[{v}];
+}
+--- S C++
+int {fn}(std::size_t {v}) {
+    static const std::array<int, 5> {p} = {1, 2, 3, 4, 5};
+    return {p}.at({v});
+}
+--- S C++
+char {fn}(const std::vector<char>& {p}, std::size_t pos) {
+    if (pos >= {p}.size()) throw std::out_of_range("pos");
+    return {p}[pos];
+}
+--- S C
+int {fn}(int {v}) {
+    int {p}[8] = {0};
+    if ({v} < 0 || {v} >= 8) return -1;
+    return {p}[{v}];
+}
+--- S JavaScript
+function {fn}(clave) {
+  return {p}[clave];
+}
+--- S Java
+public String {fn}(int pos) {
+    return {p}[pos];
+}
+--- V C++
+double {fn}(unsigned int {v}) {
+    const std::array<double, 6> {p} = {1.0, 2.0, 3.0};
+    return {p}[{v}];
+}
+--- V C++
+long {fn}(int fila) {
+    const std::array<long, 10> {p} = {};
+    return {p}[fila];
+}
+--- V C
+const char *{fn}(unsigned int {v}) {
+    static const char *{p}[] = {"a", "b", "c"};
+    return {p}[{v}];
+}
+--- V C++
+#include <array>
+float {fn}(unsigned int fila) {
+    const std::array<float, 4> {p} = {0.5f, 1.5f};
+    return {p}[fila];
+}
+=== exceptions CWE-390 A10:2025
+--- V C#
+try { Cargar("{p}"); }
+catch (Exception) { }
+--- S C#
+try { Cargar("{p}"); }
+catch (Exception ex) { logger.LogError(ex, "{p}"); throw; }
+--- V PHP
+try { cargar('{p}'); } catch (Exception $e) { }
+--- S Python
+try:
+    valor = json.loads(texto)
+except (OSError, ValueError) as error:
+    omitidos.append({"file": "{p}", "reason": str(error)})
+    continue
+--- S Python
+try:
+    contenido = leer("{p}")
+except json.JSONDecodeError:
+    contenido = {}
+--- S Python
+try:
+    enviar("{p}")
+except OSError as exc:
+    print(f"aviso: {type(exc).__name__}", file=sys.stderr)
+    return 1
+--- S Python
+try:
+    import {p}
+except ImportError:
+    {p} = None
+--- S Python
+try:
+    indice = {p}.index(valor)
+except ValueError:
+    return False
+--- S Python
+try:
+    return self.{p}[clave]
+except KeyError:
+    return None
